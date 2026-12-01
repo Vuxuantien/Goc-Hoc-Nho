@@ -150,7 +150,7 @@ let tts=null,sound=store.get("ghn-snd",true),AC=null,lock=false,confirmReset=fal
 const PRON=t=>t.split(/(\s+|,)/).map(w=>/^[bcdđghklmnpqrstvx]*[aăâeêioôơuưy]+(ch|c|p|t)$/i.test(w)&&strip(w)===w.toLowerCase()?withTone(w,"sắc"):w).join("");
 const AUDIO={};
 let viVoice=null,curA=null,spTok=0;
-const SPELL_SOUND=1.15,SPELL_PHRASE=.9,SPELL_GAP=120;
+const SPELL_SOUND=1.35,SPELL_PHRASE=.9,SPELL_GAP=40;
 const RATES={cham:.8,vua:1,nhanh:1.2},RATE_LBL={cham:"Chậm",vua:"Vừa",nhanh:"Nhanh"};
 let rateKey=(()=>{try{const v=JSON.parse(localStorage.getItem("ghn-rate"));return RATES[v]?v:"vua"}catch(e){return "vua"}})();
 function loadVoices(){try{const vs=speechSynthesis.getVoices();viVoice=vs.find(v=>/^vi([-_]|$)/i.test(v.lang))||null}catch(e){viVoice=null}}
@@ -319,7 +319,8 @@ tuhoc:`<h3>Bé tự học</h3><p>Bé nghe Sẻ Nâu đọc mẫu và tự bấm.
 function guide(){$("#guide").innerHTML=T(GUIDE[st.who]||GUIDE.nguoilon)+(st.who?`<button class="tbtn" id="chg">Đổi cách học</button>`:"");const c=$("#chg");if(c)c.onclick=act(()=>{st.who=null;st.step="who";save();render()})}
 
 function bar(){const i=STEPS.indexOf(st.step);return `<div class="bar">${i>=1&&!(st.step==="van"&&st.vi===0)?`<button class="back" id="back">← Quay lại</button>`:""}<div class="prog" aria-label="Tiến độ buổi học"><i style="width:${Math.round((i-1)/(STEPS.length-2)*100)}%"></i></div><span style="font-size:14px;color:var(--mute)">${NAMES[st.step]||""}</span></div>`}
-let lastBubble="";
+let lastBubble="",lastKey="";
+function intro(key,extra){key=(key==="who"||key==="buddy")?key:D.n+":"+key;if(key===lastKey)return;lastKey=key;const b=lastBubble;setTimeout(()=>{speak(b).then(()=>{if(extra)return extra()})},60)}
 function sceneHTML(text,sayT){const t=T(text).replace(/<[^>]+>/g,"");lastBubble=t;const st2=sayT?T(sayT):t;return `<div class="scene">${LAND}<div id="bird"><div class="idle">${B().svg}</div></div><button class="bubble" data-say="${esc(st2)}" style="margin-bottom:22px;text-align:left;cursor:pointer;color:inherit">${T(text)}</button></div>`}
 function hop(ok){const b=$("#bird");if(!b)return;b.classList.remove("hop","shake");void b.offsetWidth;b.classList.add(ok?"hop":"shake")}
 function msg(t,ok,after,afterSpell){const m=$("#m");if(!m)return;m.className="msg "+(ok?"ok":"bad");m.textContent=T(t);m.dataset.say=T(t);beep(ok);hop(ok);
@@ -347,12 +348,14 @@ function render(){
     P.innerHTML=`<div class="bubble" style="margin:4px 0 0">Bạn muốn học cùng bạn nào? Chọn một bạn nhé!</div>
     <div class="buddies">${Object.entries(BUD).map(([k,v])=>`<button class="buddy" data-b="${k}" style="background:${v.bg}">${v.svg}${v.full}</button>`).join("")}</div>
     ${adult(`Để ${C()} tự chọn bạn học. Đổi lại lúc nào cũng được ở nút "Đổi bạn học".`)}`;
+    lastBubble=T("Bạn muốn học cùng bạn nào? Chọn một bạn nhé!");intro("buddy");
     P.querySelectorAll("[data-b]").forEach(b=>b.onclick=act(()=>{buddy=b.dataset.b;store.set("ghn-buddy",buddy);applyTheme();beep(true);const nb=st.back&&st.back!=="who"&&st.back!=="buddy"?st.back:"van";st.back=null;go(nb)}));
   }
   else if(s==="who"){
     P.innerHTML=`${sceneHTML("Chào bạn! Ai học cùng bạn hôm nay?")}
     <div class="who">${[["nguoilon","Bé học cùng người lớn"],["tuhoc","Bé tự học"]].map(([k,v])=>`<button class="k" data-who="${k}">${v}</button>`).join("")}</div>
     <p class="note" style="text-align:center">Mỗi buổi khoảng 10 phút. ${SPV()?"Máy này có giọng tiếng Việt, Sẻ sẽ đọc mẫu.":"Máy này chưa có giọng tiếng Việt: phần đánh vần cần người lớn đọc, nên có người lớn ngồi cạnh."}</p>`;
+    intro("who");
     P.querySelectorAll("[data-who]").forEach(b=>b.onclick=act(()=>{st.who=b.dataset.who;go(buddy?"van":"buddy")}));
   }
   else if(s==="van"){
@@ -363,7 +366,7 @@ function render(){
     <div class="ex">${V.ex.map(w=>{const u=W[w].ung||w;return `<button class="exw" data-say="${esc(spellSay(w)+", "+u)}" data-sp="1" aria-label="Nghe ${esc(u)}">${PIC[w]}<span>${hl(u)}</span></button>`}).join("")}</div>
     ${adult(`Đọc vần: <b>${V.sp}</b> (bé đọc theo 2 lần). Rồi chỉ từng từ ngữ cho bé đọc: ${V.ex.map(w=>`<b>${esc(spellTxt(w))}</b> → <b>${esc(W[w].ung||w)}</b>`).join(" · ")}.`)}
     <div class="row"><button class="btn g" id="nx">${Cap(C())} đọc xong</button></div><div class="msg" id="m"></div>`;
-    speak(lastBubble).then(()=>speak(V.say,true));
+    intro("van"+st.vi,()=>speak(V.say,true));
     $("#nx").onclick=act(()=>{beep(true);st.vi++;if(st.vi>=VAN.length){st.vi=0;go("nghe")}else{save();render()}});
   }
   else if(s==="nghe"){
@@ -375,13 +378,14 @@ function render(){
       P.innerHTML=`${bar()}${sceneHTML("Nghe rồi chạm đúng hình nhé!","Nghe rồi chạm đúng hình nhé. "+x.t)}
       <div class="row">${hearBtn(x.t)}</div>${adult(`"<b>${esc(x.t)}</b>". Đọc to, ${C()} chạm vào hình đúng.${x.hint?" "+esc(x.hint):""}`,true)}
       <div class="cards">${show.map(o=>`<button class="card" data-o="${o}" aria-label="hình">${PIC[o]}</button>`).join("")}</div><div class="msg" id="m"></div>`;
-      say(x.t);
+      intro("np"+st.ni,()=>speak(x.t));
       P.querySelectorAll("[data-o]").forEach(b=>b.onclick=act(()=>{
         if(b.dataset.o===w){b.classList.add("good");P.querySelectorAll("[data-o]").forEach(z=>z.disabled=true);msg("Đúng rồi!",true);sayThen("Đúng rồi!",()=>{st.nPhase="van";save();render()})}
         else{st.nErr[w]=(st.nErr[w]||0)+1;save();msg("Thử lại nhé!",false,x.t);if(st.nErr[w]>=2){const c=P.querySelector(`.card[data-o="${w}"]`);if(c)c.classList.add("pulse")}}}));
     }else{
       P.innerHTML=`${bar()}${sceneHTML(`Chữ này có vần gì?`)}<div class="pic">${PIC[w]}</div>
       <div class="big" data-say="${esc(spellSay(w))}" data-sp="1">${esc(w)}</div><div class="row">${D.vans.map(v=>`<button class="k" data-v="${v}">${v}</button>`).join("")}</div><div class="msg" id="m"></div>`;
+      intro("nv"+st.ni);
       P.querySelectorAll("[data-v]").forEach(b=>b.onclick=act(()=>{
         if(b.dataset.v===x.v){P.querySelectorAll("[data-v]").forEach(z=>z.disabled=true);$(".big").innerHTML=hl(w);msg("Đúng rồi!",true);sayThen(spellSay(w),()=>{st.nPhase="pic";st.ni++;save();render()},true,1600)}
         else{st.nErr[w]=(st.nErr[w]||0)+1;save();msg("Thử lại nhé!",false)}}));
@@ -403,10 +407,10 @@ function render(){
     ${p.b1?`<div class="row">${tshow.map(dk).join("")}</div>`
       :`<p class="lbl" style="text-align:center;margin:4px 0 0">Âm đầu</p><div class="row" style="margin-top:4px">${g.ons.map(o=>tk("on",o)).join("")}</div><p class="lbl" style="text-align:center;margin:8px 0 0">Vần</p><div class="row" style="margin-top:4px">${D.vans.map(o=>tk("v",o)).join("")}</div>`}
     <div class="row">${done?`<button class="btn g" id="nx">Tiếp</button>`:p.b1?`<button class="btn" id="ck2"${p.tone?"":" disabled"}>Kiểm tra</button>`:`<button class="btn" id="ck1"${p.on&&p.v?"":" disabled"}>Ghép</button>`}</div><div class="msg" id="m"></div>`;
-    if(!p.on&&!p.v&&!p.b1)say(g.w);
+    if(!p.b1)intro("g"+st.gi,()=>speak(g.w));
     P.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;p[k]=v;save();render();if(k==="on")say(SOUND[v]||v,true);else if(k==="v")say(v,true);else say(v==="ngang"?"không dấu":"dấu "+v)});
     const c1=$("#ck1");if(c1)c1.onclick=act(()=>{
-      if(p.on===x.on&&p.v===x.v){p.b1=true;save();render();msg("Đúng rồi!",true);say(`${x.os}, ${x.v}, ${base}`,true)}
+      if(p.on===x.on&&p.v===x.v){p.b1=true;save();lastKey=D.n+":gb"+st.gi;render();msg("Đúng rồi!",true);speak(`${x.os}, ${x.v}, ${base}`,true).then(()=>speak(lastBubble))}
       else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false,g.w)}});
     const c2=$("#ck2");if(c2)c2.onclick=act(()=>{
       if(p.tone===x.tone){p.ok=true;save();render();msg("Đúng rồi!",true);say(x.tone==="ngang"?base:`${base}, ${x.tone}, ${g.w}`,true)}
@@ -443,15 +447,15 @@ function render(){
     const micOn=LISTEN()&&!SELF()&&((st.pass===1&&!st.help)||st.pass===2);
     P.innerHTML=`${bar()}${body}${micOn?micPanel():""}<div class="msg" id="m"></div>`;
     if(micOn)wireMic(st.pass===1?STORY[st.si]:STORY.join(" "),st.pass===1?"c"+st.si:"all");
-    if(st.pass===3)say(QS[st.q.length][0]);
-    P.querySelectorAll("[data-r]").forEach(b=>b.onclick=act(()=>{if(b.dataset.r==="1"){beep(true);st.help=false;st.saidAll=0;st.si++;if(st.si>=STORY.length)st.pass=1.5;save();render()}else{st.sErr[st.si]++;st.help=true;save();render();if(SELF())say(STORY[st.si])}}));
-    const cg=$("#cung");if(cg&&SELF()&&!st.saidAll){st.saidAll=1;say(STORY.join(" "))}if(cg)cg.onclick=act(()=>{st.pass=2;beep(true);save();render()});
+    intro("d"+st.pass+"-"+st.si+(st.help?"h":"")+"-"+st.q.length,()=>{if(st.pass===3&&QS[st.q.length])return speak(QS[st.q.length][0]);if(st.help&&SELF())return speak(STORY[st.si]);if(st.pass===1.5&&SELF())return speak(STORY.join(" "))});
+    P.querySelectorAll("[data-r]").forEach(b=>b.onclick=act(()=>{if(b.dataset.r==="1"){beep(true);st.help=false;st.saidAll=0;st.si++;if(st.si>=STORY.length)st.pass=1.5;save();render()}else{st.sErr[st.si]++;st.help=true;save();render()}}));
+    const cg=$("#cung");if(cg)cg.onclick=act(()=>{st.pass=2;beep(true);save();render()});
     P.querySelectorAll("[data-f]").forEach(b=>b.onclick=act(()=>{st.fluent=b.dataset.f==="s"?null:b.dataset.f==="1";st.pass=3;beep(true);save();render()}));
     P.querySelectorAll("[data-qa]").forEach(b=>b.onclick=act(()=>{const ok=b.dataset.qa==="0";if(ok){b.classList.add("good");P.querySelectorAll("[data-qa]").forEach(z=>z.disabled=true);msg("Đúng rồi!",true);const first=!st.qw;sayThen("Đúng rồi!",()=>{st.q.push(first);st.qw=false;st.qo=null;save();render()})}else{st.qw=true;msg("Thử lại nhé!",false)}}));
     P.querySelectorAll("[data-q]").forEach(b=>b.onclick=act(()=>{st.q.push(b.dataset.q==="1");beep(b.dataset.q==="1");save();render()}));
   }
   else if(s==="viet"){
-    setTimeout(()=>say(lastBubble),50);
+    intro("viet");
     P.innerHTML=`${bar()}${sceneHTML("Viết vào vở nhé!")}
     <div class="story" style="font-size:30px">${D.write.map(([k,v])=>{const vv=VAN.find(x=>x.v===v);const sayT=k==="vần"?`một dòng vần ${v}`:`một dòng chữ ${v}`;return `<div class="viet-line" data-say="${esc(sayT)}">${k==="vần"?`1 dòng vần <span class="vanc">${v}</span>`:`1 dòng chữ ${hl(v)}`}</div>`}).join("")}</div>
     ${adult(`nhắc ${C()} ngồi thẳng, cầm bút đúng. Không cần máy in, chỉ cần vở ô li của ${C()}.`)}
@@ -476,7 +480,7 @@ function render(){
     <textarea id="tx" readonly aria-label="Tin nhắn cho bố mẹ">${esc(txt)}</textarea>
     <div class="row"><button class="btn" id="copy">Sao chép để dán vào Zalo</button></div>
     <p class="note" style="text-align:center">Không có tên con trong tin. Sao chép không được thì chụp màn hình tin này gửi Zalo cũng được. Giờ mình cất máy nhé!</p><div class="msg" id="m"></div>`;
-    beep(true);say("Hoan hô! Bạn giỏi quá!");hop(true);
+    beep(true);intro("xong");hop(true);
     const tx=$("#tx");tx.style.height=(tx.scrollHeight+6)+"px";
     $("#copy").onclick=act(async()=>{try{await navigator.clipboard.writeText(txt);msg("Đã sao chép. Mở Zalo gia đình rồi dán vào.",true)}catch(e){const t=$("#tx");t.focus();t.select();msg("Chưa sao chép tự động được. Hãy chụp màn hình tin này gửi Zalo.",false)}});
   }
