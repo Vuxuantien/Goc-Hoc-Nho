@@ -327,7 +327,8 @@ function msg(t,ok,after,afterSpell){const m=$("#m");if(!m)return;m.className="ms
   if(!ok)setTimeout(()=>speak(T(t)).then(()=>{if(after)speak(after,afterSpell)}),250)}
 function go(step){st.step=step;save();render();const pg=document.querySelector(".page");if(pg&&pg.getBoundingClientRect().top<0)pg.scrollIntoView({block:"start"})}
 
-function render(){
+function render(){_render();const P=$("#page");P.querySelectorAll("details.adult").forEach(d=>{d.style.marginTop="18px";P.appendChild(d)})}
+function _render(){
   const P=$("#page");guide();garden();
   if(showConsent){P.innerHTML=`${sceneHTML("Bật chế độ Sẻ nghe con đọc nhé?")}<div class="adult consent"><b>Dành cho ba mẹ (chế độ thử nghiệm):</b><ol>
       <li>"Sẻ nghe con đọc" dùng micro để nghe bé đọc và chỉ ra chữ cần đọc lại.</li>
