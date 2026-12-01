@@ -220,7 +220,28 @@ const DAYS={
   SPELL:{"kênh":"cờ – ênh – kênh","ếch":"êch – sắc – ếch","bênh":"bờ – ênh – bênh"},
   write:[["vần","ênh"],["vần","êch"],["chữ","kênh"]],good:["kênh","bênh","ếch"]}};
 const SOUND={b:"bờ",c:"cờ",k:"cờ",g:"gờ",gh:"gờ",d:"dờ","đ":"đờ",l:"lờ",n:"nờ",m:"mờ",s:"sờ",x:"xờ",ch:"chờ",tr:"trờ",th:"thờ",nh:"nhờ",ng:"ngờ",h:"hờ",t:"tờ",v:"vờ",r:"rờ",p:"pờ",ph:"phờ",kh:"khờ",gi:"giờ",qu:"quờ"};
-const DAY_LABELS=[[1,"anh, ach"],[2,"ênh, êch"],[3,"ang, ăng"],[4,"c/k, g/gh"],[5,"đọc 1 phút"]];
+Object.assign(PIC,{
+thang:`<svg viewBox="0 0 100 100"><path d="M32 8 22 94M68 8 78 94" stroke="#B0782C" stroke-width="7" stroke-linecap="round"/><path d="M30 22h40M28 40h44M26 58h48M24 76h52" stroke="#8A5A2B" stroke-width="6" stroke-linecap="round"/></svg>`,
+"bàng":`<svg viewBox="0 0 100 100"><path d="M50 92V70" stroke="#6B3F12" stroke-width="5"/><path d="M50 72C20 70 12 40 22 20c14 6 40 2 56 0 10 20 2 50-28 52Z" fill="#3BA55C"/><path d="M50 72V24M50 40l-16-10M50 52l18-12M50 60l-14-6" stroke="#2E7D32" stroke-width="3" fill="none"/></svg>`,
+"trăng":`<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#1B2A4A"/><circle cx="50" cy="50" r="28" fill="#FFE08A"/><circle cx="62" cy="44" r="26" fill="#1B2A4A"/><circle cx="20" cy="20" r="2" fill="#fff"/><circle cx="80" cy="78" r="2" fill="#fff"/><circle cx="84" cy="22" r="1.6" fill="#fff"/></svg>`,
+"nắng":`<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#CFE9FF"/><circle cx="50" cy="50" r="20" fill="#FFC928"/><g stroke="#FFB300" stroke-width="5" stroke-linecap="round"><path d="M50 14v10M50 76v10M14 50h10M76 50h10M25 25l7 7M68 68l7 7M75 25l-7 7M32 68l-7 7"/></g></svg>`,
+"răng":`<svg viewBox="0 0 100 100"><path d="M28 22q22-12 44 0 10 8 6 28-4 16-8 34-4 8-8 0l-4-18q-4-6-8 0l-4 18q-4 8-8 0-4-18-8-34-4-20 6-28Z" fill="#fff" stroke="#9aa5b1" stroke-width="3"/><path d="M40 30q10-4 20 0" stroke="#d5dbe1" stroke-width="3" fill="none"/></svg>`,
+"đĩa":`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="40" ry="26" fill="#fff" stroke="#9aa5b1" stroke-width="3"/><ellipse cx="50" cy="54" rx="24" ry="14" fill="#EEF2F6" stroke="#cfd6dd" stroke-width="2"/></svg>`,
+"đêm":`<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#1B2A4A"/><circle cx="66" cy="36" r="14" fill="#FFE08A"/><circle cx="72" cy="32" r="13" fill="#1B2A4A"/><g fill="#fff"><circle cx="22" cy="24" r="2"/><circle cx="38" cy="58" r="1.6"/><circle cx="80" cy="72" r="2"/><circle cx="18" cy="80" r="1.6"/></g></svg>`,
+"mưa":`<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#DDE6EE"/><path d="M28 56q-14 0-14-12t14-12q4-14 20-14t20 14q14 0 14 12t-14 12Z" fill="#9AA5B1"/><g stroke="#4FA3D9" stroke-width="4" stroke-linecap="round"><path d="M32 66l-4 10M50 66l-4 10M68 66l-4 10M40 80l-3 8M58 80l-3 8"/></g></svg>`,
+"cam":`<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="32" fill="#F28C1E"/><circle cx="50" cy="26" r="5" fill="#6B3F12"/><path d="M52 24q12-12 24-4-12 8-24 4Z" fill="#2E7D32"/></svg>`});
+DAYS[3]={n:3,vans:["ang","ăng"],title:"Đêm trăng",next:"ôn c/k, g/gh",
+  VAN:[{v:"ang",sp:"a – ngờ – ang",say:"a, ngờ, ang",ex:["thang","bàng"]},{v:"ăng",sp:"á – ngờ – ăng",say:"á, ngờ, ăng",ex:["trăng","nắng"]}],
+  W:{thang:{ung:"cái thang",on:"th",os:"thờ",v:"ang",tone:"ngang",base:"thang",t:"cái thang"},"bàng":{ung:"lá bàng",on:"b",os:"bờ",v:"ang",tone:"huyền",base:"bang",t:"lá bàng"},"trăng":{ung:"mặt trăng",on:"tr",os:"trờ",v:"ăng",tone:"ngang",base:"trăng",t:"mặt trăng",hint:"Nếu bé đọc thành \"chăng\": nhắc bé tr là uốn lưỡi."},"nắng":{ung:"trời nắng",on:"n",os:"nờ",v:"ăng",tone:"sắc",base:"năng",t:"trời nắng",hint:"Nếu bé lẫn n với l: n là âm mũi."},"răng":{ung:"hàm răng",on:"r",os:"rờ",v:"ăng",tone:"ngang",base:"răng",t:"cái răng",hint:"r đọc rung lưỡi, khác d và gi."}},
+  NGHE:["thang","bàng","trăng","nắng","răng"],
+  GHEP:[{w:"thang",ons:["th","t","kh"]},{w:"nắng",ons:["n","l","m"]},{w:"răng",ons:["r","d","gi"]}],
+  STORY:["Đêm rằm, trăng sáng.","Mẹ và bé ngắm trăng.","Trăng to và tròn như cái đĩa."],
+  QS:[["Trăng to và tròn như cái gì?","như cái đĩa"],["Mẹ và bé ngắm trăng vào lúc nào?","vào ban đêm"]],
+  QOPT:[[["đĩa","đĩa"],["thang","thang"],["sách","sách"]],[["đêm","đêm"],["nắng","nắng"],["mưa","mưa"]]],
+  SPELL:{"trăng":"trờ – ăng – trăng","sáng":"sờ – ang – sang – sắc – sáng"},
+  write:[["vần","ang"],["vần","ăng"],["chữ","trăng"]],good:["thang","trăng","nắng"]};
+DAYS[2].next="ang, ăng";
+const DAY_LABELS=[[1,"anh, ach"],[2,"ênh, êch"],[3,"ang, ăng"],[4,"ôn c/k, g/gh"],[5,"đọc 1 phút"]];
 let D,VAN,W,NGHE,GHEP,STORY,QS,QOPT,SPELL;const NGHE_N=4;
 function loadDay(n){D=DAYS[n]||DAYS[1];({VAN,W,NGHE,GHEP,STORY,QS,QOPT,SPELL}=D)}
 const DAU=[["ngang",'<svg viewBox="0 0 40 40" aria-hidden="true"></svg>',"không dấu"],["sắc",'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 30L26 10" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></svg>',"dấu sắc"],["huyền",'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 10L26 30" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></svg>',"dấu huyền"],["hỏi",'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 14q2-7 8-6t6 6q0 5-7 7v6" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></svg>',"dấu hỏi"],["ngã",'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24q5-9 12-4t12-4" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></svg>',"dấu ngã"],["nặng",'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="5" fill="currentColor"/></svg>',"dấu nặng"]];
