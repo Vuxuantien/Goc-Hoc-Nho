@@ -115,6 +115,7 @@ textarea{width:100%;min-height:210px;font:16px/1.5 "Be Vietnam Pro",sans-serif;p
     <div><div class="brand">Góc Học Nhỏ · Tuần 13</div><h1>Đọc chắc lớp 1</h1></div>
     <details class="menu"><summary class="tbtn">Cài đặt</summary><div class="menu-box">
       <button class="tbtn" id="snd" aria-pressed="true">Tiếng: bật</button>
+      <button class="tbtn" id="rate">Tốc độ đọc: Vừa</button>
       <button class="tbtn" id="testv">Thử loa</button>
       <span class="tbtn" id="voice" style="cursor:default;border-style:dashed">Giọng: …</span>
       <button class="tbtn" id="lis" hidden>Nghe con đọc: tắt</button>
@@ -146,13 +147,15 @@ let tts=null,sound=store.get("ghn-snd",true),AC=null,lock=false,confirmReset=fal
 const PRON=t=>t.split(/(\s+|,)/).map(w=>/^[bcdđghklmnpqrstvx]*[aăâeêioôơuưy]+(ch|c|p|t)$/i.test(w)&&strip(w)===w.toLowerCase()?withTone(w,"sắc"):w).join("");
 const AUDIO={};
 let viVoice=null,curA=null;
+const RATES={cham:.8,vua:1,nhanh:1.2},RATE_LBL={cham:"Chậm",vua:"Vừa",nhanh:"Nhanh"};
+let rateKey=(()=>{try{const v=JSON.parse(localStorage.getItem("ghn-rate"));return RATES[v]?v:"vua"}catch(e){return "vua"}})();
 function loadVoices(){try{const vs=speechSynthesis.getVoices();viVoice=vs.find(v=>/^vi([-_]|$)/i.test(v.lang))||null}catch(e){viVoice=null}}
 const HAS=()=>!!(viVoice||tts||Object.keys(AUDIO).length);
 const SPV=()=>!!(viVoice||Object.keys(AUDIO).length);
 let lastVoice={engine:"",ok:null,err:""};
 function viSpeak(text){return new Promise(res=>{
   const go=()=>{let started=false,fin=false;const end=(ok,err)=>{if(fin)return;fin=true;lastVoice={engine:"Giọng Việt của máy",ok,err:err||""};res(ok)};
-    try{const u=new SpeechSynthesisUtterance(text);u.voice=viVoice;u.lang=viVoice.lang||"vi-VN";u.rate=.85;u.volume=1;
+    try{const u=new SpeechSynthesisUtterance(text);u.voice=viVoice;u.lang=viVoice.lang||"vi-VN";u.rate=RATES[rateKey];u.volume=1;
       u.onstart=()=>{started=true};u.onend=()=>end(true);u.onerror=e=>end(false,e&&e.error||"lỗi");
       speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume();
       setTimeout(()=>{if(!started&&!fin)end(false,"không phát được")},2500)}catch(e){end(false,String(e))}};
@@ -161,8 +164,8 @@ function speak(t0,spell){const t=typeof T==="function"?T(t0):t0;if(!t)return Pro
   try{if(curA){curA.pause();curA=null}}catch(e){}
   const a=AUDIO[t.toLowerCase()];
   if(a)return new Promise(res=>{const el=new Audio(a);curA=el;el.onended=el.onerror=()=>res();el.play().catch(()=>res())});
-  if(viVoice)return viSpeak(spell?PRON(t):t).then(ok=>{if(!ok&&tts&&!spell){lastVoice={engine:"Giọng AI (dự phòng)",ok:true,err:""};return tts.speak(t,{language:"vi"}).catch(e=>{lastVoice={engine:"Giọng AI",ok:false,err:e&&e.code||"lỗi"}})}});
-  if(tts&&!spell)return tts.speak(t,{language:"vi"}).then(()=>{lastVoice={engine:"Giọng AI",ok:true,err:""}}).catch(e=>{lastVoice={engine:"Giọng AI",ok:false,err:e&&e.code||"lỗi"}});
+  if(viVoice)return viSpeak(spell?PRON(t):t).then(ok=>{if(!ok&&tts&&!spell){lastVoice={engine:"Giọng AI (dự phòng)",ok:true,err:""};return tts.speak(t,{language:"vi",rate:RATES[rateKey]}).catch(e=>{lastVoice={engine:"Giọng AI",ok:false,err:e&&e.code||"lỗi"}})}});
+  if(tts&&!spell)return tts.speak(t,{language:"vi",rate:RATES[rateKey]}).then(()=>{lastVoice={engine:"Giọng AI",ok:true,err:""}}).catch(e=>{lastVoice={engine:"Giọng AI",ok:false,err:e&&e.code||"lỗi"}});
   lastVoice={engine:"",ok:false,err:spell?"không có giọng Việt để đánh vần":"không có giọng đọc"};
   return Promise.resolve()}
 const say=(t,spell)=>{speak(t,spell)};
@@ -489,6 +492,8 @@ $("#snd").onclick=()=>{sound=!sound;store.set("ghn-snd",sound);$("#snd").textCon
 $("#snd").textContent=`Tiếng: ${sound?"bật":"tắt"}`;
 $("#rst").onclick=()=>{confirmReset=true;render()};
 $("#testv").onclick=()=>showVoiceTest();
+const rateLabel=()=>{$("#rate").textContent=`Tốc độ đọc: ${RATE_LBL[rateKey]}`};rateLabel();
+$("#rate").onclick=()=>{const ks=Object.keys(RATES);rateKey=ks[(ks.indexOf(rateKey)+1)%ks.length];store.set("ghn-rate",rateKey);rateLabel();speak("Xin chào, mình là Sẻ Nâu.")};
 document.querySelectorAll(".menu-box button").forEach(b=>b.addEventListener("click",()=>{const m=document.querySelector(".menu");if(m)m.open=false}));
 $("#bud").onclick=()=>{st.back=st.step;st.step="buddy";render()};
 $("#clr").onclick=()=>{try{localStorage.removeItem("ghn-st");localStorage.removeItem("ghn-garden");localStorage.removeItem("ghn-listen")}catch(e){}G=[];st=fresh();if(listen)listen={on:false};lisLabel();render()};
