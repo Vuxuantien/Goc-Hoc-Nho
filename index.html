@@ -278,8 +278,7 @@ function evalHeard(){if(!micTarget)return;const said=heard.trim();if(!said){msg(
   const bad=compareRead(micTarget.text,said);memASR[micTarget.key]=bad.map(b=>b.w);
   document.querySelectorAll(".w").forEach(el=>el.classList.toggle("lech",bad.some(b=>b.w===norm(el.dataset.say))));
   if(!bad.length){msg("Sẻ nghe con đọc đúng hết rồi! Giỏi quá!",true);say("Con đọc đúng hết rồi!")}
-  else{const ws=bad.slice(0,3).map(b=>b.w);msg(`Sẻ nghe chưa rõ chữ: ${ws.join(", ")}. Con đọc lại các chữ này nhé.`,false);
-    const sp=ws.map(w=>SPELL[w]).filter(Boolean);if(sp.length)say(sp.join(". "),true)}}
+  else{const ws=bad.slice(0,3).map(b=>b.w);const sp=ws.map(w=>SPELL[w]).filter(Boolean);msg(`Sẻ nghe chưa rõ chữ: ${ws.join(", ")}. Con đọc lại các chữ này nhé.`,false,sp.length?sp.join(". "):null,true)}}
 function wireMic(target,key){micTarget={text:target,key};heard="";partial="";const b=$("#mic");if(!b)return;updMic();
   b.onclick=()=>{if(micState==="idle"){heard="";partial="";document.querySelectorAll(".lech").forEach(e=>e.classList.remove("lech"));micWait=true;
       dict.start({language:"vi"}).catch(e=>{micWait=false;const c=e&&e.code;msg(c==="not_granted"?"Micro chưa được cho phép. Có thể tắt chế độ nghe và học bình thường.":c==="unavailable"?"Máy này chưa nghe được tiếng Việt. Chế độ nghe đã tắt.":c==="dismissed"?"Chưa bật micro. Bấm lại để thử.":"Micro đang bận, thử lại sau nhé.",false);if(c==="unavailable"){listen.on=false;store.set("ghn-listen",listen);render()}})}
@@ -319,7 +318,8 @@ function bar(){const i=STEPS.indexOf(st.step);return `<div class="bar">${i>=1&&!
 let lastBubble="";
 function sceneHTML(text,sayT){const t=T(text).replace(/<[^>]+>/g,"");lastBubble=t;const st2=sayT?T(sayT):t;return `<div class="scene">${LAND}<div id="bird"><div class="idle">${B().svg}</div></div><button class="bubble" data-say="${esc(st2)}" style="margin-bottom:22px;text-align:left;cursor:pointer;color:inherit">${T(text)}</button></div>`}
 function hop(ok){const b=$("#bird");if(!b)return;b.classList.remove("hop","shake");void b.offsetWidth;b.classList.add(ok?"hop":"shake")}
-function msg(t,ok){const m=$("#m");if(!m)return;m.className="msg "+(ok?"ok":"bad");m.textContent=T(t);m.dataset.say=T(t);beep(ok);hop(ok)}
+function msg(t,ok,after,afterSpell){const m=$("#m");if(!m)return;m.className="msg "+(ok?"ok":"bad");m.textContent=T(t);m.dataset.say=T(t);beep(ok);hop(ok);
+  if(!ok)setTimeout(()=>speak(T(t)).then(()=>{if(after)speak(after,afterSpell)}),250)}
 function go(step){st.step=step;save();render();const pg=document.querySelector(".page");if(pg&&pg.getBoundingClientRect().top<0)pg.scrollIntoView({block:"start"})}
 
 function render(){
@@ -374,7 +374,7 @@ function render(){
       say(x.t);
       P.querySelectorAll("[data-o]").forEach(b=>b.onclick=act(()=>{
         if(b.dataset.o===w){b.classList.add("good");P.querySelectorAll("[data-o]").forEach(z=>z.disabled=true);msg("Đúng rồi!",true);sayThen("Đúng rồi!",()=>{st.nPhase="van";save();render()})}
-        else{st.nErr[w]=(st.nErr[w]||0)+1;save();msg("Thử lại nhé!",false);say(x.t);if(st.nErr[w]>=2){const c=P.querySelector(`.card[data-o="${w}"]`);if(c)c.classList.add("pulse")}}}));
+        else{st.nErr[w]=(st.nErr[w]||0)+1;save();msg("Thử lại nhé!",false,x.t);if(st.nErr[w]>=2){const c=P.querySelector(`.card[data-o="${w}"]`);if(c)c.classList.add("pulse")}}}));
     }else{
       P.innerHTML=`${bar()}${sceneHTML(`Chữ này có vần gì?`)}<div class="pic">${PIC[w]}</div>
       <div class="big" data-say="${esc(spellSay(w))}" data-sp="1">${esc(w)}</div><div class="row">${D.vans.map(v=>`<button class="k" data-v="${v}">${v}</button>`).join("")}</div><div class="msg" id="m"></div>`;
@@ -403,10 +403,10 @@ function render(){
     P.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;p[k]=v;save();render();if(k==="on")say(SOUND[v]||v,true);else if(k==="v")say(v,true);else say(v==="ngang"?"không dấu":"dấu "+v)});
     const c1=$("#ck1");if(c1)c1.onclick=act(()=>{
       if(p.on===x.on&&p.v===x.v){p.b1=true;save();render();msg("Đúng rồi!",true);say(`${x.os}, ${x.v}, ${base}`,true)}
-      else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false);say(g.w)}});
+      else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false,g.w)}});
     const c2=$("#ck2");if(c2)c2.onclick=act(()=>{
       if(p.tone===x.tone){p.ok=true;save();render();msg("Đúng rồi!",true);say(x.tone==="ngang"?base:`${base}, ${x.tone}, ${g.w}`,true)}
-      else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false);say(g.w)}});
+      else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false,g.w)}});
     const nx=$("#nx");if(nx)nx.onclick=act(()=>{st.gi++;st.pick={};st.topts=null;save();render()});
   }
   else if(s==="doc"){
