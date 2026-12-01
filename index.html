@@ -23,7 +23,7 @@
    TYPE Baloo 2 for letters and titles + Be Vietnam Pro for adult text
    LAYOUT phone first: tiny header, garden strip, lesson card fills the first screen; laptop: lesson left, adult guide right */
 :root{color-scheme:light dark;--bg:light-dark(#FBF7EE,#16130f);--paper:light-dark(#fff,#201c16);--rule:light-dark(#e3ebf6,#28303b);--ink:light-dark(#2a2118,#f3ece0);--mute:light-dark(#5a4c3c,#c4b6a2);--line:light-dark(#e6dac4,#3a3226);--brown:#8A5A2B;--green:light-dark(#23733B,#5cc47c);--red:light-dark(#C23B21,#ff7a5c);--sunbg:light-dark(#fff4d6,#3a2f12);--sunink:light-dark(#5c4300,#f5d27a);--onbtn:light-dark(#fff,#1a120c);--sel:light-dark(#1F5FBF,#7fb0ff);--amber:light-dark(#8a5a00,#f5c36b)}
-:root{--sky1:#CFE9FF;--sky2:#FFF3D6;--hill1:#9CCB6B;--hill2:#7DB356;--acc:#C2622D}
+:root{--vanc:#D9472B;--sky1:#CFE9FF;--sky2:#FFF3D6;--hill1:#9CCB6B;--hill2:#7DB356;--acc:#C2622D}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -84,7 +84,8 @@ mark{background:light-dark(#ffe3b3,#5a3d10);color:inherit;border-radius:6px;padd
 .ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:8px}
 .ex .exw{text-align:center;font:800 30px "Baloo 2",sans-serif;background:var(--bg);border:3px solid var(--line);border-radius:16px;padding:6px;color:var(--ink);cursor:pointer}.ex .exw:hover{border-color:var(--acc)}.ex svg{width:96px;height:96px;display:block;margin:0 auto}
 .msg{text-align:center;margin-top:10px;font:700 20px/1.3 "Baloo 2",sans-serif;min-height:1.3em}.msg.ok{color:var(--green)}.msg.bad{color:var(--amber)}
-.story{font:700 clamp(21px,5.5vw,36px)/1.5 "Baloo 2",sans-serif;text-align:left;margin:6px auto;max-width:560px}.story p{margin:0 0 10px}.story.q{text-align:center}.tieng{text-decoration:underline;text-decoration-color:#E0A100;text-decoration-thickness:4px;text-underline-offset:7px}
+.story{font:700 clamp(21px,5.5vw,36px)/1.5 "Baloo 2",sans-serif;text-align:left;margin:6px auto;max-width:560px}.story p{margin:0 0 10px}.story.q{text-align:center}.vanc{color:var(--vanc)}.big.vanc{background:none}
+.tieng{text-decoration:underline;text-decoration-color:#E0A100;text-decoration-thickness:4px;text-underline-offset:7px}
 .side{display:grid;gap:16px}
 .menu{position:relative}.menu summary{list-style:none;cursor:pointer}.menu summary::-webkit-details-marker{display:none}
 .menu-box{position:absolute;right:0;top:46px;z-index:5;display:grid;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);min-width:210px}
@@ -200,7 +201,7 @@ const CUP=c=>`<svg viewBox="0 0 100 100"><rect x="14" y="30" width="72" height="
 const DAYS={
 1:{n:1,vans:["anh","ach"],title:"Quả chanh",next:"ênh, êch",
   VAN:[{v:"anh",sp:"a – nhờ – anh",say:"a, nhờ, anh",ex:["chanh","bánh","tranh"]},{v:"ach",sp:"a – chờ – ach",say:"a, chờ, ach",ex:["sách","gạch"]}],
-  W:{chanh:{on:"ch",os:"chờ",v:"anh",tone:"ngang",base:"chanh",t:"quả chanh"},"bánh":{on:"b",os:"bờ",v:"anh",tone:"sắc",base:"banh",t:"cái bánh"},tranh:{on:"tr",os:"trờ",v:"anh",tone:"ngang",base:"tranh",t:"bức tranh",hint:"Nếu bé đọc thành \"chanh\": nhắc bé tr là uốn lưỡi."},"cành":{on:"c",os:"cờ",v:"anh",tone:"huyền",base:"canh",t:"cành cây"},"sách":{on:"s",os:"sờ",v:"ach",tone:"sắc",base:"sach",t:"quyển sách",hint:"Nếu bé lẫn s với x: s là uốn lưỡi, x là không uốn."},"gạch":{on:"g",os:"gờ",v:"ach",tone:"nặng",base:"gach",t:"viên gạch"}},
+  W:{chanh:{ung:"quả chanh",on:"ch",os:"chờ",v:"anh",tone:"ngang",base:"chanh",t:"quả chanh"},"bánh":{ung:"cái bánh",on:"b",os:"bờ",v:"anh",tone:"sắc",base:"banh",t:"cái bánh"},tranh:{ung:"bức tranh",on:"tr",os:"trờ",v:"anh",tone:"ngang",base:"tranh",t:"bức tranh",hint:"Nếu bé đọc thành \"chanh\": nhắc bé tr là uốn lưỡi."},"cành":{ung:"cành cây",on:"c",os:"cờ",v:"anh",tone:"huyền",base:"canh",t:"cành cây"},"sách":{ung:"quyển sách",on:"s",os:"sờ",v:"ach",tone:"sắc",base:"sach",t:"quyển sách",hint:"Nếu bé lẫn s với x: s là uốn lưỡi, x là không uốn."},"gạch":{ung:"viên gạch",on:"g",os:"gờ",v:"ach",tone:"nặng",base:"gach",t:"viên gạch"}},
   NGHE:["chanh","sách","bánh","gạch","tranh","cành"],
   GHEP:[{w:"bánh",ons:["b","d","đ"]},{w:"sách",ons:["s","x","ch"]},{w:"gạch",ons:["g","c","k"]}],
   STORY:["Bé Thanh có cặp sách xanh.","Mẹ cho bé quả chanh.","Bé để chanh ở cặp sách."],
@@ -210,7 +211,7 @@ const DAYS={
   write:[["vần","anh"],["vần","ach"],["chữ","chanh"]],good:["chanh","sách","bánh","gạch"]},
 2:{n:2,vans:["ênh","êch"],title:"Chú ếch",next:"ang, ăng",
   VAN:[{v:"ênh",sp:"ê – nhờ – ênh",say:"ê, nhờ, ênh",ex:["kênh","bênh"]},{v:"êch",sp:"ê – chờ – êch",say:"ê, chờ, êch",ex:["ếch","lệch"]}],
-  W:{"kênh":{on:"k",os:"cờ",v:"ênh",tone:"ngang",base:"kênh",t:"con kênh",hint:"Trước ê viết k (ca), không viết c (xê)."},"bênh":{on:"b",os:"bờ",v:"ênh",tone:"ngang",base:"bênh",t:"cái bập bênh"},"ếch":{on:"",os:"",v:"êch",tone:"sắc",base:"êch",t:"con ếch"},"lệch":{on:"l",os:"lờ",v:"êch",tone:"nặng",base:"lêch",t:"bức tranh treo lệch",hint:"Nếu bé lẫn l với n: l là lưỡi chạm lợi, không bịt mũi."}},
+  W:{"kênh":{ung:"con kênh",on:"k",os:"cờ",v:"ênh",tone:"ngang",base:"kênh",t:"con kênh",hint:"Trước ê viết k (ca), không viết c (xê)."},"bênh":{ung:"bập bênh",on:"b",os:"bờ",v:"ênh",tone:"ngang",base:"bênh",t:"cái bập bênh"},"ếch":{ung:"con ếch",on:"",os:"",v:"êch",tone:"sắc",base:"êch",t:"con ếch"},"lệch":{ung:"treo lệch",on:"l",os:"lờ",v:"êch",tone:"nặng",base:"lêch",t:"bức tranh treo lệch",hint:"Nếu bé lẫn l với n: l là lưỡi chạm lợi, không bịt mũi."}},
   NGHE:["kênh","bênh","ếch","lệch"],
   GHEP:[{w:"kênh",ons:["k","c","g"]},{w:"bênh",ons:["b","d","đ"]},{w:"lệch",ons:["l","n","đ"]}],
   STORY:["Bên kênh có chú ếch xanh.","Ếch kêu ộp ộp.","Bé ngồi bập bênh nghe ếch kêu."],
@@ -232,7 +233,9 @@ const GARDEN=["anh","ach","ênh","êch","inh","ich","ang","ăng","âng","ong"];
 const spellTxt=w=>{const x=W[w];return x.os?`${x.os} – ${x.v} – ${x.base}${x.tone!=="ngang"?` – ${x.tone} – ${w}`:""}`:`${x.v}${x.tone!=="ngang"?` – ${x.tone} – ${w}`:""}`};
 const spellSay=w=>{const x=W[w];return x.os?`${x.os}, ${x.v}, ${x.base}${x.tone!=="ngang"?`, ${x.tone}, ${w}`:""}`:`${x.v}${x.tone!=="ngang"?`, ${x.tone}, ${w}`:""}`};
 const strip=w=>w.normalize("NFD").replace(/[\u0300\u0301\u0303\u0309\u0323]/g,"").normalize("NFC").toLowerCase();
-const hl=s=>s.split(/(\s+)/).map(w=>{const m=w.match(/^(.*?)([.,!?]*)$/);return D.vans.some(v=>strip(m[1]).includes(v))?`<span class="tieng">${esc(m[1])}</span>${esc(m[2])}`:esc(w)}).join("");
+function colorVan(word){const ch=[...word],bs=ch.map(c=>strip(c));for(const v of D.vans){const vl=[...v];for(let i=0;i+vl.length<=ch.length;i++){if(vl.every((c,j)=>bs[i+j]===c)){
+      /* vần phải nằm cuối tiếng */ if(i+vl.length===ch.length)return esc(ch.slice(0,i).join(""))+`<span class="vanc">${esc(ch.slice(i,i+vl.length).join(""))}</span>`}}}return esc(word)}
+const hl=s=>s.split(/(\s+)/).map(w=>{const m=w.match(/^(.*?)([.,!?]*)$/);return /\s/.test(w)||!w?w:colorVan(m[1])+esc(m[2])}).join("");
 const norm=w=>w.toLowerCase().replace(/[.,!?"“”]/g,"");
 function compareRead(target,said){const tw=target.split(/\s+/).map(norm).filter(Boolean),hw=said.split(/\s+/).map(norm).filter(Boolean);let p=0;const bad=[];
   tw.forEach(t=>{let f=-1;for(let j=p;j<Math.min(hw.length,p+4);j++){if(hw[j]===t){f=j;break}}
@@ -285,7 +288,7 @@ nguoilon:`<h3>Người lớn kèm bé</h3><p>Bố mẹ, ông bà hay người nh
 tuhoc:`<h3>Bé tự học</h3><p>Bé nghe Sẻ Nâu đọc mẫu và tự bấm. Câu hỏi về truyện bé trả lời bằng cách chạm hình.</p><p><b>Tối về:</b> bố mẹ đọc tin tóm tắt, rồi nghe con đọc lại truyện một lần (khoảng 3 phút) và khen con một câu cụ thể.</p>`};
 function guide(){$("#guide").innerHTML=T(GUIDE[st.who]||GUIDE.nguoilon)+(st.who?`<button class="tbtn" id="chg">Đổi cách học</button>`:"");const c=$("#chg");if(c)c.onclick=act(()=>{st.who=null;st.step="who";save();render()})}
 
-function bar(){const i=STEPS.indexOf(st.step);return `<div class="bar">${i>=1&&!(st.step==="van"&&st.vi===0&&!st.vex)?`<button class="back" id="back">← Quay lại</button>`:""}<div class="prog" aria-label="Tiến độ buổi học"><i style="width:${Math.round((i-1)/(STEPS.length-2)*100)}%"></i></div><span style="font-size:14px;color:var(--mute)">${NAMES[st.step]||""}</span></div>`}
+function bar(){const i=STEPS.indexOf(st.step);return `<div class="bar">${i>=1&&!(st.step==="van"&&st.vi===0)?`<button class="back" id="back">← Quay lại</button>`:""}<div class="prog" aria-label="Tiến độ buổi học"><i style="width:${Math.round((i-1)/(STEPS.length-2)*100)}%"></i></div><span style="font-size:14px;color:var(--mute)">${NAMES[st.step]||""}</span></div>`}
 let lastBubble="";
 function sceneHTML(text){const t=T(text).replace(/<[^>]+>/g,"");lastBubble=t;return `<div class="scene">${LAND}<div id="bird"><div class="idle">${B().svg}</div></div><button class="bubble" data-say="${esc(t)}" style="margin-bottom:22px;text-align:left;cursor:pointer;color:inherit">${T(text)}</button></div>`}
 function hop(ok){const b=$("#bird");if(!b)return;b.classList.remove("hop","shake");void b.offsetWidth;b.classList.add(ok?"hop":"shake")}
@@ -323,14 +326,14 @@ function render(){
   }
   else if(s==="van"){
     const V=VAN[st.vi];
-    P.innerHTML=`${bar()}${sceneHTML(`${st.vex?"Chạm vào chữ để nghe nhé!":"Vần mới đây! Nghe rồi đọc theo nhé."}`)}
-    <div class="big"><mark>${V.v}</mark></div><div class="spell">${V.sp}</div>
-    <div class="row">${hearBtn(V.say,true)}</div>
-    ${st.vex?`<div class="ex">${V.ex.map(w=>`<button class="exw" data-say="${esc(spellSay(w))}" data-sp="1" aria-label="Nghe chữ ${esc(w)}">${PIC[w]}<span>${hl(w)}</span></button>`).join("")}</div>${adult(`đọc mẫu từng chữ: ${V.ex.map(w=>`<b>${esc(spellTxt(w))}</b>`).join(" · ")}. Rồi chỉ từng chữ cho ${C()} tự đọc.`)}`
-      :adult(`<b>${V.sp}</b>. Đọc 1 lần, rồi cho ${C()} đọc theo 2 lần.`)}
-    <div class="row"><button class="btn g" id="nx">${Cap(C())} đọc theo xong</button></div><div class="msg" id="m"></div>`;
-    if(!st.vex)speak(lastBubble).then(()=>speak(V.say,true));
-    $("#nx").onclick=act(()=>{if(!st.vex){st.vex=1;save();render();beep(true)}else{st.vex=0;st.vi++;if(st.vi>=VAN.length){st.vi=0;go("nghe")}else{save();render()}}});
+    P.innerHTML=`${bar()}${sceneHTML(st.vi===0?"Vần mới đây! Nghe rồi đọc theo nhé.":"Thêm một vần mới nhé!")}
+    <div class="big vanc">${V.v}</div>
+    <div class="row" style="margin-top:0">${hearBtn(V.say,true)}</div>
+    <div class="ex">${V.ex.map(w=>{const u=W[w].ung||w;return `<button class="exw" data-say="${esc(spellSay(w)+", "+u)}" data-sp="1" aria-label="Nghe ${esc(u)}">${PIC[w]}<span>${hl(u)}</span></button>`}).join("")}</div>
+    ${adult(`Đọc vần: <b>${V.sp}</b> (bé đọc theo 2 lần). Rồi chỉ từng từ ngữ cho bé đọc: ${V.ex.map(w=>`<b>${esc(spellTxt(w))}</b> → <b>${esc(W[w].ung||w)}</b>`).join(" · ")}.`)}
+    <div class="row"><button class="btn g" id="nx">${Cap(C())} đọc xong</button></div><div class="msg" id="m"></div>`;
+    speak(lastBubble).then(()=>speak(V.say,true));
+    $("#nx").onclick=act(()=>{beep(true);st.vi++;if(st.vi>=VAN.length){st.vi=0;go("nghe")}else{save();render()}});
   }
   else if(s==="nghe"){
     if(st.ni>=st.order.length){go("ghep");return}
@@ -349,7 +352,7 @@ function render(){
       P.innerHTML=`${bar()}${sceneHTML(`Chữ này có vần gì?`)}<div class="pic">${PIC[w]}</div>
       <div class="big">${esc(w)}</div><div class="row">${D.vans.map(v=>`<button class="k" data-v="${v}">${v}</button>`).join("")}</div><div class="msg" id="m"></div>`;
       P.querySelectorAll("[data-v]").forEach(b=>b.onclick=act(()=>{
-        if(b.dataset.v===x.v){P.querySelectorAll("[data-v]").forEach(z=>z.disabled=true);$(".big").innerHTML=hl(w);msg(spellTxt(w),true);sayThen(spellSay(w),()=>{st.nPhase="pic";st.ni++;save();render()},true,1600)}
+        if(b.dataset.v===x.v){P.querySelectorAll("[data-v]").forEach(z=>z.disabled=true);$(".big").innerHTML=hl(w);msg("Đúng rồi!",true);sayThen(spellSay(w),()=>{st.nPhase="pic";st.ni++;save();render()},true,1600)}
         else{st.nErr[w]=(st.nErr[w]||0)+1;save();msg("Thử lại nhé!",false)}}));
     }
   }
@@ -362,20 +365,20 @@ function render(){
     const sel=(k,v)=>p[k]===v;
     const tk=(k,v)=>`<button class="k" data-k="${k}" data-v="${esc(v)}" aria-pressed="${sel(k,v)}"${p.b1?" disabled":""}>${esc(v)}</button>`;
     const dk=([n,svg,lbl])=>`<button class="k dau" data-k="tone" data-v="${n}" aria-pressed="${sel("tone",n)}"${done?" disabled":""}>${svg}<span>${lbl}</span></button>`;
-    const shown=done?esc(g.w):p.b1?esc(p.tone?withTone(base,p.tone):base):esc((p.on||"")+(p.v||""))||"…";
+    const shown=done?hl(g.w):p.b1?esc(p.tone?withTone(base,p.tone):base):esc((p.on||"")+(p.v||""))||"…";
     P.innerHTML=`${bar()}${sceneHTML(p.b1?"Thêm dấu gì nhỉ?":"Ghép chữ giúp Sẻ nhé!")}
     <div class="pic" style="width:min(110px,28vw)">${PIC[g.w]}</div><div class="row">${hearBtn(g.w)}</div>${adult(`"<b>${esc(x.t)}</b>". ${p.b1?`Đã ghép được "${esc(base)}". Giờ ${C()} chọn dấu thanh.`:`${Cap(C())} chọn âm đầu và vần trước.`}${x.hint?" "+esc(x.hint):""}`,true)}
     <div class="big">${shown}</div>
-    ${p.b1?`<p class="spell">${esc(x.os)} – ${esc(x.v)} – ${esc(base)}</p><div class="row">${tshow.map(dk).join("")}</div>`
+    ${p.b1?`<div class="row">${tshow.map(dk).join("")}</div>`
       :`<p class="lbl" style="text-align:center;margin:4px 0 0">Âm đầu</p><div class="row" style="margin-top:4px">${g.ons.map(o=>tk("on",o)).join("")}</div><p class="lbl" style="text-align:center;margin:8px 0 0">Vần</p><div class="row" style="margin-top:4px">${D.vans.map(o=>tk("v",o)).join("")}</div>`}
     <div class="row">${done?`<button class="btn g" id="nx">Tiếp</button>`:p.b1?`<button class="btn" id="ck2"${p.tone?"":" disabled"}>Kiểm tra</button>`:`<button class="btn" id="ck1"${p.on&&p.v?"":" disabled"}>Ghép</button>`}</div><div class="msg" id="m"></div>`;
     if(!p.on&&!p.v&&!p.b1)say(g.w);
     P.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;p[k]=v;save();render();if(k==="on")say(SOUND[v]||v,true);else if(k==="v")say(v,true);else say(v==="ngang"?"không dấu":"dấu "+v)});
     const c1=$("#ck1");if(c1)c1.onclick=act(()=>{
-      if(p.on===x.on&&p.v===x.v){p.b1=true;save();render();msg(`${x.os} – ${x.v} – ${base}`,true);say(`${x.os}, ${x.v}, ${base}`,true)}
+      if(p.on===x.on&&p.v===x.v){p.b1=true;save();render();msg("Đúng rồi!",true);say(`${x.os}, ${x.v}, ${base}`,true)}
       else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false);say(g.w)}});
     const c2=$("#ck2");if(c2)c2.onclick=act(()=>{
-      if(p.tone===x.tone){p.ok=true;save();render();msg(x.tone==="ngang"?`${base} – không dấu`:`${base} – ${x.tone} – ${g.w}`,true);say(x.tone==="ngang"?base:`${base}, ${x.tone}, ${g.w}`,true)}
+      if(p.tone===x.tone){p.ok=true;save();render();msg("Đúng rồi!",true);say(x.tone==="ngang"?base:`${base}, ${x.tone}, ${g.w}`,true)}
       else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false);say(g.w)}});
     const nx=$("#nx");if(nx)nx.onclick=act(()=>{st.gi++;st.pick={};st.topts=null;save();render()});
   }
@@ -419,7 +422,7 @@ function render(){
   else if(s==="viet"){
     setTimeout(()=>say(lastBubble),50);
     P.innerHTML=`${bar()}${sceneHTML("Viết vào vở nhé!")}
-    <div class="story" style="font-size:30px">${D.write.map(([k,v])=>k==="vần"?`1 dòng vần <mark>${v}</mark>`:`1 dòng chữ <span class="tieng">${v}</span>`).join("<br>")}</div>
+    <div class="story" style="font-size:30px">${D.write.map(([k,v])=>k==="vần"?`1 dòng vần <span class="vanc">${v}</span>`:`1 dòng chữ ${hl(v)}`).join("<br>")}</div>
     ${adult(`nhắc ${C()} ngồi thẳng, cầm bút đúng. Không cần máy in, chỉ cần vở ô li của ${C()}.`)}
     <div class="row"><button class="btn g" id="w1">${Cap(C())} viết xong</button><button class="btn o" id="w0">Để mai viết</button></div>`;
     $("#w1").onclick=act(()=>{st.wrote=true;finish()});$("#w0").onclick=act(()=>{st.wrote=false;finish()});
@@ -447,8 +450,8 @@ function render(){
     $("#copy").onclick=act(async()=>{try{await navigator.clipboard.writeText(txt);msg("Đã sao chép. Mở Zalo gia đình rồi dán vào.",true)}catch(e){const t=$("#tx");t.focus();t.select();msg("Chưa sao chép tự động được. Hãy chụp màn hình tin này gửi Zalo.",false)}});
   }
   const back=$("#back");if(back)back.onclick=act(()=>{const t=st.step;
-    if(t==="van"){if(st.vex)st.vex=0;else if(st.vi>0){st.vi--;st.vex=1}}
-    if(t==="nghe"){if(st.nPhase==="van")st.nPhase="pic";else if(st.ni>0){st.ni--;st.nPhase="pic"}else{st.step="van";st.vi=VAN.length-1;st.vex=1}}
+    if(t==="van"){if(st.vi>0)st.vi--}
+    if(t==="nghe"){if(st.nPhase==="van")st.nPhase="pic";else if(st.ni>0){st.ni--;st.nPhase="pic"}else{st.step="van";st.vi=VAN.length-1}}
     else if(t==="ghep"){st.pick={};st.topts=null;if(st.gi>0)st.gi--;else{st.step="nghe";st.ni=st.order.length-1;st.nPhase="pic"}}
     else if(t==="doc"){st.help=false;if(st.pass===1){if(st.si>0)st.si--;else{st.step="ghep";st.gi=GHEP.length-1;st.pick={}}}else if(st.pass===1.5){st.pass=1;st.si=STORY.length-1}else if(st.pass===2)st.pass=1.5;else{if(st.q.length)st.q.pop();else st.pass=2}}
     else if(t==="viet"){st.step="doc";st.pass=3;if(st.q.length)st.q.pop()}
