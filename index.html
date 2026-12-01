@@ -39,13 +39,13 @@ h1{font:800 clamp(24px,4.5vw,44px)/1.05 "Baloo 2",sans-serif;margin:0}
 .day i{font-style:normal;font-size:12px}
 .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-.page{background:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2.5vw,24px)}
+.page{background:var(--paper);}.page.ruled{background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);}.page{border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2.5vw,24px)}
 .garden{display:flex;gap:8px;align-items:center;margin-bottom:6px;font:700 15px "Baloo 2",sans-serif;color:var(--mute)}.garden .cnt{margin-left:auto}
 .plant{flex:0 0 auto;width:44px;text-align:center;font:700 13px/1 "Baloo 2",sans-serif;color:var(--mute)}
 .plant svg{width:44px;height:40px;display:block}
 .plant.b{color:var(--green)}
 .bar{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-.back{font:600 14px "Be Vietnam Pro",sans-serif;min-height:40px;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.back{font:700 22px "Be Vietnam Pro",sans-serif;min-height:48px;min-width:52px;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .prog{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden;min-width:80px}
 .prog i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
 .scene{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:end;border-radius:16px;overflow:hidden;padding:8px 12px 6px;background:linear-gradient(180deg,var(--sky1),var(--sky2));min-height:100px}
@@ -107,6 +107,25 @@ textarea{width:100%;min-height:210px;font:16px/1.5 "Be Vietnam Pro",sans-serif;p
 @media(max-width:600px){.hide-sm{display:none}}
 .big,.story,.exw span,.k,.bubble,.msg,.ex .exw,.viet-line{font-family:var(--sgk)!important}
 .big{font-weight:700!important}.story{font-weight:700!important}
+#topbar{display:none;flex:1;align-items:center;gap:10px}
+body.lesson #topbar{display:flex}body.lesson .title{display:none}body.lesson .head{flex-wrap:nowrap;margin-bottom:8px}
+#topbar .bar{flex:1;margin:0;flex-wrap:nowrap}
+.menu summary.tbtn{font-size:22px;min-width:48px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 12px}
+.menu-box .week{flex-direction:column;margin:0 0 6px;font-size:14px;overflow:visible}.menu-box .day{opacity:1;text-align:left;padding:8px 10px;font-size:14px}
+.menu-box .wk-t{font-weight:700;font-size:13px;color:var(--mute)}
+.today{text-align:center;font:700 17px var(--sgk);color:var(--mute);margin:10px 0 0}
+.who .k{display:flex;align-items:center;gap:14px;min-height:88px}.who .k svg{width:72px;height:72px;flex:0 0 auto}
+.slots{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}
+.slot{min-width:84px;height:84px;border:3px dashed var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;font:800 44px/1 var(--sgk);padding:0 10px}
+.slot.full{border-style:solid;border-color:var(--ink)}.slot.v{color:var(--vanc)}.slot.v.full{border-color:var(--vanc)}
+.k.on-k{border-color:var(--ink)}.k.v-k{color:var(--vanc);border-color:var(--vanc)}.k.v-k[aria-pressed=true]{color:var(--onbtn);background:var(--vanc)}
+.gap16{gap:16px}
+#bird{cursor:pointer}
+.garden[hidden]{display:none!important}.page{padding-top:12px}.confetti{height:60px!important}
+.bigflower{width:200px!important;height:200px!important}
+.msgcard{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.5}
+.msgcard h3{font:700 20px var(--sgk);margin:0 0 6px}.msgcard ul{margin:0;padding-left:20px}.msgcard li{margin:2px 0}
+.adult .row{justify-content:flex-start}
 [data-say]{cursor:pointer}.say-hl{outline:3px dashed var(--acc);outline-offset:3px;border-radius:8px}
 </style>
 </head>
@@ -115,8 +134,9 @@ textarea{width:100%;min-height:210px;font:16px/1.5 "Be Vietnam Pro",sans-serif;p
 
 <div class="band">
   <div class="head">
-    <div><div class="brand">Góc Học Nhỏ · Tuần 13</div><h1>Đọc chắc lớp 1</h1></div>
-    <details class="menu"><summary class="tbtn">Cài đặt</summary><div class="menu-box">
+    <div class="title"><div class="brand">Góc Học Nhỏ</div><h1>Đọc chắc lớp 1</h1></div><div id="topbar"></div>
+    <details class="menu"><summary class="tbtn" aria-label="Cài đặt" title="Cài đặt">⚙</summary><div class="menu-box">
+      <div class="wk-t">Chọn ngày học</div><div class="week" aria-label="Chọn ngày học"></div>
       <button class="tbtn" id="snd" aria-pressed="true">Tiếng: bật</button>
       <button class="tbtn" id="rate">Tốc độ đọc: Vừa</button>
       <button class="tbtn" id="testv">Thử loa</button>
@@ -127,12 +147,8 @@ textarea{width:100%;min-height:210px;font:16px/1.5 "Be Vietnam Pro",sans-serif;p
       <button class="tbtn" id="clr">Xóa dữ liệu trên máy</button>
     </div></details>
   </div>
-  <div class="week" aria-label="Lịch tuần 13">
-    <span class="day on">Ngày 1 · anh, ach</span><span class="day">Ngày 2 · ênh, êch</span><span class="day">Ngày 3 · ang, ăng</span><span class="day">Ngày 4 · c/k, g/gh</span><span class="day">Ngày 5 · đọc 1 phút</span>
-  </div>
-  <section class="page"><div class="garden" id="garden" aria-label="Vườn chữ"></div><div id="page" aria-live="polite"></div></section>
-  <details class="more" id="guidebox"><summary>Hướng dẫn cho người lớn</summary><div id="guide"></div></details>
-  <details class="more"><summary>Về bản mẫu và dữ liệu</summary><p>Mỗi ngày khoảng 10 phút. Không quảng cáo, không tài khoản. Tiến độ chỉ lưu trên máy này, không chụp ảnh bé, không lưu âm thanh. Mặc định không dùng micro. Nếu ba mẹ bật "Nghe con đọc", giọng bé được gửi qua dịch vụ chuyển giọng nói thành chữ của Claude (Anthropic); trang chỉ nhận chữ, không lưu âm thanh, và xóa chữ khi đóng trang.</p><p>Nội dung tự soạn theo nhịp vần của Chương trình GDPT 2018, không chép sách giáo khoa, không hứa hẹn kết quả học tập. Bản mẫu, dùng để hỏi ý kiến phụ huynh.</p></details>
+  <section class="page"><div class="garden" id="garden" aria-label="Vườn chữ" hidden></div><div id="page" aria-live="polite"></div></section>
+  <details class="more" id="guidebox"><summary>Dành cho bố mẹ</summary><div id="guide"></div><h3>Dữ liệu của con</h3><p>Mỗi ngày khoảng 10 phút. Không quảng cáo, không tài khoản. Tiến độ chỉ lưu trên máy này, không chụp ảnh bé, không lưu âm thanh. Mặc định không dùng micro. Nếu ba mẹ bật "Nghe con đọc", giọng bé được gửi qua dịch vụ chuyển giọng nói thành chữ của Claude (Anthropic); trang chỉ nhận chữ, không lưu âm thanh, và xóa chữ khi đóng trang.</p><p>Nội dung tự soạn theo nhịp vần của Chương trình GDPT 2018, không chép sách giáo khoa, không hứa hẹn kết quả học tập. Đang trong giai đoạn dùng thử, rất mong ba mẹ góp ý.</p></details>
 </div>
 
 <script>
@@ -291,7 +307,7 @@ const tapw=s=>`<p>${s.split(" ").map(w=>`<span class="w" data-say="${esc(w.repla
 const STEPS=["who","van","nghe","ghep","doc","viet","xong"];
 const NAMES={van:"Làm quen vần",nghe:"Nghe và chỉ hình",ghep:"Ghép tiếng",doc:"Đọc truyện",viet:"Viết vở",xong:"Xong buổi"};
 
-const fresh=()=>({date:today,day:D.n,step:store.get("ghn-who",null)?(buddy0?"van":"buddy"):"who",who:store.get("ghn-who",null),vi:0,vex:0,ni:0,order:shuffle(NGHE).slice(0,NGHE_N),nPhase:"pic",nErr:{},gi:0,pick:{},gErr:{},si:0,sErr:[0,0,0],pass:1,fluent:null,q:[],wrote:null,bloom:[]});
+const fresh=()=>({xs:0,date:today,day:D.n,step:store.get("ghn-who",null)?(buddy0?"van":"buddy"):"who",who:store.get("ghn-who",null),vi:0,vex:0,ni:0,order:shuffle(NGHE).slice(0,NGHE_N),nPhase:"pic",nErr:{},gi:0,pick:{},gErr:{},si:0,sErr:[0,0,0],pass:1,fluent:null,q:[],wrote:null,bloom:[]});
 let G=store.get("ghn-garden",[]);
 const buddy0=store.get("ghn-buddy",null);
 let curDay=store.get("ghn-day",1);loadDay(curDay);
@@ -300,26 +316,29 @@ if(store.get("ghn-st",null)&&!store.get("ghn-st-d1",null)){store.set("ghn-st-d1"
 let st=store.get(KEY(),null);if(!st||st.date!==today)st=fresh();
 if(st.who&&!["nguoilon","tuhoc"].includes(st.who))st.who="nguoilon";
 const save=()=>{store.set(KEY(),st);if(st.who)store.set("ghn-who",st.who)};
-function switchDay(n){if(!DAYS[n]||n===D.n)return;save();curDay=n;store.set("ghn-day",n);loadDay(n);st=store.get(KEY(),null);if(!st||st.date!==today)st=fresh();week();render();const pg=document.querySelector(".page");if(pg)pg.scrollIntoView({block:"start"})}
+function switchDay(n){const mn=document.querySelector(".menu");if(mn)mn.open=false;if(!DAYS[n]||n===D.n)return;save();curDay=n;store.set("ghn-day",n);loadDay(n);st=store.get(KEY(),null);if(!st||st.date!==today)st=fresh();week();render();const pg=document.querySelector(".page");if(pg)pg.scrollIntoView({block:"start"})}
 function week(){$(".week").innerHTML=DAY_LABELS.map(([n,l])=>DAYS[n]?`<button class="day${n===D.n?" on":""}" data-day="${n}">Ngày ${n} · ${l}</button>`:`<span class="day">Ngày ${n} · ${l} <i>(sắp có)</i></span>`).join("");document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>switchDay(+b.dataset.day))}
 const C=()=>st.who==="tuhoc"?"con":"bé";
 const SELF=()=>st.who==="tuhoc";
 const Cap=s=>s[0].toUpperCase()+s.slice(1);
-const adult=(t0,hide,t=T(t0))=>SELF()?(SPV()||(hide&&HAS())?"":`<details class="adult"><summary>Người lớn đọc giúp bé</summary>${t}</details>`):`<details class="adult"><summary>Gợi ý cho người lớn</summary>${t}</details>`;
+const adult=(t0,hide,t=T(t0))=>SELF()?(SPV()||(hide&&HAS())?"":`<details class="adult"><summary>Nếu có người lớn ngồi cạnh</summary>${t}</details>`):`<details class="adult"><summary>Gợi ý cho người lớn</summary>${t}</details>`;
 const hearBtn=()=>"";
+const KID=(x,c)=>`<circle cx="${x}" cy="${c?30:44}" r="${c?13:10}" fill="#F5C9A0"/><path d="M${x-13} ${c?30:44}q0-16 13-16t13 16q-6-8-13-8t-13 8Z" fill="#3a2a1c"/><rect x="${x-(c?15:11)}" y="${c?46:56}" width="${c?30:22}" height="${c?40:30}" rx="10" fill="${c?"#4A8FD9":"#E86A9A"}"/>`;
+const WHO_PIC={duo:`<svg viewBox="0 0 100 100" aria-hidden="true">${KID(36,1)}${KID(70,0)}<rect x="8" y="88" width="84" height="6" rx="3" fill="#B0782C"/></svg>`,
+solo:`<svg viewBox="0 0 100 100" aria-hidden="true">${KID(50,0)}<path d="M30 84h40l-4-10H34Z" fill="#1F5FBF"/><rect x="8" y="88" width="84" height="6" rx="3" fill="#B0782C"/></svg>`};
 
 function garden(){
   const today=D.vans,n=G.filter(x=>x.s==="bloom").length;
   $("#garden").innerHTML=`<span style="white-space:nowrap">Vườn chữ:</span>`+today.map(v=>{const s=G.find(x=>x.v===v),b=s&&s.s==="bloom",bud=s&&s.s==="bud";
-   return `<span class="plant${b?" b":""}" title="${v}"><svg viewBox="0 0 44 40"><path d="M22 38V${b?14:bud?18:26}" stroke="#2E8B4A" stroke-width="2.5"/><path d="M22 32q-8-1-9-7 6 0 9 7Z" fill="#3BA55C"/>${b?[0,72,144,216,288].map(a=>`<circle cx="${22+5.5*Math.cos(a*Math.PI/180)}" cy="${11+5.5*Math.sin(a*Math.PI/180)}" r="4" fill="#E86A9A"/>`).join("")+`<circle cx="22" cy="11" r="3.2" fill="#F2C230"/>`:bud?`<ellipse cx="22" cy="15" rx="3.5" ry="5" fill="#E86A9A"/>`:`<circle cx="22" cy="25" r="2" fill="#8BC34A"/>`}<path d="M6 38h32" stroke="#8A5A2B" stroke-width="2.5"/></svg>${v}</span>`}).join("")+`<span class="cnt" style="white-space:nowrap">${n}/${GARDEN.length} hoa</span>`;
+   return `<span class="plant${b?" b":""}" title="${v}"><svg viewBox="0 0 44 40"><path d="M22 38V${b?14:bud?18:26}" stroke="#2E8B4A" stroke-width="2.5"/><path d="M22 32q-8-1-9-7 6 0 9 7Z" fill="#3BA55C"/>${b?[0,72,144,216,288].map(a=>`<circle cx="${22+5.5*Math.cos(a*Math.PI/180)}" cy="${11+5.5*Math.sin(a*Math.PI/180)}" r="4" fill="#E86A9A"/>`).join("")+`<circle cx="22" cy="11" r="3.2" fill="#F2C230"/>`:bud?`<ellipse cx="22" cy="15" rx="3.5" ry="5" fill="#E86A9A"/>`:`<circle cx="22" cy="25" r="2" fill="#8BC34A"/>`}<path d="M6 38h32" stroke="#8A5A2B" stroke-width="2.5"/></svg>${v}</span>`}).join("")+(n?`<span class="cnt" style="white-space:nowrap">${n}/${GARDEN.length} hoa</span>`:"");
 }
 const GUIDE={
-nguoilon:`<h3>Người lớn kèm bé</h3><p>Bố mẹ, ông bà hay người nhà đều kèm được. Ở mỗi bài có <b>ô màu vàng</b>: đó là lời người lớn đọc to cho bé nghe. Không cần nhớ cách đánh vần mới.</p><p><b>Khi bé sai:</b> không chê. Bấm Nghe hoặc đọc mẫu một lần, rồi để bé thử lại.</p><p>Cuối buổi có tin nhắn cho bố mẹ: bấm <b>Sao chép</b> rồi dán vào Zalo, hoặc chụp màn hình gửi cũng được.</p>`,
+nguoilon:`<h3>Người lớn kèm bé</h3><p>Bố mẹ, ông bà hay người nhà đều kèm được. Cuối mỗi màn có ô <b>Gợi ý cho người lớn</b>: lời đọc mẫu và nút để người lớn đánh giá. Không cần nhớ cách đánh vần mới.</p><p><b>Khi bé sai:</b> không chê. Chạm vào chữ hoặc vào bạn học để nghe lại, rồi để bé thử lại.</p><p>Cuối buổi có tin nhắn cho bố mẹ: bấm <b>Sao chép</b> rồi dán vào Zalo, hoặc chụp màn hình gửi cũng được.</p>`,
 tuhoc:`<h3>Bé tự học</h3><p>Bé nghe Sẻ Nâu đọc mẫu và tự bấm. Câu hỏi về truyện bé trả lời bằng cách chạm hình.</p><p><b>Tối về:</b> bố mẹ đọc tin tóm tắt, rồi nghe con đọc lại truyện một lần (khoảng 3 phút) và khen con một câu cụ thể.</p>`};
-function guide(){$("#guide").innerHTML=T(GUIDE[st.who]||GUIDE.nguoilon)+(st.who?`<button class="tbtn" id="chg">Đổi cách học</button>`:"");const c=$("#chg");if(c)c.onclick=act(()=>{st.who=null;st.step="who";save();render()})}
+function guide(){$("#guide").innerHTML=T(GUIDE[st.who]||GUIDE.nguoilon)+`<p>${SPV()?"Máy này có giọng tiếng Việt: Sẻ đọc mẫu và đánh vần.":"Máy này chưa có giọng tiếng Việt: phần đánh vần cần người lớn đọc, nên có người lớn ngồi cạnh. Thử loa trong ⚙."}</p>`+(st.who?`<button class="tbtn" id="chg">Đổi cách học</button>`:"");const c=$("#chg");if(c)c.onclick=act(()=>{st.who=null;st.step="who";save();render()})}
 
-function bar(){const i=STEPS.indexOf(st.step);return `<div class="bar">${i>=1&&!(st.step==="van"&&st.vi===0)?`<button class="back" id="back">← Quay lại</button>`:""}<div class="prog" aria-label="Tiến độ buổi học"><i style="width:${Math.round((i-1)/(STEPS.length-2)*100)}%"></i></div><span style="font-size:14px;color:var(--mute)">${NAMES[st.step]||""}</span></div>`}
-let lastBubble="",lastKey="";
+function bar(){const i=STEPS.indexOf(st.step);return `<div class="bar">${i>=1&&!(st.step==="van"&&st.vi===0)?`<button class="back" id="back" aria-label="Quay lại">←</button>`:""}<div class="prog" role="progressbar" aria-label="Tiến độ buổi học: ${NAMES[st.step]||""}"><i style="width:${Math.max(4,Math.round((i-1)/(STEPS.length-2)*100))}%"></i></div></div>`}
+let lastBubble="",lastKey="",backFn=null;
 function intro(key,extra){key=(key==="who"||key==="buddy")?key:D.n+":"+key;if(key===lastKey)return;lastKey=key;const b=lastBubble;setTimeout(()=>{speak(b).then(()=>{if(extra)return extra()})},60)}
 function sceneHTML(text,sayT){const t=T(text).replace(/<[^>]+>/g,"");lastBubble=t;const st2=sayT?T(sayT):t;return `<div class="scene">${LAND}<div id="bird"><div class="idle">${B().svg}</div></div><button class="bubble" data-say="${esc(st2)}" style="margin-bottom:22px;text-align:left;cursor:pointer;color:inherit">${T(text)}</button></div>`}
 function hop(ok){const b=$("#bird");if(!b)return;b.classList.remove("hop","shake");void b.offsetWidth;b.classList.add(ok?"hop":"shake")}
@@ -327,7 +346,14 @@ function msg(t,ok,after,afterSpell){const m=$("#m");if(!m)return;m.className="ms
   if(!ok)setTimeout(()=>speak(T(t)).then(()=>{if(after)speak(after,afterSpell)}),250)}
 function go(step){st.step=step;save();render();const pg=document.querySelector(".page");if(pg&&pg.getBoundingClientRect().top<0)pg.scrollIntoView({block:"start"})}
 
-function render(){_render();const P=$("#page");P.querySelectorAll("details.adult").forEach(d=>{d.style.marginTop="18px";P.appendChild(d)})}
+function render(){$("#topbar").innerHTML="";_render();const P=$("#page");
+  const lesson=["van","nghe","ghep","doc","viet"].includes(st.step)&&!showConsent&&!confirmReset;document.body.classList.toggle("lesson",lesson);
+  const bb=P.querySelector(":scope > .bar");if(bb){if(lesson)$("#topbar").appendChild(bb);else bb.remove()}
+  const gd=$("#garden");gd.hidden=!((st.step==="who"&&G.length)||(st.step==="xong"&&!st.xs));
+  const pg=document.querySelector(".page");if(pg)pg.classList.toggle("ruled",st.step==="viet");
+  P.querySelectorAll("details.adult").forEach(d=>{d.style.marginTop="18px";P.appendChild(d)});
+  const bd=$("#bird");if(bd)bd.onclick=()=>{const bu=P.querySelector(".bubble");if(bu)bu.click()};
+  const bk=$("#back");if(bk&&!bk.onclick)bk.onclick=backFn}
 function _render(){
   const P=$("#page");guide();garden();
   if(showConsent){P.innerHTML=`${sceneHTML("Bật chế độ Sẻ nghe con đọc nhé?")}<div class="adult consent"><b>Dành cho ba mẹ (chế độ thử nghiệm):</b><ol>
@@ -354,8 +380,8 @@ function _render(){
   }
   else if(s==="who"){
     P.innerHTML=`${sceneHTML("Chào bạn! Ai học cùng bạn hôm nay?")}
-    <div class="who">${[["nguoilon","Bé học cùng người lớn"],["tuhoc","Bé tự học"]].map(([k,v])=>`<button class="k" data-who="${k}">${v}</button>`).join("")}</div>
-    <p class="note" style="text-align:center">Mỗi buổi khoảng 10 phút. ${SPV()?"Máy này có giọng tiếng Việt, Sẻ sẽ đọc mẫu.":"Máy này chưa có giọng tiếng Việt: phần đánh vần cần người lớn đọc, nên có người lớn ngồi cạnh."}</p>`;
+    <div class="who">${[["nguoilon","Bé học cùng người lớn",WHO_PIC.duo],["tuhoc","Bé tự học",WHO_PIC.solo]].map(([k,v,pic])=>`<button class="k" data-who="${k}">${pic}<span>${v}</span></button>`).join("")}</div>
+    <p class="today">Hôm nay: Ngày ${D.n} · vần ${D.vans.join(", ")} · 10 phút</p>`;
     intro("who");
     P.querySelectorAll("[data-who]").forEach(b=>b.onclick=act(()=>{st.who=b.dataset.who;go(buddy?"van":"buddy")}));
   }
@@ -399,23 +425,24 @@ function _render(){
     if(!st.topts||st.topts[0]!==x.tone)st.topts=[x.tone,...shuffle(DAU.map(t=>t[0]).filter(t=>t!==x.tone)).slice(0,2)];
     const tshow=DAU.filter(t=>st.topts.includes(t[0]));
     const sel=(k,v)=>p[k]===v;
-    const tk=(k,v)=>`<button class="k" data-k="${k}" data-v="${esc(v)}" aria-pressed="${sel(k,v)}"${p.b1?" disabled":""}>${esc(v)}</button>`;
+    const tk=(k,v)=>`<button class="k ${k}-k" data-k="${k}" data-v="${esc(v)}" aria-pressed="${sel(k,v)}"${p.b1?" disabled":""}>${esc(v)}</button>`;
     const dk=([n,svg,lbl])=>`<button class="k dau" data-k="tone" data-v="${n}" aria-pressed="${sel("tone",n)}"${done?" disabled":""}>${svg}<span>${lbl}</span></button>`;
     const shown=done?hl(g.w):p.b1?esc(p.tone?withTone(base,p.tone):base):esc((p.on||"")+(p.v||""))||"…";
     P.innerHTML=`${bar()}${sceneHTML(p.b1?"Thêm dấu gì nhỉ?":"Ghép chữ giúp Sẻ nhé!")}
     <div class="pic" style="width:min(110px,28vw)" data-say="${esc(x.t)}">${PIC[g.w]}</div><div class="row">${hearBtn(g.w)}</div>${adult(`"<b>${esc(x.t)}</b>". ${p.b1?`Đã ghép được "${esc(base)}". Giờ ${C()} chọn dấu thanh.`:`${Cap(C())} chọn âm đầu và vần trước.`}${x.hint?" "+esc(x.hint):""}`,true)}
-    <div class="big" data-say="${esc(done?g.w:p.b1?(p.tone?withTone(base,p.tone):base):(p.on||"")+(p.v||""))}">${shown}</div>
-    ${p.b1?`<div class="row">${tshow.map(dk).join("")}</div>`
-      :`<p class="lbl" style="text-align:center;margin:4px 0 0">Âm đầu</p><div class="row" style="margin-top:4px">${g.ons.map(o=>tk("on",o)).join("")}</div><p class="lbl" style="text-align:center;margin:8px 0 0">Vần</p><div class="row" style="margin-top:4px">${D.vans.map(o=>tk("v",o)).join("")}</div>`}
-    <div class="row">${done?`<button class="btn g" id="nx">Tiếp</button>`:p.b1?`<button class="btn" id="ck2"${p.tone?"":" disabled"}>Kiểm tra</button>`:`<button class="btn" id="ck1"${p.on&&p.v?"":" disabled"}>Ghép</button>`}</div><div class="msg" id="m"></div>`;
+    ${p.b1?`<div class="big" data-say="${esc(done?g.w:(p.tone?withTone(base,p.tone):base))}">${shown}</div><div class="row gap16">${tshow.map(dk).join("")}</div>`
+      :`<div class="slots"><div class="slot${p.on?" full":""}" data-say="${esc(p.on?(SOUND[p.on]||p.on):"")}">${esc(p.on||"")}</div><div class="slot v${p.v?" full":""}" data-say="${esc(p.v||"")}">${esc(p.v||"")}</div></div>
+      <div class="row gap16" style="margin-top:6px">${g.ons.map(o=>tk("on",o)).join("")}</div><div class="row gap16">${D.vans.map(o=>tk("v",o)).join("")}</div>`}
+    <div class="row">${done?`<button class="btn g" id="nx">Tiếp</button>`:""}</div><div class="msg" id="m"></div>`;
     if(!p.b1)intro("g"+st.gi,()=>speak(g.w));
-    P.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;p[k]=v;save();render();if(k==="on")say(SOUND[v]||v,true);else if(k==="v")say(v,true);else say(v==="ngang"?"không dấu":"dấu "+v)});
-    const c1=$("#ck1");if(c1)c1.onclick=act(()=>{
+    const check1=()=>{
       if(p.on===x.on&&p.v===x.v){p.b1=true;save();lastKey=D.n+":gb"+st.gi;render();msg("Đúng rồi!",true);speak(`${x.os}, ${x.v}, ${base}`,true).then(()=>speak(lastBubble))}
-      else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false,g.w)}});
-    const c2=$("#ck2");if(c2)c2.onclick=act(()=>{
+      else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false,g.w)}};
+    const check2=()=>{
       if(p.tone===x.tone){p.ok=true;save();render();msg("Đúng rồi!",true);say(x.tone==="ngang"?base:`${base}, ${x.tone}, ${g.w}`,true)}
-      else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false,g.w)}});
+      else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false,g.w)}};
+    P.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{if(lock)return;const k=b.dataset.k,v=b.dataset.v;p[k]=v;save();render();
+      if(k==="tone"){lock=true;setTimeout(()=>lock=false,380);check2()}else if(p.on&&p.v){lock=true;setTimeout(()=>lock=false,380);check1()}else if(k==="on")say(SOUND[v]||v,true);else say(v,true)});
     const nx=$("#nx");if(nx)nx.onclick=act(()=>{st.gi++;st.pick={};st.topts=null;save();render()});
   }
   else if(s==="doc"){
@@ -433,18 +460,17 @@ function _render(){
         ${adult(`1) Đánh vần tiếng có vần mới: ${hardW.map(w=>`<b>${esc(SPELL[w.toLowerCase()])}</b>`).join(" · ")}. 2) Đọc mẫu cả câu: "<b>${esc(t)}</b>", chỉ tay theo từng chữ. 3) Để ${C()} đọc lại.`)}
         <div class="row"><button class="btn g" data-r="1">${Cap(C())} đọc lại được</button></div>`
       :`${sceneHTML(`Câu ${st.si+1}/3. Bạn đọc to nhé!`)}<div class="story">${tapw(t)}</div>
-        ${adult(`Để ${C()} <b>tự đọc trước</b>, chỉ tay theo từng chữ. Tiếng gạch chân là tiếng có vần mới. Đọc được thì bấm "${Cap(C())} đọc được", vấp thì bấm "Cần giúp".`)}
-        <div class="row"><button class="btn g" data-r="1">${Cap(C())} đọc được</button><button class="btn o" data-r="0">Cần giúp</button></div>`}
+        ${adult(`Để ${C()} <b>tự đọc trước</b>, chỉ tay theo từng chữ. Phần màu đỏ là vần mới. Nếu ${C()} vấp, bấm nút dưới đây để xem cách giúp.<div class="row"><button class="btn o" data-r="0">${Cap(C())} cần giúp</button></div>`)}
+        <div class="row"><button class="btn g" data-r="1">✓ Xong</button></div>`}
     else if(st.pass===1.5){body=`${sceneHTML("Đọc cùng nhau nhé!")}<div class="story">${STORY.map(tapw).join("")}</div>${adult(`Người lớn và ${C()} cùng đọc to cả bài một lượt.`)}<div class="row"><button class="btn g" id="cung">Đã đọc cùng</button></div>`}
-    else if(st.pass===2){body=`${sceneHTML("Tự đọc cả bài nhé!")}<div class="story">${STORY.map(tapw).join("")}</div>${adult(`Không đọc mẫu nữa. Nghe ${C()} tự đọc cả bài rồi chọn:`)}
-      <div class="row"><button class="btn g" data-f="1">Đọc trơn</button><button class="btn o" data-f="0">Còn ngắc ngứ</button></div>`}
+    else if(st.pass===2){body=`${sceneHTML("Tự đọc cả bài nhé!")}<div class="story">${STORY.map(tapw).join("")}</div>${adult(`Không đọc mẫu nữa. Nghe ${C()} tự đọc cả bài, rồi đánh giá (không bắt buộc):
+<div class="row"><button class="btn g" data-f="1">Đọc trơn</button><button class="btn o" data-f="0">Còn ngắc ngứ</button></div>`)}
+      <div class="row"><button class="btn g" data-f="s">✓ Xong</button></div>`}
     else{const q=QS[st.q.length];
       if(!q){go("viet");return}
-      if(SELF()){const qi=st.q.length;const opts=st.qo&&st.qo.i===qi?st.qo.o:(st.qo={i:qi,o:shuffle(QOPT[qi].map((o,k)=>k))}).o;
-        body=`${sceneHTML("Chạm vào hình đúng nhé!")}<div class="story q" style="font-size:30px" data-say="${esc(q[0])}">${esc(q[0])}</div><div class="row">${hearBtn(q[0])}</div>
-        <div class="cards">${opts.map(k=>`<button class="card" data-qa="${k}" aria-label="${esc(QOPT[qi][k][0])}">${PIC[QOPT[qi][k][1]]||QOPT[qi][k][1]}</button>`).join("")}</div>`}
-      else body=`${sceneHTML("Sẻ hỏi nè!")}<div class="story q" style="font-size:30px" data-say="${esc(q[0])}">${esc(q[0])}</div><div class="row">${hearBtn(q[0])}</div>${adult(`hỏi "${esc(q[0])}". ${Cap(C())} trả lời bằng lời. Câu trả lời đúng: <b>${esc(q[1])}</b>.`)}
-      <div class="row"><button class="btn g" data-q="1">Trả lời đúng</button><button class="btn o" data-q="0">Chưa đúng</button></div>`}
+      {const qi=st.q.length;const opts=st.qo&&st.qo.i===qi?st.qo.o:(st.qo={i:qi,o:shuffle(QOPT[qi].map((o,k)=>k))}).o;
+        body=`${sceneHTML("Chạm vào hình đúng nhé!")}<div class="story q" style="font-size:24px" data-say="${esc(q[0])}">${esc(q[0])}</div><div class="row">${hearBtn(q[0])}</div>
+        <div class="cards">${opts.map(k=>`<button class="card" data-qa="${k}" aria-label="${esc(QOPT[qi][k][0])}">${PIC[QOPT[qi][k][1]]||QOPT[qi][k][1]}</button>`).join("")}</div>${SELF()?"":adult(`Đọc câu hỏi cho ${C()} nghe nếu cần. Câu trả lời đúng: <b>${esc(q[1])}</b>. Để ${C()} tự chạm hình.`)}`}}
     const micOn=LISTEN()&&!SELF()&&((st.pass===1&&!st.help)||st.pass===2);
     P.innerHTML=`${bar()}${body}${micOn?micPanel():""}<div class="msg" id="m"></div>`;
     if(micOn)wireMic(st.pass===1?STORY[st.si]:STORY.join(" "),st.pass===1?"c"+st.si:"all");
@@ -468,24 +494,30 @@ function _render(){
     const hard=[...new Set([...nErr,...gErr])].slice(0,2);const good=D.good.find(w=>!hard.includes(w))||D.good[0];
     const reread=st.sErr.map((n,i)=>n>0?i+1:0).filter(Boolean);
     const d=new Date().toLocaleDateString("vi-VN");
+    const nOk=st.order.filter(w=>!st.nErr[w]).length,gOk=GHEP.filter(g=>!st.gErr[g.w]).length;
     const lines=[`Góc Học Nhỏ · ${d} · Ngày ${D.n}: vần ${D.vans.join(", ")}`,`Cách học: ${SELF()?"con tự học":"có người lớn kèm"}`,
-      hard.length?`Chữ cần ôn thêm: ${hard.join(", ")}`:`Nghe và ghép chữ: con làm đúng hết`,
-      `Đọc truyện "${D.title}": ${st.fluent===null?"con tự đọc (chưa có người lớn nghe)":st.fluent?"tự đọc trơn cả bài":"còn ngắc ngứ"}${reread.length?` (câu ${reread.join(", ")} ${SELF()?"con nghe mẫu":"phải đọc lại"})`:""}`,
+      `Nghe chọn hình: đúng ngay ${nOk}/${st.order.length} · Ghép chữ: đúng ngay ${gOk}/${GHEP.length}`,...(hard.length?[`Chữ cần ôn thêm: ${hard.join(", ")}`]:[]),
+      `Đọc truyện "${D.title}": ${st.fluent===null?(SELF()?"con tự đọc (chưa có người lớn nghe)":"con đã đọc (người lớn chưa đánh giá)"):st.fluent?"tự đọc trơn cả bài":"còn ngắc ngứ"}${reread.length?` (câu ${reread.join(", ")} ${SELF()?"con nghe mẫu":"phải đọc lại"})`:""}`,
       ...(Object.values(memASR).flat().length?[`Sẻ nghe con đọc (máy, có thể chưa chính xác): nên đọc lại chữ ${[...new Set(Object.values(memASR).flat())].slice(0,3).join(", ")}`]:[]),`Trả lời câu hỏi về truyện: ${st.q.filter(Boolean).length}/${QS.length}`,`Viết vở: ${st.wrote?"đã viết 3 dòng":"hẹn mai viết"}`,
       `Tối nay bố mẹ (3 phút): nghe con đọc lại truyện một lần${hard.length?`, cùng con đọc lại chữ ${hard[0]}`:""}, và khen một câu cụ thể, ví dụ "Con đọc chữ ${good} rất rõ".`,`Mai học: ${D.next}.`];
     const txt=lines.join("\n");
     const bloomed=G.filter(x=>D.vans.includes(x.v));
-    P.innerHTML=`${sceneHTML(`Hoan hô! Bạn giỏi quá! ${bloomed.every(x=>x.s==="bloom")?"Hoa nở rồi!":"Có nụ hoa mới!"}`)}
+    if(!st.xs){garden();const gd=$("#garden");gd.hidden=false;
+    P.innerHTML=`${sceneHTML(`Hoan hô! Bạn giỏi quá! ${bloomed.length&&bloomed.every(x=>x.s==="bloom")?"Hoa nở rồi!":"Có nụ hoa mới!"}`)}
     <svg class="bigflower" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 58V28" stroke="#2E8B4A" stroke-width="4"/><path d="M30 48q-12-2-14-12 10 0 14 12Z" fill="#3BA55C"/>${[0,72,144,216,288].map(a=>`<circle cx="${30+11*Math.cos(a*Math.PI/180)}" cy="${22+11*Math.sin(a*Math.PI/180)}" r="9" fill="#E86A9A"/>`).join("")}<circle cx="30" cy="22" r="7" fill="#F2C230"/></svg><div class="confetti" aria-hidden="true">${Array.from({length:14},(_,i)=>`<span style="left:${4+i*7}%;background:${["#E86A9A","#F2C230","#3BA55C","#1F5FBF"][i%4]};animation-delay:${(i%5)*.12}s"></span>`).join("")}</div>
-    <h3 style="font:700 20px 'Baloo 2';margin:6px 0">Tin nhắn cho bố mẹ</h3>
-    <textarea id="tx" readonly aria-label="Tin nhắn cho bố mẹ">${esc(txt)}</textarea>
-    <div class="row"><button class="btn" id="copy">Sao chép để dán vào Zalo</button></div>
-    <p class="note" style="text-align:center">Không có tên con trong tin. Sao chép không được thì chụp màn hình tin này gửi Zalo cũng được. Giờ mình cất máy nhé!</p><div class="msg" id="m"></div>`;
+    <div class="row"><button class="btn" id="give">Đưa máy cho bố mẹ</button></div>`;
     beep(true);intro("xong");hop(true);
-    const tx=$("#tx");tx.style.height=(tx.scrollHeight+6)+"px";
-    $("#copy").onclick=act(async()=>{try{await navigator.clipboard.writeText(txt);msg("Đã sao chép. Mở Zalo gia đình rồi dán vào.",true)}catch(e){const t=$("#tx");t.focus();t.select();msg("Chưa sao chép tự động được. Hãy chụp màn hình tin này gửi Zalo.",false)}});
+    $("#give").onclick=act(()=>{st.xs=1;save();render();window.scrollTo(0,0)});
+    }else{
+    const head=lines[0],body=lines.slice(1);
+    P.innerHTML=`<div class="msgcard" id="tx"><h3>Tin nhắn cho bố mẹ</h3><div style="color:var(--mute);font-size:14px;margin-bottom:6px">${esc(head)}</div><ul>${body.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>
+    <div class="row">${navigator.share?`<button class="btn" id="share">Gửi qua Zalo</button>`:""}<button class="btn ${navigator.share?"o":""}" id="copy">Sao chép tin nhắn</button></div>
+    <p class="note" style="text-align:center">Không có tên con trong tin. Không gửi được thì chụp màn hình tin này. Giờ mình cất máy nhé!</p><div class="msg" id="m"></div>`;
+    const sh=$("#share");if(sh)sh.onclick=act(async()=>{try{await navigator.share({text:txt})}catch(e){}});
+    $("#copy").onclick=act(async()=>{try{await navigator.clipboard.writeText(txt);msg("Đã sao chép. Mở Zalo gia đình rồi dán vào.",true)}catch(e){msg("Chưa sao chép tự động được. Hãy chụp màn hình tin này gửi Zalo.",false)}});
+    }
   }
-  const back=$("#back");if(back)back.onclick=act(()=>{const t=st.step;
+  backFn=act(()=>{const t=st.step;
     if(t==="van"){if(st.vi>0)st.vi--}
     if(t==="nghe"){if(st.nPhase==="van")st.nPhase="pic";else if(st.ni>0){st.ni--;st.nPhase="pic"}else{st.step="van";st.vi=VAN.length-1}}
     else if(t==="ghep"){st.pick={};st.topts=null;if(st.gi>0)st.gi--;else{st.step="nghe";st.ni=st.order.length-1;st.nPhase="pic"}}
@@ -498,7 +530,7 @@ function _render(){
 function finish(){
   const err=v=>NGHE.filter(w=>W[w].v===v).reduce((a,w)=>a+(st.nErr[w]||0)+(st.gErr[w]||0),0);
   D.vans.forEach(v=>{const ok=(st.fluent===true||(st.fluent===null&&!st.sErr.some(n=>n>0)))&&err(v)<=1;const cur=G.find(x=>x.v===v);const s=ok?"bloom":"bud";if(cur){if(cur.s!=="bloom")cur.s=s}else G.push({v,s})});
-  store.set("ghn-garden",G);go("xong");
+  store.set("ghn-garden",G);st.xs=0;go("xong");
 }
 $("#snd").onclick=()=>{sound=!sound;store.set("ghn-snd",sound);$("#snd").textContent=`Tiếng: ${sound?"bật":"tắt"}`;$("#snd").setAttribute("aria-pressed",sound)};
 $("#snd").textContent=`Tiếng: ${sound?"bật":"tắt"}`;
