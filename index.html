@@ -123,6 +123,8 @@ body.lesson #topbar{display:flex}body.lesson .title{display:none}body.lesson .he
 .k.on-k{border-color:var(--ink)}.k.v-k{color:var(--vanc);border-color:var(--vanc)}.k.v-k[aria-pressed=true]{color:var(--onbtn);background:var(--vanc)}
 .gap16{gap:16px}
 #bird{cursor:pointer}
+[data-k]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.ghost{box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:.95}
+.drop-on{outline:4px solid var(--green);outline-offset:3px;background:light-dark(#e8f6ec,#173322)}.drop-no{outline:4px dashed var(--amber,#b26a00);outline-offset:3px}
 .garden[hidden]{display:none!important}.page{padding-top:12px}.confetti{height:60px!important}
 .bigflower{width:200px!important;height:200px!important}
 .msgcard{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.5}
@@ -431,10 +433,10 @@ function _render(){
     const tk=(k,v)=>`<button class="k ${k}-k" data-k="${k}" data-v="${esc(v)}" aria-pressed="${sel(k,v)}"${p.b1?" disabled":""}>${esc(v)}</button>`;
     const dk=([n,svg,lbl])=>`<button class="k dau" data-k="tone" data-v="${n}" aria-pressed="${sel("tone",n)}"${done?" disabled":""}>${svg}<span>${lbl}</span></button>`;
     const shown=done?hl(g.w):p.b1?esc(p.tone?withTone(base,p.tone):base):esc((p.on||"")+(p.v||""))||"…";
-    P.innerHTML=`${bar()}${sceneHTML(p.b1?"Thêm dấu gì nhỉ?":"Ghép chữ giúp Sẻ nhé!")}
+    P.innerHTML=`${bar()}${sceneHTML(p.b1?"Kéo dấu lên chữ nhé!":"Kéo chữ vào ô trống nhé!")}
     <div class="pic" style="width:min(110px,28vw)" data-say="${esc(x.t)}">${PIC[g.w]}</div><div class="row">${hearBtn(g.w)}</div>${adult(`"<b>${esc(x.t)}</b>". ${p.b1?`Đã ghép được "${esc(base)}". Giờ ${C()} chọn dấu thanh.`:`${Cap(C())} chọn âm đầu và vần trước.`}${x.hint?" "+esc(x.hint):""}`,true)}
     ${p.b1?`<div class="big" data-say="${esc(done?g.w:(p.tone?withTone(base,p.tone):base))}">${shown}</div><div class="row gap16">${tshow.map(dk).join("")}</div>`
-      :`<div class="slots"><div class="slot${p.on?" full":""}" data-say="${esc(p.on?(SOUND[p.on]||p.on):"")}">${esc(p.on||"")}</div><div class="slot v${p.v?" full":""}" data-say="${esc(p.v||"")}">${esc(p.v||"")}</div></div>
+      :`<div class="slots"><div class="slot o${p.on?" full":""}" data-say="${esc(p.on?(SOUND[p.on]||p.on):"")}">${esc(p.on||"")}</div><div class="slot v${p.v?" full":""}" data-say="${esc(p.v||"")}">${esc(p.v||"")}</div></div>
       <div class="row gap16" style="margin-top:6px">${g.ons.map(o=>tk("on",o)).join("")}</div><div class="row gap16">${D.vans.map(o=>tk("v",o)).join("")}</div>`}
     <div class="row">${done?`<button class="btn g" id="nx">Tiếp</button>`:""}</div><div class="msg" id="m"></div>`;
     if(!p.b1)intro("g"+st.gi,()=>speak(g.w));
@@ -444,8 +446,24 @@ function _render(){
     const check2=()=>{
       if(p.tone===x.tone){p.ok=true;save();render();msg("Đúng rồi!",true);say(x.tone==="ngang"?base:`${base}, ${x.tone}, ${g.w}`,true)}
       else{st.gErr[g.w]=(st.gErr[g.w]||0)+1;save();msg("Thử lại nhé!",false,g.w)}};
-    P.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{if(lock)return;const k=b.dataset.k,v=b.dataset.v;p[k]=v;save();render();
-      if(k==="tone"){lock=true;setTimeout(()=>lock=false,380);check2()}else if(p.on&&p.v){lock=true;setTimeout(()=>lock=false,380);check1()}else if(k==="on")say(SOUND[v]||v,true);else say(v,true)});
+    const pick=(k,v)=>{if(lock)return;p[k]=v;save();render();
+      if(k==="tone"){lock=true;setTimeout(()=>lock=false,380);check2()}else if(p.on&&p.v){lock=true;setTimeout(()=>lock=false,380);check1()}else if(k==="on")say(SOUND[v]||v,true);else say(v,true)};
+    /* Kéo thả: kéo âm đầu vào ô trái, vần vào ô phải, dấu lên chữ. Chạm một lần cũng được. */
+    P.querySelectorAll("[data-k]").forEach(b=>{if(b.disabled)return;const k=b.dataset.k,v=b.dataset.v;
+      b.onclick=e=>{if(e.detail===0)pick(k,v)};
+      b.onpointerdown=e=>{if(lock||e.button>0)return;e.preventDefault();const sx=e.clientX,sy=e.clientY;let ghost=null,over=null;
+        const ok=el=>el&&(k==="tone"?el.classList.contains("big"):el.classList.contains(k==="on"?"o":"v"));
+        const clear=()=>P.querySelectorAll(".drop-on,.drop-no").forEach(x=>x.classList.remove("drop-on","drop-no"));
+        const move=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;
+          if(!ghost&&Math.hypot(dx,dy)>8){const r=b.getBoundingClientRect();ghost=b.cloneNode(true);ghost.classList.add("ghost");ghost.removeAttribute("data-k");
+            ghost.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:50;pointer-events:none`;document.body.appendChild(ghost);b.style.opacity=".35";
+            if(k!=="tone")say(k==="on"?(SOUND[v]||v):v,true)}
+          if(ghost){ghost.style.transform=`translate(${dx}px,${dy}px) scale(1.1)`;const el=document.elementFromPoint(ev.clientX,ev.clientY);over=el&&el.closest(".slot,.big");clear();if(over)over.classList.add(ok(over)?"drop-on":"drop-no")}};
+        const up=()=>{document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);clear();
+          if(!ghost){pick(k,v);return}
+          ghost.remove();b.style.opacity="";
+          if(ok(over))pick(k,v);else if(over&&k!=="tone"){msg(k==="on"?"Âm đầu đặt ở ô bên trái nhé!":"Vần đặt ở ô bên phải nhé!",false)}};
+        document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)}});
     const nx=$("#nx");if(nx)nx.onclick=act(()=>{st.gi++;st.pick={};st.topts=null;save();render()});
   }
   else if(s==="doc"){
