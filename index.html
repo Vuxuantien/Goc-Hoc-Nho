@@ -114,7 +114,12 @@ body.lesson #topbar{display:flex}body.lesson .title{display:none}body.lesson .he
 #topbar .bar{flex:1;margin:0;flex-wrap:nowrap}
 .menu summary.tbtn{font-size:22px;min-width:48px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 12px}
 .menu-box .week{flex-direction:column;margin:0 0 6px;font-size:14px;overflow:visible}.menu-box .day{opacity:1;text-align:left;padding:8px 10px;font-size:14px}
-.menu-box .wk-t{font-weight:700;font-size:13px;color:var(--mute)}
+.head{position:relative}.head .menu{flex:0 0 auto}.head .menu.lessons{position:static}.lbox{right:0!important;left:auto;top:54px!important}.lbtn{font-size:17px!important;gap:4px;white-space:nowrap}body.lesson .lbtn span{display:none}
+.lbox{width:min(320px,calc(100vw - 32px));max-height:75vh;overflow:auto;gap:6px}
+.lsem{font:800 18px var(--sgk);margin:4px 0 0}.lsub{font-weight:700;font-size:13px;color:var(--mute);margin-top:6px;text-transform:uppercase;letter-spacing:.03em}
+.lrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:16px "Be Vietnam Pro",sans-serif;padding:10px 12px;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer}
+.lrow b{flex:0 0 auto;font-family:var(--sgk)}.lrow span{flex:1;font-family:var(--sgk)}.lrow i{font-style:normal;color:var(--green);font-weight:700;font-size:14px}
+.lrow.on{border-color:var(--btn);background:light-dark(#fff3e8,#2a2016)}.lrow.off{opacity:.6;cursor:default}.lrow.off i{color:var(--mute);font-weight:500}
 .today{text-align:center;font:700 17px var(--sgk);color:var(--mute);margin:10px 0 0}
 .who .k{display:flex;align-items:center;gap:14px;min-height:88px}.who .k svg{width:72px;height:72px;flex:0 0 auto}
 .slots{display:flex;justify-content:center;gap:12px;margin:10px 0 26px}
@@ -151,14 +156,13 @@ body.lesson #topbar{display:flex}body.lesson .title{display:none}body.lesson .he
 <div class="band">
   <div class="head">
     <div class="title"><div class="brand">Góc Học Nhỏ</div><h1>Đọc chắc lớp 1</h1></div><div id="topbar"></div>
+    <details class="menu lessons"><summary class="tbtn lbtn" aria-label="Chọn bài học">📚<span> Bài học</span></summary><div class="menu-box lbox" id="lbox"></div></details>
     <details class="menu"><summary class="tbtn" aria-label="Cài đặt" title="Cài đặt">⚙</summary><div class="menu-box">
-      <div class="wk-t">Chọn ngày học</div><div class="week" aria-label="Chọn ngày học"></div>
       <button class="tbtn" id="snd" aria-pressed="true">Tiếng: bật</button>
       <button class="tbtn" id="rate">Tốc độ đọc: Vừa</button>
       <button class="tbtn" id="testv">Thử loa</button>
       <span class="tbtn" id="voice" style="cursor:default;border-style:dashed">Giọng: …</span>
       <button class="tbtn" id="lis" hidden>Nghe con đọc: tắt</button>
-      <button class="tbtn" id="exm">📝 Ôn thi cuối học kì 1</button>
       <button class="tbtn" id="bud">Đổi bạn học</button>
       <button class="tbtn" id="rst">Làm lại buổi học</button>
       <button class="tbtn" id="clr">Xóa dữ liệu trên máy</button>
@@ -326,7 +330,7 @@ const tapw=s=>`<p>${s.split(" ").map(w=>`<span class="w" data-say="${esc(w.repla
 const STEPS=["who","van","nghe","ghep","doc","viet","xong"];
 const NAMES={van:"Làm quen vần",nghe:"Nghe và chỉ hình",ghep:"Ghép tiếng",doc:"Đọc truyện",viet:"Viết vở",xong:"Xong buổi"};
 
-const fresh=()=>({xs:0,date:today,day:D.n,step:store.get("ghn-who",null)?(buddy0?"van":"buddy"):"who",who:store.get("ghn-who",null),vi:0,vex:0,ni:0,order:shuffle(NGHE).slice(0,NGHE_N),nPhase:"pic",nErr:{},gi:0,pick:{},gErr:{},si:0,sErr:[0,0,0],pass:1,fluent:null,q:[],wrote:null,bloom:[]});
+const fresh=()=>({xs:0,date:today,day:D.n,step:store.get("ghn-who",null)?(store.get("ghn-buddy",null)?"van":"buddy"):"who",who:store.get("ghn-who",null),vi:0,vex:0,ni:0,order:shuffle(NGHE).slice(0,NGHE_N),nPhase:"pic",nErr:{},gi:0,pick:{},gErr:{},si:0,sErr:[0,0,0],pass:1,fluent:null,q:[],wrote:null,bloom:[]});
 let G=store.get("ghn-garden",[]);
 const buddy0=store.get("ghn-buddy",null);
 let curDay=store.get("ghn-day",1);loadDay(curDay);
@@ -335,8 +339,18 @@ if(store.get("ghn-st",null)&&!store.get("ghn-st-d1",null)){store.set("ghn-st-d1"
 let st=store.get(KEY(),null);if(!st||st.date!==today)st=fresh();
 if(st.who&&!["nguoilon","tuhoc"].includes(st.who))st.who="nguoilon";
 const save=()=>{store.set(KEY(),st);if(st.who)store.set("ghn-who",st.who)};
-function switchDay(n){const mn=document.querySelector(".menu");if(mn)mn.open=false;if(!DAYS[n]||n===D.n)return;save();curDay=n;store.set("ghn-day",n);loadDay(n);st=store.get(KEY(),null);if(!st||st.date!==today)st=fresh();week();render();const pg=document.querySelector(".page");if(pg)pg.scrollIntoView({block:"start"})}
-function week(){$(".week").innerHTML=DAY_LABELS.map(([n,l])=>DAYS[n]?`<button class="day${n===D.n?" on":""}" data-day="${n}">Ngày ${n} · ${l}</button>`:`<span class="day">Ngày ${n} · ${l} <i>(sắp có)</i></span>`).join("");document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>switchDay(+b.dataset.day))}
+function switchDay(n){document.querySelectorAll("details.menu").forEach(m=>m.open=false);if(ex.on){ex.on=false;exSave();if(n===D.n){render();window.scrollTo(0,0);return}}if(!DAYS[n]||n===D.n)return;save();curDay=n;store.set("ghn-day",n);loadDay(n);st=store.get(KEY(),null);if(!st||st.date!==today)st=fresh();week();render();const pg=document.querySelector(".page");if(pg)pg.scrollIntoView({block:"start"})}
+function week(){const box=$("#lbox");if(!box)return;
+  const dayDone=n=>{const d=DAYS[n];return d&&d.vans.every(v=>G.some(x=>x.v===v))};
+  box.innerHTML=`<div class="lsem">Học kì 1</div><div class="lsub">Bài hằng ngày · 10 phút</div>`+
+    DAY_LABELS.map(([n,l])=>DAYS[n]?`<button class="lrow${!ex.on&&n===D.n?" on":""}" data-day="${n}"><b>Ngày ${n}</b><span>${l}</span>${dayDone(n)?'<i>✓</i>':""}</button>`:`<div class="lrow off"><b>Ngày ${n}</b><span>${l}</span><i>sắp có</i></div>`).join("")+
+    `<div class="lsub">Ôn thi cuối học kì 1</div>`+
+    EXAMS.map((e,i)=>`<button class="lrow${ex.on&&ex.d===i?" on":""}" data-exo="${i}"><b>Đề ${i+1}</b><span>${esc(e.t)}</span>${exDone.includes(i)?'<i>✓</i>':""}</button>`).join("")+
+    `<div class="lsem">Học kì 2</div><div class="lrow off"><span>Các bài học kì 2</span><i>sắp có</i></div>`;
+  box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>switchDay(+b.dataset.day));
+  box.querySelectorAll("[data-exo]").forEach(b=>b.onclick=()=>{document.querySelectorAll("details.menu").forEach(m=>m.open=false);if(!st.who){st.who="nguoilon";save()}
+    const i=+b.dataset.exo;if(!(ex.on&&ex.d===i)){ex={on:true,d:i,part:"read",qi:0,first:[],xf:null};exReset();exSave()}render();window.scrollTo(0,0)});
+}
 const C=()=>st.who==="tuhoc"?"con":"bé";
 const SELF=()=>st.who==="tuhoc";
 const Cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -365,7 +379,7 @@ function msg(t,ok,after,afterSpell){const m=$("#m");if(!m)return;m.className="ms
   if(!ok)setTimeout(()=>speak(T(t)).then(()=>{if(after)speak(after,afterSpell)}),250)}
 function go(step){st.step=step;save();render();const pg=document.querySelector(".page");if(pg&&pg.getBoundingClientRect().top<0)pg.scrollIntoView({block:"start"})}
 
-function render(){$("#topbar").innerHTML="";_render();const P=$("#page");
+function render(){$("#topbar").innerHTML="";_render();week();const P=$("#page");
   const lesson=!showConsent&&!confirmReset&&(ex.on?(ex.d!=null&&ex.part!=="end"):["van","nghe","ghep","doc","viet"].includes(st.step));document.body.classList.toggle("lesson",lesson);
   const bb=P.querySelector(":scope > .bar");if(bb){if(lesson)$("#topbar").appendChild(bb);else bb.remove()}
   const gd=$("#garden");gd.hidden=ex.on||!((st.step==="who"&&G.length)||(st.step==="xong"&&!st.xs));
@@ -682,8 +696,9 @@ $("#testv").onclick=()=>showVoiceTest();
 document.addEventListener("click",e=>{const m=e.target.closest&&e.target.closest("#m");if(m&&m.dataset.say)say(m.dataset.say)});
 const rateLabel=()=>{$("#rate").textContent=`Tốc độ đọc: ${RATE_LBL[rateKey]}`};rateLabel();
 $("#rate").onclick=()=>{const ks=Object.keys(RATES);rateKey=ks[(ks.indexOf(rateKey)+1)%ks.length];store.set("ghn-rate",rateKey);rateLabel();speak("Xin chào, mình là Sẻ Nâu.")};
-document.querySelectorAll(".menu-box button").forEach(b=>b.addEventListener("click",()=>{const m=document.querySelector(".menu");if(m)m.open=false}));
-$("#exm").onclick=()=>{if(!st.who){st.who="nguoilon";save()}ex={on:true,d:null};exSave();render();window.scrollTo(0,0)};
+document.querySelectorAll(".menu-box button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("details.menu").forEach(m=>m.open=false)}));
+document.querySelectorAll("details.menu").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){document.querySelectorAll("details.menu").forEach(o=>{if(o!==d)o.open=false});if(d.classList.contains("lessons"))week()}}));
+document.addEventListener("click",e=>{if(!e.target.closest||e.target.closest("details.menu"))return;document.querySelectorAll("details.menu").forEach(m=>m.open=false)});
 $("#bud").onclick=()=>{st.back=st.step;st.step="buddy";render()};
 $("#clr").onclick=()=>{try{localStorage.removeItem("ghn-st");localStorage.removeItem("ghn-garden");localStorage.removeItem("ghn-listen")}catch(e){}G=[];st=fresh();if(listen)listen={on:false};lisLabel();render()};
 buddy=store.get("ghn-buddy",null);applyTheme();week();
