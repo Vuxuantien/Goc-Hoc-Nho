@@ -139,6 +139,10 @@ code{display:block;word-break:break-all;font-size:12px;background:rgba(255,249,2
 
   <div class="panel"><label class="t">Năm nay bé đã cố gắng điều gì? <span class="small">(tối đa 3)</span></label><div class="chips" id="praise"></div></div>
 
+  <div class="panel"><label class="t" for="vsel">Giọng Ông già Noel</label>
+    <select id="vsel" style="width:100%;font:600 17px Lora,serif;padding:10px 12px;border-radius:14px;border:1px solid var(--gold2);background:rgba(255,249,236,.95);color:var(--ink)"></select>
+    <div class="row" style="margin-top:10px"><button class="btn o" id="vtest">🔊 Nghe thử giọng Ông</button></div>
+    <p class="hint" id="vnote">Máy chỉ có giọng nữ thì Ông sẽ nói trầm hơn cho giống ông cụ.</p></div>
   <div class="panel"><label class="t" for="wish">Điều ước của bé <span class="small">(không bắt buộc)</span></label>
     <input id="wish" type="text" maxlength="30" autocomplete="off" placeholder="Ví dụ: một chiếc xe đạp"></div>
 
@@ -234,7 +238,16 @@ function letter(name,wish,pk){const ps=pk.map(i=>PRAISE[i]).filter(Boolean);
     `Chúc ${name} và cả nhà một mùa Giáng sinh thật ấm áp!`]}
 
 /* ---------- giọng đọc ---------- */
-let vv=null;const lv=()=>{try{vv=speechSynthesis.getVoices().find(v=>/^vi([-_]|$)/i.test(v.lang))||null}catch(e){}};
+let vv=null,viList=[];
+const MALE=/nam\b|male|\bman\b|minh|quang|vi-vn-x-(vic|vid|vif)|vietnamese.*(2|4)/i,FEMALE=/female|linh|an\b|mai|hoai|thu|lan|vi-vn-x-(gft|vie)/i;
+const isMale=v=>!!v&&MALE.test(v.name)&&!/female/i.test(v.name);
+const lv=()=>{try{viList=speechSynthesis.getVoices().filter(v=>/^vi([-_]|$)/i.test(v.lang))}catch(e){viList=[]}
+  const saved=ST.get("noel-voice","");vv=viList.find(v=>v.name===saved)||viList.find(isMale)||viList[0]||null;fillVoices()};
+const pitchFor=v=>isMale(v)?.85:.42;const rateFor=v=>isMale(v)?.9:.82;
+function fillVoices(){const sel=document.getElementById("vsel");if(!sel)return;
+  if(!viList.length){sel.innerHTML='<option>Máy chưa có giọng tiếng Việt</option>';sel.disabled=true;document.getElementById("vnote").textContent="Máy này chưa có giọng tiếng Việt: bố mẹ đọc thư cho bé nhé. (Android: Cài đặt → Chuyển văn bản thành giọng nói → tải gói tiếng Việt.)";return}
+  sel.disabled=false;sel.innerHTML=viList.map((v,i)=>`<option value="${i}"${v===vv?" selected":""}>${isMale(v)?"👴 Giọng nam":"Giọng "+(i+1)}: ${esc(v.name.replace(/Microsoft |Google |\(.*?\)/g,"").trim()||v.name)}</option>`).join("");
+  document.getElementById("vnote").textContent=viList.some(isMale)?"Máy có giọng nam, Ông sẽ dùng giọng nam. Bố mẹ có thể chọn giọng khác và nghe thử.":"Máy chỉ có giọng nữ nên Ông sẽ nói trầm hơn cho giống ông cụ. Bố mẹ nghe thử nhé."}
 if("speechSynthesis" in window){lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}}
 
 /* ---------- nhạc Jingle Bells (giai điệu dân gian) bằng Web Audio ---------- */
@@ -299,7 +312,7 @@ function showCard(d){V=d;document.body.classList.add("view");window.scrollTo(0,0
   $("#certList").innerHTML="";(pk.length?pk.map(i=>PRAISE[i]):["là một em bé ngoan"]).forEach(t=>{const li=document.createElement("li");li.textContent=t;$("#certList").appendChild(li)});
   $("#ownbar").hidden=!own;$("#cta").hidden=!!own;
   const cv=$("#cover");cv.classList.remove("open");cv.style.display="";cv.style.pointerEvents=""}
-const speak=t=>{if(!vv||!V)return Promise.resolve();return new Promise(res=>{try{speechSynthesis.cancel()}catch(e){}const nm=V.name;const u=new SpeechSynthesisUtterance(vv.localService===true?t:t.split(nm).join("con"));u.voice=vv;u.lang=vv.lang||"vi-VN";u.rate=.92;u.pitch=.75;u.onend=u.onerror=()=>res();if(gain)gain.gain.value=.025;setTimeout(()=>speechSynthesis.speak(u),150);setTimeout(res,30000)}).then(()=>{if(gain)gain.gain.value=.08})};
+const speak=t=>{if(!vv||!V)return Promise.resolve();return new Promise(res=>{try{speechSynthesis.cancel()}catch(e){}const nm=V.name;const u=new SpeechSynthesisUtterance(vv.localService===true?t:t.split(nm).join("con"));u.voice=vv;u.lang=vv.lang||"vi-VN";u.rate=rateFor(vv);u.pitch=pitchFor(vv);u.onend=u.onerror=()=>res();if(gain)gain.gain.value=.025;setTimeout(()=>speechSynthesis.speak(u),150);setTimeout(res,30000)}).then(()=>{if(gain)gain.gain.value=.08})};
 const readAll=()=>speak(letter(V.name,V.wish,V.pk).join(" ")+" Ông già Noel.");
 function burst(n){for(let i=0;i<n;i++){const e=document.createElement("div");e.className="burst";e.textContent=["✦","✧","❤","★"][i%4];e.style.left=(30+Math.random()*40)+"vw";e.style.top=(50+Math.random()*25)+"vh";e.style.setProperty("--dx",(Math.random()*60-30)+"vw");e.style.animationDelay=(i*.04)+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}}
 $("#openBtn").onclick=()=>{const cv=$("#cover");if(cv.classList.contains("open"))return;cv.classList.add("open");startMusic();burst(22);setTimeout(()=>{cv.style.display="none"},1350);
@@ -311,6 +324,8 @@ $("#down").onclick=()=>window.scrollBy({top:window.innerHeight*.7,behavior:"smoo
 
 
 /* ---------- tạo thiệp ---------- */
+$("#vsel").onchange=()=>{const v=viList[+$("#vsel").value];if(v){vv=v;ST.set("noel-voice",v.name)}};
+$("#vtest").onclick=()=>{if(!vv){msg("Máy này chưa có giọng tiếng Việt.",false);return}try{speechSynthesis.cancel()}catch(e){}const nm=cap(clean($("#nm").value))||"con";const u=new SpeechSynthesisUtterance(`Hô hô hô! Ông già Noel đây. Chào ${vv.localService===true?nm:"con"} nhé!`);u.voice=vv;u.lang=vv.lang||"vi-VN";u.rate=rateFor(vv);u.pitch=pitchFor(vv);setTimeout(()=>speechSynthesis.speak(u),120)};
 $("#make").onclick=()=>{const name=cap(clean($("#nm").value).slice(0,15)),wish=clean($("#wish").value).slice(0,30);
   if(!name){msg("Bố mẹ nhập tên gọi ở nhà của bé trước nhé.",false);$("#nm").focus();return}
   ST.set("noel-n",name);ST.set("noel-w",wish);ST.set("noel-p",picked);
