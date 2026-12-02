@@ -18,7 +18,7 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:radial-gradient(120% 80% at 50% 0%,#5b1020 0%,var(--velvet) 40%,var(--velvet2) 100%) fixed;color:var(--cream);font:17px/1.6 "Lora",Georgia,serif;min-height:100vh;overflow-x:hidden}
-.gold{background:linear-gradient(100deg,#9C7A1C 0%,#F7E7A1 25%,#D4AF37 50%,#FFF3C4 70%,#B8902A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+.gold{padding:.14em .12em .06em;margin:-.14em -.12em -.06em;line-height:1.25!important;background:linear-gradient(100deg,#9C7A1C 0%,#F7E7A1 25%,#D4AF37 50%,#FFF3C4 70%,#B8902A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:200% 0}}
 .script{font-family:"Great Vibes",cursive;font-weight:400}
 .serif{font-family:"Playfair Display",Georgia,serif}
@@ -58,7 +58,7 @@ a{color:var(--gold1)}
 body.view #make-ui{display:none}body.view #card{display:block}
 .cover{position:fixed;inset:0;z-index:20}
 .cover .half{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(120% 90% at 50% 40%,#6a1426,#2a0610);transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
-.cover .half.l{left:0;border-right:2px solid var(--gold2)}.cover .half.r{right:0;border-left:2px solid var(--gold2)}
+.cover .half.l{left:0;box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.45)}.cover .half.r{right:0;box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.45)}
 .cover .frame{position:absolute;inset:14px;border:1px solid rgba(212,175,55,.7);border-radius:18px;pointer-events:none;transition:opacity .6s}
 .cover .frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(212,175,55,.35);border-radius:14px}
 .cover.open .half.l{transform:translateX(-102%)}.cover.open .half.r{transform:translateX(102%)}.cover.open .frame,.cover.open .cv{opacity:0;pointer-events:none}
@@ -162,7 +162,6 @@ code{display:block;word-break:break-all;font-size:12px;background:rgba(255,249,2
     <div class="paper" id="paper"></div>
     <div class="row"><button class="btn o" id="readBtn">🔊 Ông đọc thư</button></div>
     <div class="sec" style="margin-top:56px"><div class="cert"><div class="medal">🏅</div><h3 class="gold">Giấy khen Bé Ngoan 2026</h3><div class="small">Ông già Noel ghi tên</div><div class="nm script gold" id="certName"></div><div class="small">vào Sổ Bé Ngoan năm nay vì đã</div><ul id="certList"></ul></div></div>
-    <div class="sec"><div class="h3s gold">Còn bao lâu đến đêm Giáng sinh?</div><div class="cd" id="cd"></div></div>
     <div class="sec"><div class="h3s gold">Gửi lời cảm ơn Ông</div><div class="small">Bé chạm vào nút để gửi lời cảm ơn tới Ông nhé!</div><div class="row"><button class="btn" id="thanks">💌 Cảm ơn Ông!</button></div></div>
     <div class="sec" id="cta"><div class="small">Bố mẹ muốn tạo thiệp cho bé nhà mình?</div><div class="row"><a class="btn o" href="./" style="text-decoration:none;display:inline-flex;align-items:center">Tạo thiệp miễn phí</a></div></div>
     <div class="wmbar" id="wmbar"></div>
@@ -252,7 +251,7 @@ $("#readBtn").onclick=()=>{[...$("#paper").querySelectorAll("p")].forEach(e=>e.c
 $("#thanks").onclick=()=>{burst(26);speak(`Hô hô hô! Ông cảm ơn ${V.name} nhiều lắm. Giáng sinh vui vẻ nhé!`)};
 $("#music").onclick=()=>musicOn?stopMusic():startMusic();
 $("#down").onclick=()=>window.scrollBy({top:window.innerHeight*.7,behavior:"smooth"});
-const cd=()=>{const t=new Date("2026-12-24T18:00:00+07:00")-new Date();const el=$("#cd");if(t<=0){el.innerHTML='<b class="gold" style="font:800 28px Playfair Display">Giáng sinh vui vẻ!</b>';return}const d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,mi=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;el.innerHTML=[[d,"ngày"],[h,"giờ"],[mi,"phút"],[s,"giây"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("")};cd();setInterval(cd,1000);
+
 
 /* ---------- tạo thiệp ---------- */
 $("#make").onclick=()=>{const name=cap(clean($("#nm").value).slice(0,15)),wish=clean($("#wish").value).slice(0,30);
