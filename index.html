@@ -139,6 +139,10 @@ body.lesson #topbar{display:flex}body.lesson .title{display:none}body.lesson .he
 @keyframes pop{50%{transform:scale(1.35)}}
 .k.exd.lock{opacity:.7;border-style:dashed}
 .weakcard{display:flex;flex-direction:column;gap:6px;margin:12px 0;padding:14px;border-radius:14px;border:2px solid #E59A3A;background:#FFF1DF;color:#5A3300;font:600 16px/1.4 var(--sgk)}.weakcard b{font:800 19px var(--sgk)}.weakcard .btn{align-self:flex-start;margin-top:4px}
+.bankd{margin:12px 0;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}.bankd summary{cursor:pointer;font:800 19px var(--sgk);padding:4px 0}.bankd summary small{font:600 15px var(--sgk);opacity:.7}.bankd .freetag{display:inline-block;margin:6px 0 2px}
+.bkg{font:800 16px var(--sgk);margin:12px 0 6px;opacity:.8}.bkl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k.bk{font:700 16px/1.25 var(--sgk);min-height:56px;padding:8px 10px;text-align:left;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.k.bk i{font:700 13px var(--sgk);font-style:normal;border-radius:99px;padding:0 8px;background:rgba(0,0,0,.07)}.k.bk i.hi{background:#D8F0DF;color:#1E6B3D}.k.bk i.md{background:#FBEBC5;color:#7A5200}.k.bk i.lo{background:#F8D9D2;color:#9A2F18}
+.mshp{display:block;width:min(100%,300px);margin:8px auto 4px;color:var(--ink)}
 .freetag{align-self:flex-start;font:700 13px var(--sgk);background:#2E9E5B;color:#fff;border-radius:99px;padding:2px 10px}
 .rpt{margin:12px 0;padding:14px;border-radius:14px;background:var(--bg);border:2px solid var(--line)}
 .rpt-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}.rpt-h b{font:800 40px var(--sgk)}.rpt-h span{font:600 15px/1.3 var(--sgk);opacity:.85}
@@ -736,7 +740,7 @@ let sao=store.get("ghn-sao",0);
 const TL={dh:"Đọc câu, chọn hình",rds:"Đọc câu, chọn Đúng/Sai",rloi:"Đọc bài toán có lời",demcau:"Đếm số câu trong bài",hieu:"Đọc hiểu, chọn ý đúng",van:"Tìm tiếng có vần",noi:"Nối cho đúng",
   num:"Tính nhẩm",dau:"Điền dấu >, <, =",sx:"Sắp xếp số",ds:"Đúng/Sai (Toán)",pic:"Phép tính theo tranh",hinh:"Đếm hình",day:"Dãy số, số liền trước/sau",loi:"Toán có lời văn",so:"Số và điền số"};
 function qType(q,sj){if(q.k==="dh")return"dh";if(q.k==="ds")return q.rd?"rds":"ds";
-  if(q.k==="mc"){if(q.rd)return"rloi";if((q.sj||sj)==="tv")return /mấy câu/.test(q.q)?"demcau":"hieu";if(q.pic)return"pic";if(q.tri)return"hinh";if(/dãy số|liền/.test(q.q))return"day";if(/tất cả|còn lại|còn mấy/.test(q.q))return"loi";return"so"}
+  if(q.k==="mc"){if(q.rd)return"rloi";if((q.sj||sj)==="tv")return /mấy câu/.test(q.q)?"demcau":"hieu";if(q.pic)return"pic";if(q.tri||q.shp)return"hinh";if(/dãy số|liền/.test(q.q))return"day";if(/tất cả|còn lại|còn mấy/.test(q.q))return"loi";return"so"}
   return q.k}
 const stat=()=>store.get("ghn-stat",{});
 const pct=(ok,n)=>n?Math.round(ok/n*100):0;
@@ -754,7 +758,7 @@ function loiQ(rd){const A=pick(KNAMES),[o,cl]=pick(OBJ),add=Math.random()<.5;let
   else{a=RI(4,10);b=RI(1,a-1);ans=a-b;q=`${A} có ${a} ${o}. ${A} cho bạn ${b} ${cl}. ${A} còn lại mấy ${o}?`}
   const w=[...new Set([ans+1,ans-1>=0?ans-1:ans+2,add?Math.abs(a-b):a+b].filter(x=>x!==ans&&x>=0))].slice(0,2);
   return mkMC(q,[ans,...w].map(n=>`${n} ${cl}`),rd?{rd:1}:{})}
-function GEN(t,used){
+function GEN(t,used){if(typeof BANK!=="undefined"&&BANK[t]){const fr=BANK[t].filter(q=>!used.has(q));if(fr.length){const q=pick(fr);used.add(q);return JSON.parse(JSON.stringify(q))}}
   const tv=()=>{const pool=EXAMS.filter(e=>e.s==="tv").flatMap(e=>e.qs.filter(q=>q.k!=="viet"&&qType(q,"tv")===t).map(q=>Object.assign({},q,{tx:{t:e.t,text:e.text},sj:"tv"})));const fr=pool.filter(q=>!used.has(q.q||q.v||q.l&&q.l[0]));const q=pick(fr.length?fr:pool);used.add(q.q||q.v||q.l&&q.l[0]);return q};
   switch(t){
   case"num":return {k:"num",items:Array.from({length:4},ex2)};
@@ -772,13 +776,75 @@ function GEN(t,used){
   case"dh":{const fr=DH_BANK.filter(d=>!used.has(d[0]));const [t2,o]=pick(fr.length?fr:DH_BANK);used.add(t2);const oo=shuffle(o);return {k:"dh",s:t2,o:oo,a:oo.indexOf(o[0]),rd:1}}
   case"rds":{const fr=shuffle(RDS_BANK.filter(d=>!used.has(d[0]))).slice(0,3);fr.forEach(d=>used.add(d[0]));return {k:"ds",items:fr,rd:1}}
   default:return tv()}}
-function makeLuyen(types){const used=new Set(),qs=[];for(let i=0;i<LUYEN.n;i++)qs.push(GEN(types[i%types.length],used));
+
+/* ===== NGÂN HÀNG BÀI: 16 dạng × 10 câu. Góc Học Nhỏ tự soạn. Dùng cho "Luyện theo dạng bài" và "Luyện thêm". ===== */
+const PASS=[
+{t:"Mèo con và cuộn len",text:["Bà ngồi đan len bên cửa sổ.","Mèo con thấy cuộn len thì thích lắm.","Nó lấy chân vờn cuộn len.","Cuộn len lăn ra giữa nhà.","Bà cười và bế mèo con lên."],
+ h:["Bà ngồi làm gì bên cửa sổ?",["Đan len","Đọc báo","Nấu cơm"]],v:"uôn",n:[["Bà","Mèo con","Cuộn len"],["ngồi đan len.","vờn cuộn len.","lăn ra giữa nhà."]]},
+{t:"Bé tưới cây",text:["Nhà bé có một khu vườn nhỏ.","Sáng nào bé cũng tưới cây.","Cây cà chua đã ra quả đỏ.","Bé rất vui khi thấy cây lớn."],
+ h:["Sáng nào bé cũng làm gì?",["Tưới cây","Đi bơi","Đá bóng"]],v:"ươn",n:[["Nhà bé","Cây cà chua","Bé"],["có một khu vườn nhỏ.","đã ra quả đỏ.","rất vui khi thấy cây lớn."]]},
+{t:"Chú chó Mực",text:["Nhà em có chú chó tên là Mực.","Mực có bộ lông đen bóng.","Mỗi khi em đi học về, Mực chạy ra đón.","Mực vẫy đuôi rối rít.","Em xoa đầu Mực.","Mực thích lắm."],
+ h:["Bộ lông của Mực màu gì?",["Đen bóng","Vàng","Trắng"]],v:"ông",n:[["Chú chó","Khi em đi học về,","Em"],["tên là Mực.","Mực chạy ra đón.","xoa đầu Mực."]]},
+{t:"Đi biển",text:["Hè này, cả nhà em đi biển.","Biển xanh và rộng lắm.","Em cùng bố xây lâu đài cát.","Mẹ nhặt được nhiều vỏ ốc.","Em mong hè sau lại được đi biển."],
+ h:["Em cùng bố làm gì?",["Xây lâu đài cát","Bắt cá","Thả diều"]],v:"ôc",n:[["Biển","Em cùng bố","Mẹ"],["xanh và rộng lắm.","xây lâu đài cát.","nhặt được nhiều vỏ ốc."]]},
+{t:"Bạn mới",text:["Lớp em có một bạn mới.","Bạn tên là Hoa.","Hoa còn rụt rè.","Giờ ra chơi, em rủ Hoa chơi nhảy dây.","Hoa cười rất tươi.","Từ đó, hai bạn chơi thân với nhau."],
+ h:["Bạn mới tên là gì?",["Hoa","Lan","Mai"]],v:"ây",n:[["Lớp em","Hoa","Hai bạn"],["có một bạn mới.","cười rất tươi.","chơi thân với nhau."]]},
+{t:"Trời mưa",text:["Trời đổ mưa to.","Ếch con nhảy ra khỏi hang.","Mưa tạnh, cầu vồng hiện ra.","Ếch con ngồi ngắm cầu vồng."],
+ h:["Mưa tạnh, cái gì hiện ra?",["Cầu vồng","Mặt trăng","Ông mặt trời"]],v:"ang",n:[["Trời","Ếch con","Cầu vồng"],["đổ mưa to.","nhảy ra khỏi hang.","hiện ra."]]},
+{t:"Sinh nhật bé Na",text:["Hôm nay là sinh nhật bé Na.","Mẹ làm một chiếc bánh thật to.","Trên bánh có sáu cây nến.","Cả nhà hát mừng sinh nhật.","Na thổi nến và cười tít mắt."],
+ h:["Trên bánh có mấy cây nến?",["Sáu cây","Năm cây","Bảy cây"]],v:"ôi",n:[["Mẹ","Cả nhà","Na"],["làm một chiếc bánh thật to.","hát mừng sinh nhật.","thổi nến và cười tít mắt."]]},
+{t:"Buổi sáng",text:["Sáng sớm, gà trống gáy ò ó o.","Ông mặt trời thức dậy.","Bé cũng dậy đi học.","Bé chào ông bà rồi mới đi.","Mẹ đưa bé đến trường.","Bé vào lớp đúng giờ."],
+ h:["Ai đưa bé đến trường?",["Mẹ","Bố","Ông"]],v:"ương",n:[["Gà trống","Ông mặt trời","Bé"],["gáy ò ó o.","thức dậy.","vào lớp đúng giờ."]]},
+{t:"Chú thỏ trắng",text:["Thỏ trắng có đôi tai dài.","Thỏ thích ăn cà rốt.","Thỏ chạy nhảy trên bãi cỏ.","Thấy cáo, thỏ chạy vội về hang."],
+ h:["Thỏ thích ăn gì?",["Cà rốt","Cá","Xương"]],v:"ôt",n:[["Thỏ trắng có","Thỏ thích ăn","Thấy cáo, thỏ"],["đôi tai dài.","cà rốt.","chạy vội về hang."]]},
+{t:"Đêm trăng",text:["Đêm nay trăng rất sáng.","Bà kể chuyện cổ tích cho em nghe.","Em ngồi bên bà.","Gió thổi mát rượi.","Em ngủ quên lúc nào không biết."],
+ h:["Bà làm gì cho em nghe?",["Kể chuyện cổ tích","Hát ru","Đọc thơ"]],v:"ăng",n:[["Trăng","Bà","Gió"],["rất sáng.","kể chuyện cổ tích cho em nghe.","thổi mát rượi."]]}];
+const TV_=p=>({tx:{t:p.t,text:p.text},sj:"tv"});
+const MCb=(q,o,x)=>mkMC(q,o.map(String),x);
+const shpSVG=c=>{const order=[];const left=Object.assign({},c);while(Object.values(left).some(v=>v>0))for(const k of ["tron","vuong","tg"])if(left[k]>0){order.push(k);left[k]--}
+  const cols=6,cs=48,rows=Math.ceil(order.length/cols),col=["#F6C445","#7EC8E3","#F4A6A6","#9ED9A0"];
+  return `<svg class="mshp" viewBox="0 0 ${cols*cs} ${rows*cs}" role="img" aria-label="các hình">${order.map((k,i)=>{const x=(i%cols)*cs+cs/2,y=Math.floor(i/cols)*cs+cs/2,f=col[i%4];
+    return k==="tron"?`<circle cx="${x}" cy="${y}" r="17" fill="${f}" stroke="currentColor" stroke-width="3"/>`:k==="vuong"?`<rect x="${x-16}" y="${y-16}" width="32" height="32" fill="${f}" stroke="currentColor" stroke-width="3"/>`:`<path d="M${x} ${y-18} L${x+18} ${y+15} L${x-18} ${y+15}Z" fill="${f}" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`}).join("")}</svg>`};
+const SHPN={tron:"hình tròn",vuong:"hình vuông",tg:"hình tam giác"};
+const RDS_T=["Con cá sống dưới nước.","Con gà có hai chân.","Mùa đông trời lạnh.","Em dùng thước để kẻ.","Lá cây có màu xanh.","Con chim biết hót.","Em rửa tay trước khi ăn.","Quả dưa hấu có ruột đỏ.","Con mèo có bốn chân.","Quả bóng hình tròn.","Nước biển có vị mặn.","Con bò ăn cỏ.","Em đánh răng mỗi sáng.","Quả ớt có vị cay.","Bàn tay có năm ngón.","Con vịt biết bơi.","Kem rất lạnh.","Em đi ngủ vào ban đêm."];
+const RDS_F=["Quả chanh có vị ngọt.","Con chó có hai chân.","Ban đêm có mặt trời.","Con voi rất nhỏ.","Mèo thích ăn cỏ.","Xe đạp có bốn bánh.","Con rùa chạy rất nhanh.","Ông mặt trời mọc vào buổi tối.","Con cá biết leo cây.","Tuyết có màu đen.","Con kiến to hơn con voi.","Đường có vị đắng."];
+const BANK={
+ demcau:PASS.map(p=>Object.assign(MCb("Bài đọc trên có mấy câu?",[p.text.length+" câu",...[4,5,6].filter(n=>n!==p.text.length).map(n=>n+" câu")]),TV_(p))),
+ hieu:PASS.map(p=>Object.assign(MCb(p.h[0],p.h[1]),TV_(p))),
+ van:PASS.map(p=>Object.assign({k:"van",v:p.v},TV_(p))),
+ noi:PASS.map(p=>Object.assign({k:"noi",l:p.n[0],r:p.n[1]},TV_(p))),
+ num:[["1 + 2","5 - 3","4 + 4","9 - 6"],["3 + 3","7 - 2","6 + 2","10 - 5"],["2 + 7","8 - 4","5 + 0","6 - 1"],["4 + 6","9 - 9","3 + 5","7 - 4"],["0 + 8","10 - 3","1 + 6","5 - 2"],["2 + 2 + 3","9 - 3 - 4","5 + 5","8 - 0"],["6 + 3","4 - 4","2 + 8","10 - 9"],["7 + 2","6 - 3","3 + 4 + 1","10 - 2 - 2"],["5 + 4","8 - 5","1 + 1 + 1","9 - 7"],["3 + 6","10 - 4","2 + 5","7 - 7"]].map(items=>({k:"num",items})),
+ dau:[[["2 + 3","6"],["9 - 4","5"],["7","3 + 3"]],[["4 + 4","9"],["10 - 6","3"],["5 + 1","6"]],[["8 - 3","4 + 1"],["6","2 + 5"],["9 - 1","7"]],[["3 + 6","10"],["7 - 5","2"],["4","8 - 3"]],[["5 + 5","10"],["6 - 2","5"],["1 + 7","6"]],
+  [["2 + 6","9 - 1"],["10 - 7","4"],["3","1 + 3"]],[["7 + 1","9"],["8 - 8","0"],["6 + 3","5 + 3"]],[["4 + 3","10 - 4"],["9","5 + 4"],["2 + 2","7 - 2"]],[["10 - 5","6"],["3 + 4","7"],["8","6 + 1"]],[["1 + 8","8 + 1"],["9 - 6","4"],["5","10 - 6"]]].map(items=>({k:"dau",items})),
+ sx:[[[5,1,8,3],"tang"],[[9,4,0,7],"giam"],[[2,10,6,4],"tang"],[[3,8,1,5],"giam"],[[7,0,9,2],"tang"],[[6,10,3,8],"giam"],[[4,9,1,6],"tang"],[[10,5,2,7],"giam"],[[8,3,6,0],"tang"],[[1,9,4,7],"giam"]].map(([nums,dir])=>({k:"sx",nums,dir})),
+ ds:[[["4 + 5 = 9",true],["7 lớn hơn 9.",false],["Số liền trước số 6 là 5.",true]],[["10 - 3 = 6",false],["0 bé hơn 1.",true],["2 + 2 = 4",true]],[["Số lớn nhất có một chữ số là 9.",true],["6 - 4 = 3",false],["5 = 5",true]],[["3 + 4 = 8",false],["10 lớn hơn 8.",true],["Số liền sau số 7 là 8.",true]],[["9 - 5 = 4",true],["4 bé hơn 2.",false],["1 + 0 = 0",false]],
+  [["8 - 8 = 0",true],["Số liền sau số 10 là 9.",false],["6 + 2 = 8",true]],[["2 + 5 = 7",true],["3 lớn hơn 5.",false],["10 - 10 = 0",true]],[["7 - 3 = 5",false],["9 bé hơn 10.",true],["Số liền trước số 1 là 0.",true]],[["5 + 3 = 8",true],["6 + 4 = 9",false],["8 lớn hơn 7.",true]],[["1 + 9 = 10",true],["4 - 0 = 0",false],["2 bé hơn 3.",true]]].map(items=>({k:"ds",items})),
+ pic:[["🐥",2,3],["🐟",4,2],["🌼",1,5],["🚗",3,3],["⭐",5,2],["🍎",2,6],["🐞",4,4],["🎈",3,5],["🐢",1,4],["🍓",6,1]].map(([e,a,b])=>MCb("Phép tính đúng với hình là:",[`${a} + ${b} = ${a+b}`,`${a} + ${b} = ${a+b+1}`,`${a} + ${b+1} = ${a+b+1}`],{pic:[e,a,b]})),
+ hinh:[MCb("Hình bên có mấy hình tam giác?",[3,2,4],{tri:1}),MCb("Hình bên có mấy hình tam giác?",[6,5,3],{tri:2}),
+  ...[[{tron:3,vuong:2,tg:2},"tron"],[{vuong:4,tron:1,tg:2},"vuong"],[{tg:5,tron:2,vuong:1},"tg"],[{tron:2,vuong:2,tg:3},"vuong"],[{tron:5,tg:1,vuong:2},"tron"],[{vuong:3,tg:3,tron:1},"tg"],[{tron:4,vuong:4},"vuong"],[{tg:2,tron:6},"tron"]]
+   .map(([c,k])=>MCb(`Trong hình bên có mấy ${SHPN[k]}?`,[c[k],c[k]+1,c[k]-1>0?c[k]-1:c[k]+2],{shp:c}))],
+ day:[MCb("Số còn thiếu trong dãy số 1; 2; 3; …; 5 là:",[4,6,3]),MCb("Số còn thiếu trong dãy số 0; 2; …; 6; 8 là:",[4,3,5]),MCb("Số còn thiếu trong dãy số 9; 8; 7; …; 5 là:",[6,4,7]),MCb("Số còn thiếu trong dãy số 10; 8; …; 4; 2 là:",[6,5,7]),MCb("Số còn thiếu trong dãy số 3; …; 5; 6; 7 là:",[4,2,8]),
+  MCb("Số còn thiếu trong dãy số 1; 3; 5; …; 9 là:",[7,6,8]),MCb("Số liền sau số 5 là:",[6,4,7]),MCb("Số liền trước số 10 là:",[9,8,10]),MCb("Số liền sau số 0 là:",[1,0,2]),MCb("Số liền trước số 4 là:",[3,5,2])],
+ loi:[["Mai có 3 bông hoa. Lan cho Mai thêm 4 bông hoa. Mai có tất cả mấy bông hoa?",[7,6,8],"bông"],["Trong chuồng có 6 con gà. Có thêm 2 con gà nữa vào chuồng. Trong chuồng có tất cả mấy con gà?",[8,4,9],"con"],
+  ["Nam có 9 viên bi. Nam cho bạn 5 viên bi. Nam còn lại mấy viên bi?",[4,5,3],"viên"],["Trên đĩa có 7 cái bánh. Bé ăn 2 cái bánh. Trên đĩa còn lại mấy cái bánh?",[5,9,4],"cái"],["Tổ Một có 5 bạn, tổ Hai có 4 bạn. Cả hai tổ có tất cả mấy bạn?",[9,8,1],"bạn"],
+  ["Mẹ có 10 quả trứng. Mẹ đã dùng 3 quả. Mẹ còn lại mấy quả trứng?",[7,6,8],"quả"],["Ao nhà bà có 2 con vịt trắng và 5 con vịt xám. Ao có tất cả mấy con vịt?",[7,3,6],"con"],["Hà có 8 cái kẹo. Hà cho em 4 cái kẹo. Hà còn lại mấy cái kẹo?",[4,5,3],"cái"],
+  ["Trên cây có 4 con chim. Thêm 3 con chim bay đến. Trên cây có tất cả mấy con chim?",[7,1,8],"con"],["Lớp em có 10 quả bóng. Các bạn mang ra sân 6 quả. Trong lớp còn lại mấy quả bóng?",[4,5,6],"quả"]].map(([q,o,cl])=>MCb(q,o.map(n=>n+" "+cl))),
+ so:[MCb("Số thích hợp điền vào chỗ chấm: 2 + … = 5",[3,2,7]),MCb("Số thích hợp điền vào chỗ chấm: … + 4 = 9",[5,4,6]),MCb("Số thích hợp điền vào chỗ chấm: 7 - … = 3",[4,3,5]),MCb("Số thích hợp điền vào chỗ chấm: … - 2 = 6",[8,4,7]),MCb("Số thích hợp điền vào chỗ chấm: 5 + … = 10",[5,4,6]),
+  MCb("Số bé nhất có một chữ số là:",[0,1,9]),MCb("Số lớn nhất trong các số 3, 8, 5 là:",[8,5,3]),MCb("Số bé nhất trong các số 7, 2, 9 là:",[2,7,9]),MCb("Số mười viết là:",[10,100,1]),MCb("Số thích hợp điền vào chỗ chấm: 3 + 3 = … + 2",[4,6,3])],
+ dh:DH_BANK.slice(0,10).map(([t2,o])=>{const oo=shuffle(o);return {k:"dh",s:t2,o:oo,a:oo.indexOf(o[0]),rd:1}}),
+ rds:Array.from({length:10},(_,i)=>({k:"ds",rd:1,items:(i<8?[[RDS_T[2*i],true],[RDS_T[2*i+1],true],[RDS_F[i],false]]:[[RDS_T[16+i-8],true],[RDS_F[8+2*(i-8)],false],[RDS_F[9+2*(i-8)],false]])})),
+ rloi:[["Bé có 2 con gấu bông. Bà tặng bé thêm 3 con. Bé có tất cả mấy con gấu bông?",[5,4,6],"con"],["Mẹ mua 6 quả táo. Cả nhà ăn 2 quả. Còn lại mấy quả táo?",[4,8,3],"quả"],["Có 5 bạn chơi đá bóng. Có thêm 3 bạn đến chơi. Có tất cả mấy bạn?",[8,2,7],"bạn"],
+  ["Bố có 9 cái đinh. Bố dùng 6 cái. Bố còn lại mấy cái đinh?",[3,4,2],"cái"],["Trong lọ có 4 bông hoa đỏ và 4 bông hoa vàng. Trong lọ có tất cả mấy bông hoa?",[8,0,7],"bông"],["Bé có 10 nhãn vở. Bé dán 5 nhãn lên vở. Bé còn lại mấy nhãn vở?",[5,4,6],"nhãn"],
+  ["Sân có 1 con chó và 6 con gà. Sân có tất cả mấy con vật?",[7,5,6],"con"],["Trên bàn có 8 cái cốc. Mẹ cất đi 1 cái. Trên bàn còn lại mấy cái cốc?",[7,9,6],"cái"],["Lan gấp được 3 con hạc. Hà gấp được 5 con hạc. Hai bạn gấp được tất cả mấy con hạc?",[8,2,7],"con"],
+  ["Có 7 con chim đậu trên dây điện. Cả 7 con bay đi hết. Trên dây điện còn lại mấy con chim?",[0,7,1],"con"]].map(([q,o,cl])=>MCb(q,o.map(n=>n+" "+cl),{rd:1}))};
+const BANK_GROUPS=[["Đọc giải đố",["dh","rds","rloi"]],["Tiếng Việt",["demcau","hieu","van","noi"]],["Toán",["num","dau","sx","ds","pic","hinh","day","loi","so"]]];
+function makeLuyen(types,n){const used=new Set(),qs=[];for(let i=0;i<(n||LUYEN.n);i++)qs.push(GEN(types[i%types.length],used));
   return {s:"luyen",t:"Luyện thêm: "+types.map(t=>TL[t]).join(", "),types,qs}}
-function startLuyen(types){if(!types||!types.length)return;
+function startLuyen(types,n){if(!types||!types.length)return;
   if(!LUYEN.free){/* sau này: kiểm tra và trừ điểm đã nạp tại đây */}
   store.set("ghn-luyen-n",store.get("ghn-luyen-n",0)+1);
-  ex={v:2,on:true,d:-1,gen:makeLuyen(types.slice(0,2)),part:"q",qi:0,first:[],xf:null,res:{}};exReset();exSave();render();window.scrollTo(0,0)}
-window.__ghnGen={GEN,TL,qType};
+  ex={v:2,on:true,d:-1,gen:makeLuyen(types.slice(0,2),n),part:"q",qi:0,first:[],xf:null,res:{}};exReset();exSave();render();window.scrollTo(0,0)}
+window.__ghnGen={GEN,TL,qType,BANK,strip};
 const freeTag=()=>LUYEN.free?`<span class="freetag">Miễn phí trong thời gian thử</span>`:`<span class="freetag">${LUYEN.cost} điểm / lượt</span>`;
 const locked=i=>!!EXAMS[i].lock&&sao<EXAMS[i].lock;
 const exNo=i=>EXAMS.slice(0,i+1).filter(e=>e.s===EXAMS[i].s).length;
@@ -818,12 +884,12 @@ function exHint(){const P=$("#page"),q=EX().qs[ex.qi],it=ex.it||0;if(!q)return;
 function renderExam(P){
   backFn=act(()=>{if(ex.d==null){ex.on=false}else if(ex.part!=="q"){ex.d=null}else if(ex.qi>0){ex.qi--;exReset()}else if(EX().text){ex.part="read"}else{ex.d=null}exSave();render()});
   if(ex.d==null){
-    P.innerHTML=`${sceneHTML("{N} ơi, mình ôn thi cuối học kì 1 nhé! Chọn một đề.")}<div class="saobox"><b>⭐ ${sao}</b><span>${sao>=SAO_NEED?"Đã mở Kho báu của Sẻ ở phần Toán!":`Tự đọc đúng để nhặt sao. Đủ ${SAO_NEED} sao mở Kho báu của Sẻ (đề Toán thưởng).`}</span></div>${(()=>{const w=weakTypes(2).slice(0,2);return w.length?`<div class="weakcard"><b>Luyện theo điểm yếu</b><span>Con hay sai: ${w.map(t=>TL[t]).join(", ")}</span>${freeTag()}<button class="btn g" id="goLuyen">Luyện thêm ${LUYEN.n} câu</button></div>`:""})()}${Object.entries(SUBJ).map(([k,nm])=>`<div class="exsub">${nm}${k==="doc"?" <small>· con tự đọc, đúng ngay được 1 sao</small>":""}</div><div class="exlist">${EXAMS.map((e,i)=>e.s!==k?"":`<button class="k exd${locked(i)?" lock":""}" data-ex="${i}"><b>${e.lock?"🎁 Đề thưởng":"Đề "+exNo(i)}</b><span>${esc(e.t)}</span>${locked(i)?`<i>🔒 cần ${e.lock} sao (còn ${e.lock-sao})</i>`:exDone.includes(i)?"<i>✓ đã làm</i>":""}</button>`).join("")}</div>`).join("")}
+    P.innerHTML=`${sceneHTML("{N} ơi, mình ôn thi cuối học kì 1 nhé! Chọn một đề.")}<div class="saobox"><b>⭐ ${sao}</b><span>${sao>=SAO_NEED?"Đã mở Kho báu của Sẻ ở phần Toán!":`Tự đọc đúng để nhặt sao. Đủ ${SAO_NEED} sao mở Kho báu của Sẻ (đề Toán thưởng).`}</span></div>${(()=>{const w=weakTypes(2).slice(0,2);return w.length?`<div class="weakcard"><b>Luyện theo điểm yếu</b><span>Con hay sai: ${w.map(t=>TL[t]).join(", ")}</span>${freeTag()}<button class="btn g" id="goLuyen">Luyện thêm ${LUYEN.n} câu</button></div>`:""})()}<details class="bankd"><summary>Luyện theo dạng bài <small>· 10 câu mỗi dạng</small></summary>${freeTag()}${(()=>{const S=stat();return BANK_GROUPS.map(([g,ts])=>`<div class="bkg">${g}</div><div class="bkl">${ts.map(t=>{const v=S[t];return `<button class="k bk" data-bk="${t}"><span>${TL[t]}</span>${v?`<i class="${pct(v.ok,v.n)>=80?"hi":pct(v.ok,v.n)>=50?"md":"lo"}">${pct(v.ok,v.n)}%</i>`:"<i>chưa làm</i>"}</button>`}).join("")}</div>`).join("")})()}</details>${Object.entries(SUBJ).map(([k,nm])=>`<div class="exsub">${nm}${k==="doc"?" <small>· con tự đọc, đúng ngay được 1 sao</small>":""}</div><div class="exlist">${EXAMS.map((e,i)=>e.s!==k?"":`<button class="k exd${locked(i)?" lock":""}" data-ex="${i}"><b>${e.lock?"🎁 Đề thưởng":"Đề "+exNo(i)}</b><span>${esc(e.t)}</span>${locked(i)?`<i>🔒 cần ${e.lock} sao (còn ${e.lock-sao})</i>`:exDone.includes(i)?"<i>✓ đã làm</i>":""}</button>`).join("")}</div>`).join("")}
     <div class="row"><button class="btn o" id="exback">← Về bài học hằng ngày</button></div>
     ${adult(`Đọc giải đố: con TỰ đọc câu ngắn (máy không đọc trước) rồi chọn hình, giải toán có lời hoặc chọn Đúng/Sai. Đúng ngay lần đầu và không bấm "Nhờ đọc giúp" thì được 1 sao; đủ ${SAO_NEED} sao mở đề Toán thưởng. Mục đích: dùng niềm thích Toán để kéo con đọc. Bố mẹ khen sự cố gắng, đừng bắt đọc lại cả câu khi con vấp. Đề Tiếng Việt: đọc thành tiếng một đoạn văn ngắn, rồi 7 câu đọc hiểu (đếm số câu, chọn A/B/C, tìm tiếng có vần, nối, viết tiếp câu vào vở). Đề Toán: 8 câu (tính nhẩm trong phạm vi 10, điền dấu, dãy số, sắp xếp, đúng/sai, phép tính theo tranh, toán có lời văn, đếm hình). Tất cả do Góc Học Nhỏ tự soạn theo dạng đề ôn cuối học kì 1, không phải đề thi thật của trường. Bé chạm vào chữ để nghe khi cần.`)}`;
     intro("exl");
     P.querySelectorAll("[data-ex]").forEach(b=>b.onclick=act(()=>{if(locked(+b.dataset.ex)){msg(`Cần thêm ${EXAMS[+b.dataset.ex].lock-sao} sao nữa. Làm phần Đọc giải đố để nhặt sao nhé!`,false);return}ex=exStart(+b.dataset.ex);exReset();exSave();render();window.scrollTo(0,0)}));
-    $("#exback").onclick=act(()=>{ex.on=false;exSave();render()});const gl=$("#goLuyen");if(gl)gl.onclick=act(()=>startLuyen(weakTypes(2)));return}
+    $("#exback").onclick=act(()=>{ex.on=false;exSave();render()});const gl=$("#goLuyen");if(gl)gl.onclick=act(()=>startLuyen(weakTypes(2)));P.querySelectorAll("[data-bk]").forEach(b=>b.onclick=act(()=>startLuyen([b.dataset.bk],BANK[b.dataset.bk].length)));return}
   const E=EX();
   if(ex.part==="read"){
     P.innerHTML=`${exBar()}${sceneHTML("Phần 1: đọc to cả bài nhé!")}${exPassage(false,true)}
@@ -838,8 +904,8 @@ function renderExam(P){
     const helpB=q.rd?`<div class="row"><button class="btn o sm" id="xhelp">🔊 Nhờ đọc giúp</button></div>`:"";
     if(q.rd&&q.k!=="ds"){const sent=q.k==="dh"?q.s:q.q;bub="{N} tự đọc nhé! Khó thì chạm Nhờ đọc giúp.";
       body=`<div class="exq">Câu ${ex.qi+1}. ${q.k==="dh"?"Đọc câu rồi chạm hình đúng:":"Đọc bài toán rồi chọn đáp án:"}</div><div class="rdbox">${esc(sent).replace(/([0-9]) ([+=-]) (?=[0-9])/g,"$1\u00a0$2\u00a0")}</div>${helpB}${q.k==="dh"?`<div class="dhopts">${q.o.map((o,i)=>`<button class="k dho" data-o2="${i}" aria-label="Hình ${i+1}">${o}</button>`).join("")}</div>`:`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o2="${i}"><b>${"ABC"[i]}.</b> ${esc(o)}</button>`).join("")}</div>`}`}
-    else if(q.k==="mc"){bub=q.pic?"Nhìn hình rồi chọn phép tính đúng nhé!":q.tri?"Đếm kĩ rồi chọn nhé!":"Đọc câu hỏi, rồi chạm đáp án đúng nhé!";
-      body=`${exPassage(false)}<div class="exq" data-say="${esc(sayM(q.q))}">Câu ${ex.qi+1}. ${esc(q.q).replace(/([0-9…]) ([+=-]) (?=[0-9…])/g,"$1\u00a0$2\u00a0")}</div>${q.pic?picHTML(q.pic):""}${q.tri?triSVG(q.tri):""}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o2="${i}" data-say="${esc(sayM(o))}"><b>${"ABC"[i]}.</b> ${esc(o)}</button>`).join("")}</div>`}
+    else if(q.k==="mc"){bub=q.pic?"Nhìn hình rồi chọn phép tính đúng nhé!":(q.tri||q.shp)?"Đếm kĩ rồi chọn nhé!":"Đọc câu hỏi, rồi chạm đáp án đúng nhé!";
+      body=`${exPassage(false)}<div class="exq" data-say="${esc(sayM(q.q))}">Câu ${ex.qi+1}. ${esc(q.q).replace(/([0-9…]) ([+=-]) (?=[0-9…])/g,"$1\u00a0$2\u00a0")}</div>${q.pic?picHTML(q.pic):""}${q.tri?triSVG(q.tri):""}${q.shp?shpSVG(q.shp):""}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o2="${i}" data-say="${esc(sayM(o))}"><b>${"ABC"[i]}.</b> ${esc(o)}</button>`).join("")}</div>`}
     else if(q.k==="num"){bub="Tính rồi chạm số đúng nhé!";const e=q.items[it];
       body=`<div class="exq">Câu ${ex.qi+1}. Tính <span class="mstep">${it+1}/${q.items.length}</span></div><div class="mexp" data-say="${esc(sayM(e+" bằng mấy"))}">${esc(e)} = <span class="mbox">?</span></div>
       <div class="numpad">${Array.from({length:11},(_,n)=>`<button class="k nk" data-nk="${n}">${n}</button>`).join("")}</div>`}
