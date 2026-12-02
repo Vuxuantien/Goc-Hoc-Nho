@@ -128,6 +128,7 @@ body.lesson #topbar{display:flex}body.lesson .title{display:none}body.lesson .he
 .k.on-k{border-color:var(--ink)}.k.v-k{color:var(--vanc);border-color:var(--vanc)}.k.v-k[aria-pressed=true]{color:var(--onbtn);background:var(--vanc)}
 .gap16{gap:16px}
 #bird{cursor:pointer}
+.namebox{max-width:440px;margin:14px auto 0}.namebox label{display:block;font-weight:700;margin-bottom:6px}.namebox input{width:100%;font:700 26px var(--sgk);padding:12px 14px;border:3px solid var(--edge);border-radius:14px;background:var(--paper);color:var(--ink)}.namebox input:focus{outline:3px solid var(--sel);outline-offset:2px}
 .exbox{background:var(--bg);border:2px solid var(--edge);border-radius:14px;padding:10px 12px;margin:10px 0;font:600 19px/1.6 var(--sgk)}.exbox.big2{font-size:24px}.exbox p{margin:0;text-indent:1.2em}.ext{text-align:center;font-weight:700;margin-bottom:4px}
 .exq{font:700 21px/1.4 var(--sgk);margin:12px 0 8px}.big3{font-size:30px;font-weight:800}
 .opts{display:grid;gap:10px}.opt{font:600 20px/1.3 var(--sgk);text-align:left;padding:12px 14px;border:3px solid var(--edge);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer;min-height:56px;width:100%}
@@ -165,11 +166,12 @@ body.lesson #topbar{display:flex}body.lesson .title{display:none}body.lesson .he
       <button class="tbtn" id="lis" hidden>Nghe con đọc: tắt</button>
       <button class="tbtn" id="bud">Đổi bạn học</button>
       <button class="tbtn" id="rst">Làm lại buổi học</button>
+      <button class="tbtn" id="nmb">Tên của bé</button>
       <button class="tbtn" id="clr">Xóa dữ liệu trên máy</button>
     </div></details>
   </div>
   <section class="page"><div class="garden" id="garden" aria-label="Vườn chữ" hidden></div><div id="page" aria-live="polite"></div></section>
-  <details class="more" id="guidebox"><summary>Dành cho bố mẹ</summary><div id="guide"></div><h3>Dữ liệu của con</h3><p>Trang do Góc Học Nhỏ làm. Liên hệ: qua người đã gửi link này cho anh/chị. Không quảng cáo, không tài khoản. Tiến độ học chỉ lưu trên máy này; bấm ⚙ → "Xóa dữ liệu trên máy" để xóa. Chúng tôi không nhận tên, ảnh hay giọng của bé. Khi mở trang, máy chủ GitHub và Google Fonts (phông chữ) ghi địa chỉ IP như mọi trang web. Tin nhắn cuối buổi chỉ rời máy khi ba mẹ tự bấm gửi; nên gửi riêng cho người nhà. Chế độ "Nghe con đọc" chỉ có khi mở trong Claude, mặc định tắt: giọng bé được Claude (Anthropic) chuyển thành chữ, trang không lưu âm thanh; chữ chỉ hiện trong buổi học và trong tin nhắn nếu ba mẹ gửi.</p><p>Nội dung tự soạn theo nhịp vần của Chương trình GDPT 2018, không chép sách giáo khoa, không hứa hẹn kết quả học tập. Đang trong giai đoạn dùng thử, rất mong ba mẹ góp ý.</p></details>
+  <details class="more" id="guidebox"><summary>Dành cho bố mẹ</summary><div id="guide"></div><h3>Dữ liệu của con</h3><p>Trang do Góc Học Nhỏ làm. Liên hệ: qua người đã gửi link này cho anh/chị. Không quảng cáo, không tài khoản. Tiến độ học chỉ lưu trên máy này; bấm ⚙ → "Xóa dữ liệu trên máy" để xóa. Chúng tôi không nhận tên, ảnh hay giọng của bé. Tên gọi ở nhà (nếu ba mẹ nhập) chỉ lưu trên máy, không có trong tin nhắn; giọng đọc chỉ gọi tên khi giọng chạy ngay trên máy, còn lại gọi "bạn". Khi mở trang, máy chủ GitHub và Google Fonts (phông chữ) ghi địa chỉ IP như mọi trang web. Tin nhắn cuối buổi chỉ rời máy khi ba mẹ tự bấm gửi; nên gửi riêng cho người nhà. Chế độ "Nghe con đọc" chỉ có khi mở trong Claude, mặc định tắt: giọng bé được Claude (Anthropic) chuyển thành chữ, trang không lưu âm thanh; chữ chỉ hiện trong buổi học và trong tin nhắn nếu ba mẹ gửi.</p><p>Nội dung tự soạn theo nhịp vần của Chương trình GDPT 2018, không chép sách giáo khoa, không hứa hẹn kết quả học tập. Đang trong giai đoạn dùng thử, rất mong ba mẹ góp ý.</p></details>
 </div>
 
 <script>
@@ -202,7 +204,8 @@ function viSpeak(text,rate){return new Promise(res=>{
       setTimeout(()=>{if(!started&&!fin)end(true,"chưa xác nhận phát")},2500)}catch(e){end(false,String(e))}};
   try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,120)}else go()}catch(e){go()}})}
 const ttsStop=()=>{try{if(tts&&tts.stop)tts.stop()}catch(e){}};
-function speak(t0,spell){const t=typeof T==="function"?T(t0):t0;if(!t)return Promise.resolve();if(!spell)spTok++;
+const nameSafe=()=>!!(viVoice&&viVoice.localService===true);
+function speak(t0,spell){let t=typeof T==="function"?T(t0):t0;if(t&&kidName&&!nameSafe()&&t.includes(kidName))t=capS(t.split(kidName).join("bạn"));if(!t)return Promise.resolve();if(!spell)spTok++;
   try{if(curA){curA.pause();curA=null}}catch(e){}ttsStop();
   const a=AUDIO[t.toLowerCase()];
   if(a)return new Promise(res=>{try{speechSynthesis.cancel()}catch(e){}const el=new Audio(a);curA=el;el.onended=el.onerror=()=>res();el.play().catch(()=>res())});
@@ -228,7 +231,11 @@ meo:{full:"Mèo Mướp",short:"Mèo",acc:"#C23C7A",btn:"#A8306A",sky1:"#FFE0EC"
 rua:{full:"Rùa Xanh",short:"Rùa",acc:"#1F7A8C",btn:"#17697A",sky1:"#CDEFF5",sky2:"#EFFFF6",h1:"#7FCFC0",h2:"#4FB0A5",bg:"#E2F6F2",svg:`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="34" cy="100" rx="10" ry="7" fill="#7DBE5B"/><ellipse cx="80" cy="100" rx="10" ry="7" fill="#7DBE5B"/><path d="M14 92q4-44 46-46 40 2 44 46Z" fill="#2E8B57"/><path d="M42 58l18-8 18 8v18l-18 8-18-8Z" fill="#3FAE6E" stroke="#1f6b40" stroke-width="2"/><path d="M22 86l14-14M98 86 84 72M60 84v8" stroke="#1f6b40" stroke-width="3"/><rect x="10" y="88" width="98" height="8" rx="4" fill="#C9A24A"/><circle cx="104" cy="66" r="15" fill="#7DBE5B"/><g class="eye"><circle cx="108" cy="62" r="4" fill="#1d140c"/><circle cx="109" cy="61" r="1.3" fill="#fff"/></g><path d="M104 72q5 3 10-1" stroke="#1f4d2a" stroke-width="2" fill="none"/></svg>`}};
 let buddy=null;
 const B=()=>BUD[buddy||"se"];
-const T=t=>String(t).replace(/Sẻ Nâu/g,B().full).replace(/Sẻ/g,B().short);
+let kidName=(()=>{try{const v=JSON.parse(localStorage.getItem("ghn-name"));return typeof v==="string"?v:""}catch(e){return ""}})();
+const cleanName=v=>String(v||"").replace(/[<>"'`&{}\/]/g,"").replace(/\s+/g," ").trim().slice(0,15);
+const NM=()=>kidName||"bạn";
+const capS=t=>t.replace(/(^|[.!?]\s+)(\p{Ll})/gu,(m,a,c)=>a+c.toUpperCase());
+const T=t=>{let r=String(t).replace(/Sẻ Nâu/g,B().full).replace(/Sẻ/g,B().short);if(r.includes("{N}"))r=capS(r.replace(/\{N\}/g,NM()));return r};
 function applyTheme(){const b=B(),r=document.documentElement.style;r.setProperty("--acc",b.acc);r.setProperty("--btn",b.btn);r.setProperty("--sky1",b.sky1);r.setProperty("--sky2",b.sky2);r.setProperty("--hill1",b.h1);r.setProperty("--hill2",b.h2)}
 const LAND=`<svg class="land" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q60 8 130 28T260 22T400 30V56H0Z" fill="var(--hill1)" opacity=".7"/><path d="M0 44Q90 26 180 40T400 38V56H0Z" fill="var(--hill2)"/></svg><svg aria-hidden="true" viewBox="0 0 40 40" style="position:absolute;right:12px;top:8px;width:34px;height:34px"><circle cx="20" cy="20" r="11" fill="#FFD25A"/></svg>`;
 const PIC={
@@ -330,7 +337,7 @@ const tapw=s=>`<p>${s.split(" ").map(w=>`<span class="w" data-say="${esc(w.repla
 const STEPS=["who","van","nghe","ghep","doc","viet","xong"];
 const NAMES={van:"Làm quen vần",nghe:"Nghe và chỉ hình",ghep:"Ghép tiếng",doc:"Đọc truyện",viet:"Viết vở",xong:"Xong buổi"};
 
-const fresh=()=>({xs:0,date:today,day:D.n,step:store.get("ghn-who",null)?(store.get("ghn-buddy",null)?"van":"buddy"):"who",who:store.get("ghn-who",null),vi:0,vex:0,ni:0,order:shuffle(NGHE).slice(0,NGHE_N),nPhase:"pic",nErr:{},gi:0,pick:{},gErr:{},si:0,sErr:[0,0,0],pass:1,fluent:null,q:[],wrote:null,bloom:[]});
+const fresh=()=>({xs:0,date:today,day:D.n,step:store.get("ghn-who",null)?(!store.get("ghn-name-asked",false)?"name":store.get("ghn-buddy",null)?"van":"buddy"):"who",who:store.get("ghn-who",null),vi:0,vex:0,ni:0,order:shuffle(NGHE).slice(0,NGHE_N),nPhase:"pic",nErr:{},gi:0,pick:{},gErr:{},si:0,sErr:[0,0,0],pass:1,fluent:null,q:[],wrote:null,bloom:[]});
 let G=store.get("ghn-garden",[]);
 const buddy0=store.get("ghn-buddy",null);
 let curDay=store.get("ghn-day",1);loadDay(curDay);
@@ -351,7 +358,7 @@ function week(){const box=$("#lbox");if(!box)return;
   box.querySelectorAll("[data-exo]").forEach(b=>b.onclick=()=>{document.querySelectorAll("details.menu").forEach(m=>m.open=false);if(!st.who){st.who="nguoilon";save()}
     const i=+b.dataset.exo;if(!(ex.on&&ex.d===i)){ex={on:true,d:i,part:"read",qi:0,first:[],xf:null};exReset();exSave()}render();window.scrollTo(0,0)});
 }
-const C=()=>st.who==="tuhoc"?"con":"bé";
+const C=()=>kidName||(st.who==="tuhoc"?"con":"bé");
 const SELF=()=>st.who==="tuhoc";
 const Cap=s=>s[0].toUpperCase()+s.slice(1);
 const adult=(t0,hide,t=T(t0))=>SELF()?(SPV()||(hide&&HAS())?"":`<details class="adult"${SPV()?"":" open"}><summary>Nếu có người lớn ngồi cạnh</summary>${t}</details>`):`<details class="adult"${SPV()?"":" open"}><summary>Gợi ý cho người lớn</summary>${t}</details>`;
@@ -407,24 +414,37 @@ function _render(){
   const s=st.step;
   if(ex.on){renderExam(P)}
   else if(s==="buddy"){
-    P.innerHTML=`<div class="bubble" style="margin:4px 0 0">Bạn muốn học cùng bạn nào? Chọn một bạn nhé!</div>
+    P.innerHTML=`<div class="bubble" style="margin:4px 0 0">${esc(T("{N} muốn học cùng bạn nào? Chọn một bạn nhé!"))}</div>
     <div class="buddies">${Object.entries(BUD).map(([k,v])=>`<button class="buddy" data-b="${k}" style="background:${v.bg}">${v.svg}${v.full}</button>`).join("")}</div>
     ${adult(`Để ${C()} tự chọn bạn học. Đổi lại lúc nào cũng được ở nút "Đổi bạn học".`)}`;
-    lastBubble=T("Bạn muốn học cùng bạn nào? Chọn một bạn nhé!");intro("buddy");
+    lastBubble=T("{N} muốn học cùng bạn nào? Chọn một bạn nhé!");intro("buddy");
     P.querySelectorAll("[data-b]").forEach(b=>b.onclick=act(()=>{buddy=b.dataset.b;store.set("ghn-buddy",buddy);applyTheme();beep(true);const nb=st.back&&st.back!=="who"&&st.back!=="buddy"?st.back:"van";st.back=null;go(nb)}));
   }
+  else if(s==="name"){
+    P.innerHTML=`${sceneHTML(kidName?"Đổi tên gọi của bé nhé?":"Bạn tên là gì nhỉ?")}
+    <div class="namebox"><label for="kn">Tên gọi ở nhà của bé</label>
+    <input id="kn" type="text" maxlength="15" autocomplete="off" autocapitalize="words" placeholder="Ví dụ: Bin, Na, Tôm" value="${esc(kidName)}">
+    <p class="note">Tên gọi ở nhà của bé (vd: Bin) chỉ lưu trên máy này để bạn học gọi tên bé, không gửi đi đâu. Không nhập họ tên đầy đủ. Xóa bất cứ lúc nào trong ⚙ → "Tên của bé".</p></div>
+    <div class="row"><button class="btn g" id="nsave">Lưu tên</button><button class="btn o" id="nskip">${kidName?"Xóa tên":"Bỏ qua"}</button></div><div class="msg" id="m"></div>`;
+    intro("name");
+    const after=()=>{const nb=st.back&&!["who","buddy","name"].includes(st.back)?st.back:null;st.back=null;go(nb||(buddy?"van":"buddy"))};
+    const inp=$("#kn");inp.onkeydown=e=>{if(e.key==="Enter")$("#nsave").click()};
+    $("#nsave").onclick=act(()=>{const v=cleanName(inp.value);if(!v){msg("Hãy nhập tên gọi của bé, hoặc bấm Bỏ qua.",false);inp.focus();return}
+      kidName=v;store.set("ghn-name",v);store.set("ghn-name-asked",true);beep(true);hop(true);speak(T("Chào {N}!")).then(after)});
+    $("#nskip").onclick=act(()=>{kidName="";try{localStorage.removeItem("ghn-name")}catch(e){}store.set("ghn-name-asked",true);after()});
+  }
   else if(s==="who"){
-    P.innerHTML=`${sceneHTML("Chào bạn! Ai học cùng bạn hôm nay?")}
+    P.innerHTML=`${sceneHTML("Chào {N}! Hôm nay ai học cùng {N}?")}
     <div class="who">${[["nguoilon","Bé học cùng người lớn",WHO_PIC.duo],["tuhoc","Bé tự học",WHO_PIC.solo]].map(([k,v,pic])=>`<button class="k" data-who="${k}">${pic}<span>${v}</span></button>`).join("")}</div>
     <p class="today">Hôm nay: Ngày ${D.n} · vần ${D.vans.join(", ")} · 10 phút</p><div class="row"><button class="btn o" id="goex">📝 Ôn thi cuối học kì 1</button></div>
     ${/Zalo/i.test(navigator.userAgent)?`<div class="adult" style="margin-top:12px"><b>Đang mở trong Zalo:</b> bấm dấu ⋮ hoặc ⋯ ở góc trên, chọn "Mở bằng trình duyệt" để Sẻ đọc được thành tiếng.</div>`:!SPV()?`<div class="adult" style="margin-top:12px"><b>Máy này chưa có giọng đọc tiếng Việt.</b> Người lớn ngồi cạnh đọc giúp bé theo ô vàng ở cuối mỗi màn. Thử loa trong ⚙.</div>`:""}`;
     intro("who");
-    P.querySelectorAll("[data-who]").forEach(b=>b.onclick=act(()=>{st.who=b.dataset.who;go(buddy?"van":"buddy")}));
+    P.querySelectorAll("[data-who]").forEach(b=>b.onclick=act(()=>{st.who=b.dataset.who;go(!store.get("ghn-name-asked",false)?"name":buddy?"van":"buddy")}));
     const ge=$("#goex");if(ge)ge.onclick=act(()=>{if(!st.who){st.who="nguoilon";save()}ex={on:true,d:null};exSave();render();window.scrollTo(0,0)});
   }
   else if(s==="van"){
     const V=VAN[st.vi];
-    P.innerHTML=`${bar()}${sceneHTML(st.vi===0?"Vần mới đây! Nghe rồi đọc theo nhé.":"Thêm một vần mới nhé!")}
+    P.innerHTML=`${bar()}${sceneHTML(st.vi===0?"{N} ơi, vần mới đây! Nghe rồi đọc theo nhé.":"Thêm một vần mới nhé!")}
     <div class="big vanc" data-say="${esc(V.say)}" data-sp="1">${V.v}</div>
     <div class="row" style="margin-top:0">${hearBtn(V.say,true)}</div>
     <div class="ex">${V.ex.map(w=>{const u=W[w].ung||w;return `<button class="exw" data-say="${esc(spellSay(w)+", "+u)}" data-sp="1" aria-label="Nghe ${esc(u)}">${PIC[w]}<span>${hl(u)}</span></button>`}).join("")}</div>
@@ -502,21 +522,21 @@ function _render(){
     let body;
     if(SELF()&&st.pass!==3){
       if(st.pass===1){const t=STORY[st.si];
-        body=`${sceneHTML(st.help?"Nghe rồi đọc lại nhé!":`Câu ${st.si+1}/3. Con đọc to nhé!`,st.help?t:null)}<div class="story">${tapw(t)}</div>
+        body=`${sceneHTML(st.help?"Nghe rồi đọc lại nhé!":`Câu ${st.si+1}/3. {N} đọc to nhé!`,st.help?t:null)}<div class="story">${tapw(t)}</div>
         <div class="row">${st.help?`${hearBtn(t)}<button class="btn g wait" data-r="1">✓ Xong</button>`:`<button class="btn g wait" data-r="1">✓ Xong</button><button class="btn o" data-r="0">Cần nghe mẫu</button>`}</div>${adult("Đọc mẫu câu cho bé nếu bé cần.")}`}
       else if(st.pass===1.5){body=`${sceneHTML("Đọc theo Sẻ nhé!",STORY.join(" "))}<div class="story">${STORY.map(tapw).join("")}</div><div class="row">${hearBtn(STORY.join(" "))}<button class="btn g wait" id="cung">✓ Xong</button></div>`}
-      else{body=`${LISTEN()?'<div class="adult">Chế độ "Nghe con đọc" chỉ dùng khi có người lớn ngồi cạnh: chọn "Đổi cách học" sang "Bé học cùng người lớn".</div>':''}${sceneHTML("Tự đọc cả bài nhé!")}<div class="story">${STORY.map(tapw).join("")}</div><div class="row"><button class="btn g wait" data-f="s">✓ Xong</button></div>`}
+      else{body=`${LISTEN()?'<div class="adult">Chế độ "Nghe con đọc" chỉ dùng khi có người lớn ngồi cạnh: chọn "Đổi cách học" sang "Bé học cùng người lớn".</div>':''}${sceneHTML("{N} tự đọc cả bài nhé!")}<div class="story">${STORY.map(tapw).join("")}</div><div class="row"><button class="btn g wait" data-f="s">✓ Xong</button></div>`}
     }
     else     if(st.pass===1){const t=STORY[st.si];
       const hardW=t.split(" ").map(w=>w.replace(/[.,]/g,"")).filter(w=>SPELL[w.toLowerCase()]);
       body=st.help?`${sceneHTML("Nghe rồi đọc lại nhé!",t)}<div class="story">${tapw(t)}</div><div class="row">${hearBtn(t)}</div>
         ${adult(`1) Đánh vần tiếng có vần mới: ${hardW.map(w=>`<b>${esc(SPELL[w.toLowerCase()])}</b>`).join(" · ")}. 2) Đọc mẫu cả câu: "<b>${esc(t)}</b>", chỉ tay theo từng chữ. 3) Để ${C()} đọc lại.`)}
         <div class="row"><button class="btn g wait" data-r="1">✓ Xong</button></div>`
-      :`${sceneHTML(`Câu ${st.si+1}/3. Bạn đọc to nhé!`)}<div class="story">${tapw(t)}</div>
+      :`${sceneHTML(`Câu ${st.si+1}/3. {N} đọc to nhé!`)}<div class="story">${tapw(t)}</div>
         ${adult(`Để ${C()} <b>tự đọc trước</b>, chỉ tay theo từng chữ. Phần màu đỏ là vần mới. Nếu ${C()} vấp, bấm nút dưới đây để xem cách giúp.<div class="row"><button class="btn o" data-r="0">${Cap(C())} cần giúp</button></div>`)}
         <div class="row"><button class="btn g wait" data-r="1">✓ Xong</button></div>`}
     else if(st.pass===1.5){body=`${sceneHTML("Đọc cùng nhau nhé!")}<div class="story">${STORY.map(tapw).join("")}</div>${adult(`Người lớn và ${C()} cùng đọc to cả bài một lượt.`)}<div class="row"><button class="btn g wait" id="cung">✓ Xong</button></div>`}
-    else if(st.pass===2){body=`${sceneHTML("Tự đọc cả bài nhé!")}<div class="story">${STORY.map(tapw).join("")}</div>${adult(`Không đọc mẫu nữa. Nghe ${C()} tự đọc cả bài, rồi đánh giá (không bắt buộc):
+    else if(st.pass===2){body=`${sceneHTML("{N} tự đọc cả bài nhé!")}<div class="story">${STORY.map(tapw).join("")}</div>${adult(`Không đọc mẫu nữa. Nghe ${C()} tự đọc cả bài, rồi đánh giá (không bắt buộc):
 <div class="row"><button class="btn g" data-f="1">Đọc trơn</button><button class="btn o" data-f="0">Còn ngắc ngứ</button></div>`)}
       <div class="row"><button class="btn g wait" data-f="s">✓ Xong</button></div>`}
     else{const q=QS[st.q.length];
@@ -556,7 +576,7 @@ function _render(){
     const txt=lines.join("\n");
     const bloomed=G.filter(x=>D.vans.includes(x.v));
     if(!st.xs){garden();const gd=$("#garden");gd.hidden=false;
-    P.innerHTML=`${sceneHTML(`Hoan hô! Bạn giỏi quá! ${bloomed.length&&bloomed.every(x=>x.s==="bloom")?"Hoa nở rồi!":"Có nụ hoa mới!"}`)}
+    P.innerHTML=`${sceneHTML(`Hoan hô! {N} giỏi quá! ${bloomed.length&&bloomed.every(x=>x.s==="bloom")?"Hoa nở rồi!":"Có nụ hoa mới!"}`)}
     <svg class="bigflower" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 58V28" stroke="#2E8B4A" stroke-width="4"/><path d="M30 48q-12-2-14-12 10 0 14 12Z" fill="#3BA55C"/>${[0,72,144,216,288].map(a=>`<circle cx="${30+11*Math.cos(a*Math.PI/180)}" cy="${22+11*Math.sin(a*Math.PI/180)}" r="9" fill="#E86A9A"/>`).join("")}<circle cx="30" cy="22" r="7" fill="#F2C230"/></svg><div class="confetti" aria-hidden="true">${Array.from({length:14},(_,i)=>`<span style="left:${4+i*7}%;background:${["#E86A9A","#F2C230","#3BA55C","#1F5FBF"][i%4]};animation-delay:${(i%5)*.12}s"></span>`).join("")}</div>
     <div class="row"><button class="btn" id="give">Đưa máy cho bố mẹ</button></div>`;
     beep(true);intro("xong");hop(true);
@@ -630,7 +650,7 @@ function exWrong(){ex.wr=(ex.wr||0)+1;exSave();msg("Thử lại nhé!",false)}
 function renderExam(P){
   backFn=act(()=>{if(ex.d==null){ex.on=false}else if(ex.part!=="q"){ex.d=null}else if(ex.qi>0){ex.qi--;exReset()}else{ex.part="read"}exSave();render()});
   if(ex.d==null){
-    P.innerHTML=`${sceneHTML("Ôn thi cuối học kì 1. Chọn một đề nhé!")}<div class="exlist">${EXAMS.map((e,i)=>`<button class="k exd" data-ex="${i}"><b>Đề ${i+1}</b><span>${esc(e.t)}</span>${exDone.includes(i)?"<i>✓ đã làm</i>":""}</button>`).join("")}</div>
+    P.innerHTML=`${sceneHTML("{N} ơi, mình ôn thi cuối học kì 1 nhé! Chọn một đề.")}<div class="exlist">${EXAMS.map((e,i)=>`<button class="k exd" data-ex="${i}"><b>Đề ${i+1}</b><span>${esc(e.t)}</span>${exDone.includes(i)?"<i>✓ đã làm</i>":""}</button>`).join("")}</div>
     <div class="row"><button class="btn o" id="exback">← Về bài học hằng ngày</button></div>
     ${adult(`Mỗi đề gồm: đọc thành tiếng một đoạn văn ngắn, rồi 7 câu đọc hiểu giống dạng đề ôn cuối học kì 1 (đếm số câu, chọn A/B/C, tìm tiếng có vần, nối, viết tiếp câu vào vở). Bài văn do Góc Học Nhỏ tự soạn, không phải đề thi thật của trường. Bé chạm vào chữ để nghe khi cần.`)}`;
     intro("exl");
@@ -674,7 +694,7 @@ function renderExam(P){
     `Viết tiếp câu: con viết vào vở, bố mẹ xem giúp (gợi ý: "${vq.s} ${vq.g}")`,
     `Góc Học Nhỏ: luyện đọc vần 10 phút mỗi ngày, đang cho dùng thử miễn phí: https://vuxuantien.github.io/Goc-Hoc-Nho/`];
   const txt=lines.join("\n");
-  P.innerHTML=`${sceneHTML("Hoan hô! Con làm xong đề ôn rồi!")}
+  P.innerHTML=`${sceneHTML("Hoan hô! {N} làm xong đề ôn rồi!")}
     <div class="msgcard" id="tx"><h3>Tin nhắn cho bố mẹ</h3><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>
     <div class="row">${navigator.share?`<button class="btn" id="share">Gửi tin nhắn</button>`:""}<button class="btn ${navigator.share?"o":""}" id="copy">Sao chép tin nhắn</button></div>
     <div class="row"><button class="btn g" id="exl2">Làm đề khác</button></div>
@@ -700,7 +720,8 @@ document.querySelectorAll(".menu-box button").forEach(b=>b.addEventListener("cli
 document.querySelectorAll("details.menu").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){document.querySelectorAll("details.menu").forEach(o=>{if(o!==d)o.open=false});if(d.classList.contains("lessons"))week()}}));
 document.addEventListener("click",e=>{if(!e.target.closest||e.target.closest("details.menu"))return;document.querySelectorAll("details.menu").forEach(m=>m.open=false)});
 $("#bud").onclick=()=>{st.back=st.step;st.step="buddy";render()};
-$("#clr").onclick=()=>{try{localStorage.removeItem("ghn-st");localStorage.removeItem("ghn-garden");localStorage.removeItem("ghn-listen")}catch(e){}G=[];st=fresh();if(listen)listen={on:false};lisLabel();render()};
+$("#nmb").onclick=()=>{if(ex.on){ex.on=false;exSave()}st.back=st.step;st.step="name";render();window.scrollTo(0,0)};
+$("#clr").onclick=()=>{try{Object.keys(localStorage).filter(k=>/^ghn-(st|garden|listen|name|ex)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}kidName="";exDone=[];ex={on:false,d:null};G=[];st=fresh();if(listen)listen={on:false};lisLabel();render()};
 buddy=store.get("ghn-buddy",null);applyTheme();week();
 function voiceReport(){const vs=(()=>{try{return speechSynthesis.getVoices()}catch(e){return []}})();
   const vi=vs.filter(v=>/^vi/i.test(v.lang)).map(v=>v.name);
