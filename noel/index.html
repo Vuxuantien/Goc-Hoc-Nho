@@ -104,6 +104,18 @@ body.view #make-ui{display:none}body.view #card{display:block}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(10,2,5,.82);display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}.sheet .box{background:#2a0610;border:1px solid var(--gold2);border-radius:22px 22px 0 0;max-width:560px;width:100%;padding:18px 16px 26px;max-height:88vh;overflow:auto}
 .sheet img{width:100%;border-radius:10px;display:block}
+.ed{position:fixed;inset:0;z-index:60;background:rgba(10,2,5,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.ed.on{display:flex}
+.ed .tt{font:700 18px "Playfair Display",serif;color:var(--gold1);margin-bottom:10px;text-align:center}
+.stage{position:relative;width:min(84vw,380px);aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#000;touch-action:none;box-shadow:0 0 0 2px var(--gold2),0 10px 30px rgba(0,0,0,.6);cursor:grab}
+.stage img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none;pointer-events:none}
+.stage .cmask{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent calc(min(42%,34vw)),rgba(0,0,0,.0) calc(min(42%,34vw) + 1px));}
+.stage .grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33%,rgba(255,255,255,.25) 33.2%,transparent 33.5%,transparent 66.4%,rgba(255,255,255,.25) 66.6%,transparent 67%),linear-gradient(transparent 33%,rgba(255,255,255,.25) 33.2%,transparent 33.5%,transparent 66.4%,rgba(255,255,255,.25) 66.6%,transparent 67%)}
+.zoomrow{display:flex;align-items:center;gap:10px;width:min(84vw,380px);margin:14px 0 4px;color:var(--gold1)}
+.zoomrow input{flex:1;accent-color:#D4AF37}
+.ed .hint{text-align:center}
+.ed .row .btn{min-height:46px;padding:8px 16px;font-size:15px}
+.pola{cursor:default}.own .pola{cursor:pointer}.own .pola::after{content:"✎ chỉnh";position:absolute;right:6px;top:6px;font:600 12px Lora,serif;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:2px 8px}
 code{display:block;word-break:break-all;font-size:12px;background:rgba(255,249,236,.1);border-radius:8px;padding:8px;margin:6px 0}
 @media(prefers-reduced-motion:reduce){.sparkles i,.sparkles b,.seal,.gold{animation:none}.cover .half{transition:none}}
 </style>
@@ -170,6 +182,13 @@ code{display:block;word-break:break-all;font-size:12px;background:rgba(255,249,2
   <div class="ownbar" id="ownbar" hidden><button class="btn o" id="edit">✎ Sửa</button><button class="btn o" id="saveImg">Ảnh thiệp</button><button class="btn" id="shareLink">Gửi link</button></div>
 </div>
 
+<div class="ed" id="ed" role="dialog" aria-label="Chỉnh ảnh">
+  <div class="tt">Kéo ảnh để chọn khung · chụm hai ngón để phóng to</div>
+  <div class="stage" id="stage"><img id="edImg" alt=""><div class="grid"></div></div>
+  <div class="zoomrow"><span>−</span><input id="zoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Phóng to"><span>＋</span></div>
+  <p class="hint small">Khung này là ảnh trên thiệp. Ảnh bìa tròn lấy phần giữa khung.</p>
+  <div class="row"><button class="btn o" id="edCancel">Hủy</button><button class="btn o" id="edCover">Đặt làm ảnh bìa</button><button class="btn" id="edOk">Xong</button></div>
+</div>
 <div class="sheet" id="sheet"><div class="box" id="sheetBox"></div></div>
 
 <script>window.__H=["eb4fc73dd0b0374b1eddeaa1c5e2ff749377d4f3ca56e9cfd61728d568d5ce04", "284fe7928f66216f994f808df673479604626b7b7c749a0527f8b08133e262d4", "ecf7ec615f711f37ab2218563e629637c02fb4af8f3110071482f81ec81054bc", "41dc3a20b924274350fc5e9139d78b2663755187c58fee05a8d129f0615fa5be", "4814abbde7248de3f77ca0a719faa42a0b8a65d371d2c064a3809314f2f1a5b8", "f0ae72410fe7a07f05c617b03dc530468a79d7ec755f5e13c0b08aad35f4434a", "25886ec08d214c27098a3a4bb37cf0feca58343e237833e44b795239dfc798cc", "c77f400b6852e28e84c4718f0f05b8393a86dd85374cbe81fc5c28e0cc0a8ec2", "b0a6c4bbd38ccd3e7d529664a53b750d105afc4c67059bd7cd28f706fb32017d", "c8b06ca7b9f016fd1069bfd0438a966365ec5da39d125d9f8a0cb31bc8d8e2fa", "d475b8fac5ba2a0825a1588cc23858082bd0dada9427c98c2ea972bc5b439fc9", "b618fa7feef8fa885493a96d93ff77aae3e72c3a9288ab2f2674224f5a06d4c0", "e07a26d19f8c5271e689b98cbc35e09715ced944322a68e0608e796823c6539b", "ac28d8a28146c6a02919f4b07b5859f67288a599126ad52710404e92b5b6ca1c", "6879267707d5efad19c0f6731c0784dd37b36e72c8e535f0d9b0777d1b1e37e0", "8a3c4c8bc71e5596e7990c99c0d943343fbd49c097c9e314819554d6d063cf70", "97af363aa66ccf4a3d102ac4d2f7f2bb413c29d5c0e78b855c151fd85f73400a", "58f4a6c33c48c0e82470e10de6c9df40655f825baed5963e8af239adb9815c15", "6b9bc5b5932d19a86d470f7fa24c295d63991dd885c3f18ef59dc67966d4b037", "66199e12f8ea206b0dfc7251a29c1c551f9b7e403188b3293404c8fb35f2c0a0", "c9b853b241a1e83c399d211d90a3417ecedd91ed6c55d3ed9c180794289175f6", "2c8ba3a7dd0189c60453ea0fb1f064d60670b58f7cae43e6a7cd7aa07a72f66f", "764aaa26d774459af8941f7ac90bda83ecb58e28abce152b8f6e91d7c119ed1e", "4feeb99b1088126ca1ec7042a66cb53651d311e036bddb790d2b399c83e5334a", "5d4477d01eb3546b25dde94b4b57605c4743931b57eb6ded519cb3f87340af98", "66df662119072c69997db9d764e2953fd4fd2eb186680c696370028f177771a4", "272a0ee9e6b13ff83d661c5e6b370c6278503c39071fa187e80f0cdf42227e56", "c8e273f07c6c9ed92d094da9bbd773621df7b2f1dd372f7d6dedbd0ef324f89f", "a0672c469bed926169696f5406500187ff18766d07bf72160a994472c475aaa9", "ede0871b9aa5476e8239168fcbc62c3fea006d10bb01a14be7e7206aee891268", "ef9c825e5d0ea5236d4080920fa1373e9afd5a9416b6cb31e065a22c52b59bb9", "35a57435de2896a833dd559069ec60d92013bfd930edc06a37aa118493b3130f", "31a9eeeaeabe5f91b6c2344f97bcadbedafffd24cc92c8bde50d2fefd0ab1efd", "af6c776e0698ec6e85da8f3bc945beb8bbfe54a54dfc8c54a988bfbfd2735120", "f8ba09239fe154fccc15094bc8d5708122eda753a2ae618d078a78b40883694d", "306dc933923570f38714e5a36d157036f54c36fa5959646b5b43390ad6cff7c9", "175ab3e4e0fb75109136a7292ad95d831ff5b34012fdd8e961c4ba7f7ccea929", "9bad112b9b138146873d8f9a3dabb5e186f2787df13e1a2e7259c6dec69cca65", "4325ba9aca29058ce425c241d854381d2cbc32224df2b5b302048a4ea3361e04", "5d6d0c27a29c08c8e7713d10bcdc9ce744513a427be640d1b9131b4ae307db2e", "5fea295d85c80e105863626c4cfc23cab8b434a62163176c296a127cf587853e", "7566a64f716b2e6c82b383a3d8bf3a2c0fcce289d2ab5d4a4d27a59a96520862", "4f9167bb2a4f33133a960c3d33e2c1c7e70088342de6d788cc0211bf711643de", "a98b4e2a211863080b4f55df753daead469442ea98b9ef16f9eb54ea9bee8ecd", "f6364597e8098e185e74f8d3c2c80b2d81b0b1f987935dc1cdc299cb31dc29fa", "60f17103d8eec4b7b8ef883f81d98e4a55921c3b31f7149b4cc3e0db2a97d072", "f4cff8eeb47651f17b79fc846dfdca7ea0ba3407bd415eecaa2142dea1ee1b58", "d87ee404e7eb6e07b1cae2c4d0f5721bfb19907c5d1abb4bb8a460a63f6b91cb", "d92b7957a53d65884b2217966ed502fc32fd68af343cfa97c97db442307a77f9", "059c9d3d80f2b0214e9009caf620924fa5b3e4af8f06da2f6451fb422f2ab6aa", "74be283497a6762b216ad00fe0c7bf92ab35579ec58f897ea20bef6bb2cec74c", "6aa6e81ff67287fd74ed4c5f7a0ecb4e6ed0e15331c20bbb6273e38d63f26f59", "cfa16112d0d6ee4b16385f73b6c8e130b6739d23e0007c36c7a4fa8f59416c63", "92dcf81aacd089a73d68e48155be104fa51bf53582b59f5fb56099384a5c6cd6", "185b6c5e28ea8585da977f8df18d03a1a9ed2e044a55dcda88cf0f576203d31f", "91dc4029df35c412d54db15758f0a5a1a216b09c24c07427f9114c3005263952", "180880ef5df65f5da8648b1c29c415c7c505b7fa4925abd8c3cb4442e0820116", "215f520fe1ebd6130d9b71168b87fec8342e6091d833e4bc020d828136480438", "01e03499a31038fec4f61697f327e72de6d6806ad0e08516d6e81cea0e22db05", "2e339486f73f7ce9d7f7bc5a7807c463f72ade27f358ac9bcc4213703ececd25", "aee23804ad8acbe30db93dcdf9912b8610bb89ab51f2fd14cfc552df57ff13f2", "3d55e424005358d1c10307877c5ca7787ea3c132475ac865b505f3d6cd8419e4", "04faffb78e81b2691827b27ad481a234f8e8574641c6cd876ad3d33aebbd295c", "09a2fb7480a10d4d772b99b9c68e6709b9e34f25924b9bce7eae5600d6261715", "4ca865f2a5f3aaa400fda9e242e9c1f3c085d616544229870b4868a9bba78786", "5be9e7d2bda49b8de5741096a285cdab77465174b081915641901f3616dbe27c", "50c596eed2996f7d819efc697f606d3ea1756fd5d5db1ab0a48403ad0c770f8f", "1b85399ce41da3e2b3f0ebdcc5a73a3e76714a497f9c058602324f7a2b24b084", "e8e9ce1c071dca3812483864125fcbd8a5588a04d533de34fcb801e53014e110", "fe0714755bdefc31b7ed31560d3302d7138004d5884f01c7b2cdc973bd918a24", "06e3990e0efdcbca77ad743d143da22ef88f084049d7bf383731d0022176f177", "ebf04ea14205b6816c9819d71b705b3b5696d749ab490095ca52348c8d5e5f61", "7360de42ea3587603b75b97356944d083858655d23895008b86957b210827d95", "a7f7dcec5a873085c7e5d657353a7226db24860ff3b7a2401acb97915429b232", "6f47131e6483cbd705bda2b391b8e8c2f01e082826c70c87c0580c41f6dee7b2", "dd0c523bfc618f6c4f8cb7d8754be76a3d1226b68a712c5978a5959a1198f22b", "c428d63f4bd1487c859ed72f7497126e5869d3099265fb0e48415354657b2b40", "720b9c3f7062cca73264c1e0ebe2f54b4f8e847b2f0275b4fe2dab28e69bd857", "a26f13fca22177bce1fbac5c32c5d0109d19cb3ba01714f0f8a031a92f74eeb1", "fa4690b1867b9480059f6347adb33a6963d916fe80e38dbc30b0d448e1eb3d81"];</script>
@@ -179,7 +198,7 @@ const $=s=>document.querySelector(s);
 const PRAISE=["chăm chỉ học bài","đọc to rõ hơn mỗi ngày","viết chữ ngày càng đẹp","biết giúp bố mẹ việc nhà","lễ phép với ông bà","tự giác dậy sớm đi học","biết chia sẻ đồ chơi với bạn","ăn ngoan ngủ đúng giờ","dũng cảm khi đi tiêm","biết nhận lỗi và sửa lỗi"];
 const H=new Set(window.__H||[]);
 const ST={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-let picked=ST.get("noel-p",[]),photos=ST.get("noel-ph",[]),unlocked=ST.get("noel-ok",false),code=ST.get("noel-code","");
+let picked=ST.get("noel-p",[]),photos=ST.get("noel-ph",[]),orig=ST.get("noel-po",[]),unlocked=ST.get("noel-ok",false),code=ST.get("noel-code","");
 const clean=v=>String(v||"").replace(/[<>"'`&{}\\/]/g,"").replace(/\s+/g," ").trim();
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -193,13 +212,16 @@ function msg(t,ok){const m=$("#m");m.textContent=t;m.className="msg"+(ok===false
 $("#nm").value=ST.get("noel-n","");$("#wish").value=ST.get("noel-w","");
 $("#praise").innerHTML=PRAISE.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${picked.includes(i)}">${p}</button>`).join("");
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(picked.includes(i))picked=picked.filter(x=>x!==i);else{if(picked.length>=3){msg("Chọn tối đa 3 điều thôi nhé.",false);return}picked.push(i)}b.setAttribute("aria-pressed",picked.includes(i));msg("")});
-function drawPhotos(){$("#photos").innerHTML=[0,1,2].map(i=>photos[i]?`<div class="ph" style="background-image:url(${photos[i]})"><button class="x" data-x="${i}" aria-label="Xóa ảnh">×</button></div>`:`<div class="ph" data-add="${i}" role="button" aria-label="Thêm ảnh">＋</div>`).join("");
+const savePh=()=>{if(!ST.set("noel-po",orig)){ST.set("noel-po",[])}if(!ST.set("noel-ph",photos))msg("Máy hết chỗ lưu ảnh, thiệp vẫn dùng được trong lần này.",false)};
+function drawPhotos(){$("#photos").innerHTML=[0,1,2].map(i=>photos[i]?`<div class="ph" data-ed="${i}" role="button" aria-label="Chỉnh ảnh" style="background-image:url(${photos[i]})"><button class="x" data-x="${i}" aria-label="Xóa ảnh">×</button>${i===0?'<span style="position:absolute;left:6px;bottom:6px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:1px 7px">ảnh bìa</span>':""}</div>`:`<div class="ph" data-add="${i}" role="button" aria-label="Thêm ảnh">＋</div>`).join("");
   document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>$("#file").click());
-  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=e=>{e.stopPropagation();photos.splice(+b.dataset.x,1);ST.set("noel-ph",photos);drawPhotos()})}
+  document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>openEditor(+b.dataset.ed));
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.x;photos.splice(i,1);orig.splice(i,1);savePh();drawPhotos()})}
 drawPhotos();
 $("#file").onchange=()=>{const f=$("#file").files[0];$("#file").value="";if(!f)return;const img=new Image();const url=URL.createObjectURL(f);
-  img.onload=()=>{const max=900,k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-    photos.push(c.toDataURL("image/jpeg",.82));photos=photos.slice(0,3);if(!ST.set("noel-ph",photos))msg("Máy hết chỗ lưu ảnh, thiệp vẫn dùng được trong lần này.",false);drawPhotos()};
+  img.onload=()=>{const max=1400,k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    if(photos.length>=3){msg("Tối đa 3 ảnh. Xóa bớt một ảnh để thêm ảnh mới.",false);return}
+    orig.push({src:c.toDataURL("image/jpeg",.85),x:null,y:null,z:1});photos.push(c.toDataURL("image/jpeg",.82));savePh();drawPhotos();openEditor(photos.length-1)};
   img.onerror=()=>msg("Không đọc được ảnh này, chọn ảnh khác nhé.",false);img.src=url};
 try{if(new Date()<new Date("2026-12-08T00:00:00+07:00"))$("#saleNote").textContent="Bản đẹp mở bán từ 08/12. Hiện bố mẹ dùng bản xem thử miễn phí, đầy đủ tính năng."}catch(e){}
 if(unlocked)$("#paid").innerHTML='<div class="price gold">✓ Đã mở bản đẹp</div><p class="small">Thiệp tạo trên máy này không có chữ "xem thử".</p>';
@@ -229,14 +251,47 @@ $("#unlock").onclick=async()=>{const c=$("#code").value.trim().toUpperCase().rep
   let h="";try{h=await sha("noel-ghn:"+c)}catch(e){}
   if(H.has(h)){unlocked=true;code=c;ST.set("noel-ok",true);ST.set("noel-code",c);msg("Đã mở bản đẹp!",true);$("#paid").innerHTML='<div class="price gold">✓ Đã mở bản đẹp</div>'}else msg("Mã chưa đúng. Kiểm tra lại giúp mình nhé.",false)};
 
+
+/* ---------- trình chỉnh ảnh: kéo, chụm/zoom, đặt làm ảnh bìa ---------- */
+let E=null;
+function openEditor(i){const o=orig[i];if(!o){msg("Ảnh này được thêm ở bản cũ, hãy xóa rồi thêm lại để chỉnh.",false);return}
+  const img=$("#edImg");img.onload=()=>{const st=$("#stage").getBoundingClientRect();const W=st.width,H=st.height,iw=img.naturalWidth,ih=img.naturalHeight;
+    const base=Math.max(W/iw,H/ih);E={i,W,H,iw,ih,base,z:o.z||1,x:0,y:0};
+    if(o.x==null){E.x=(W-iw*base)/2;E.y=(H-ih*base)/2}else{E.x=o.x*W;E.y=o.y*W}
+    $("#zoom").value=E.z;clamp();apply()};
+  img.src=o.src;$("#ed").classList.add("on")}
+function clamp(){const s=E.base*E.z,w=E.iw*s,h=E.ih*s;E.x=Math.min(0,Math.max(E.W-w,E.x));E.y=Math.min(0,Math.max(E.H-h,E.y))}
+function apply(){$("#edImg").style.transform=`translate(${E.x}px,${E.y}px) scale(${E.base*E.z})`}
+function zoomAt(nz,cx,cy){nz=Math.min(4,Math.max(1,nz));const s0=E.base*E.z,s1=E.base*nz;E.x=cx-(cx-E.x)*s1/s0;E.y=cy-(cy-E.y)*s1/s0;E.z=nz;$("#zoom").value=nz;clamp();apply()}
+(()=>{const stg=$("#stage");const pts=new Map();let last=null,pinch=null;
+  stg.addEventListener("pointerdown",e=>{if(!E)return;stg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1)last={x:e.clientX,y:e.clientY};if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:E.z}}});
+  stg.addEventListener("pointermove",e=>{if(!E||!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=stg.getBoundingClientRect();
+    if(pts.size>=2&&pinch){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt(pinch.z*d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)}
+    else if(last){E.x+=e.clientX-last.x;E.y+=e.clientY-last.y;last={x:e.clientX,y:e.clientY};clamp();apply()}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===1){const v=[...pts.values()][0];last={x:v.x,y:v.y}}else if(!pts.size)last=null};
+  stg.addEventListener("pointerup",up);stg.addEventListener("pointercancel",up);
+  stg.addEventListener("wheel",e=>{if(!E)return;e.preventDefault();const r=stg.getBoundingClientRect();zoomAt(E.z*(e.deltaY<0?1.08:1/1.08),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  $("#zoom").oninput=()=>{if(E)zoomAt(+$("#zoom").value,E.W/2,E.H/2)}})();
+function renderCrop(){const OW=900,OH=1125,k=OW/E.W,c=document.createElement("canvas");c.width=OW;c.height=OH;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,OW,OH);
+  const s=E.base*E.z*k;x.drawImage($("#edImg"),E.x*k,E.y*k,E.iw*s,E.ih*s);return c.toDataURL("image/jpeg",.85)}
+function closeEditor(){$("#ed").classList.remove("on");E=null}
+function afterEdit(){savePh();drawPhotos();if(V&&V.own){V.phs=photos.slice();renderPhotos()}}
+$("#edCancel").onclick=closeEditor;
+$("#edOk").onclick=()=>{if(!E)return;const i=E.i;photos[i]=renderCrop();orig[i]={src:orig[i].src,x:E.x/E.W,y:E.y/E.W,z:E.z};closeEditor();afterEdit()};
+$("#edCover").onclick=()=>{if(!E)return;const i=E.i;photos[i]=renderCrop();orig[i]={src:orig[i].src,x:E.x/E.W,y:E.y/E.W,z:E.z};
+  if(i>0){photos.unshift(photos.splice(i,1)[0]);orig.unshift(orig.splice(i,1)[0])}closeEditor();afterEdit();msg("Đã đặt làm ảnh bìa.",true)};
 /* ---------- hiển thị thiệp ---------- */
 let V=null;
+function renderPhotos(){const {name,phs,own}=V;$("#polas").classList.toggle("own",!!own);
+  $("#polas").innerHTML=phs.length?phs.map((p,i)=>`<div class="pola${phs.length>1?" sm":""}" data-pe="${i}" style="transform:rotate(${[-4,3,-2][i]}deg)${phs.length>1&&i===1?";margin-top:24px;z-index:2":""}"><img src="${p}" alt="Ảnh của bé"><span>${i===0?esc(name):["","♡","✦"][i]}</span></div>`).join(""):"";
+  if(own)document.querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>openEditor(+b.dataset.pe));
+  const cp=$("#cvPhoto");if(phs[0]){cp.style.backgroundImage=`url(${phs[0]})`;cp.innerHTML="";cp.className=""}}
 function showCard(d){V=d;document.body.classList.add("view");window.scrollTo(0,0);
   const {name,wish,pk,phs,paid,own}=d;document.title="Thư Ông già Noel gửi "+name;
   $("#cvName").textContent=name;$("#ctName").textContent=name;$("#certName").textContent=name;
   const cp=$("#cvPhoto");if(phs[0]){cp.style.backgroundImage=`url(${phs[0]})`;cp.textContent="";cp.className=""}else{cp.style.backgroundImage="";cp.className="";cp.innerHTML=`<span class="gold">${esc(name[0]||"★")}</span>`}
   $("#cvWm").textContent=paid?"":"Bản xem thử · Góc Học Nhỏ";$("#wmbar").textContent=paid?"":"Bản xem thử · Thiệp tạo miễn phí tại Góc Học Nhỏ";
-  $("#polas").innerHTML=phs.length?phs.map((p,i)=>`<div class="pola${phs.length>1?" sm":""}" style="transform:rotate(${[-4,3,-2][i]}deg)${phs.length>1&&i===1?";margin-top:24px;z-index:2":""}"><img src="${p}" alt="Ảnh của bé"><span>${i===0?esc(name):["","♡","✦"][i]}</span></div>`).join(""):"";
+  renderPhotos();
   const L=letter(name,wish,pk);$("#paper").innerHTML=`<div class="dear"></div>${L.slice(1).map(()=>"<p></p>").join("")}<div class="sign">Ông già Noel</div>`;
   $("#paper .dear").textContent=L[0];[...$("#paper").querySelectorAll("p")].forEach((e,i)=>e.textContent=L[i+1]);
   $("#certList").innerHTML="";(pk.length?pk.map(i=>PRAISE[i]):["là một em bé ngoan"]).forEach(t=>{const li=document.createElement("li");li.textContent=t;$("#certList").appendChild(li)});
