@@ -84,6 +84,8 @@ details.opt .step{margin-top:8px}
 .stage img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .stage .mask{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0 44%,rgba(0,0,0,.6) 44.3%)}
 .stage .mask::after{content:"";position:absolute;left:50%;top:50%;width:88%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid var(--gold-300);border-radius:50%}
+.stage .bb{position:absolute;inset:-20px;background:#0E4A36 center/cover no-repeat;filter:blur(14px) brightness(.8);pointer-events:none}
+.zb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,210,122,.55);background:transparent;color:var(--gold-300);font:600 22px var(--ui);cursor:pointer;flex:0 0 44px}
 .zoomrow{display:flex;align-items:center;gap:10px;width:min(84vw,360px);margin:14px 0 6px;color:var(--gold-300)}.zoomrow input{flex:1;accent-color:#D4AF37}
 /* ---------- thiệp ---------- */
 #card{display:none;position:relative;z-index:2}
@@ -256,9 +258,9 @@ code{display:block;word-break:break-all;font-size:12px;background:rgba(255,255,2
 </div>
 
 <div class="ed" id="ed" role="dialog" aria-label="Chỉnh ảnh">
-  <div class="tt">Kéo và chụm để căn mặt bé vào giữa</div>
-  <div class="stage" id="stage"><img id="edImg" alt=""><div class="mask"></div></div>
-  <div class="zoomrow"><span>−</span><input id="zoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Phóng to"><span>＋</span></div>
+  <div class="tt">Kéo ảnh, phóng to hoặc thu nhỏ cho vừa khung</div>
+  <div class="stage" id="stage"><div class="bb" id="edBg"></div><img id="edImg" alt=""><div class="mask"></div></div>
+  <div class="zoomrow"><button class="zb" id="zOut" aria-label="Thu nhỏ">−</button><input id="zoom" type="range" min="0.4" max="4" step="0.01" value="1" aria-label="Phóng to, thu nhỏ"><button class="zb" id="zIn" aria-label="Phóng to">＋</button></div><p class="small" style="margin:0 0 8px;text-align:center;color:var(--cream)">Thu nhỏ để thấy cả ảnh, phần trống sẽ được phủ nền mờ</p>
   <div class="row"><button class="btn o" id="edCancel" style="border:0">Hủy</button><button class="btn" id="edOk" style="min-width:140px">Xong</button></div>
 </div>
 <div class="sheet" id="sheet"><div class="box" id="sheetBox"></div></div>
@@ -329,11 +331,11 @@ $("#aboutLink").onclick=e=>{e.preventDefault();sheet(`<h3>Dành cho bố mẹ</h
 /* ---------- trình chỉnh ảnh ---------- */
 let E=null;
 function openEditor(i){const o=orig[i];if(!o)return;const img=$("#edImg");$("#ed").classList.add("on");
-  img.onload=()=>{const st=$("#stage").getBoundingClientRect(),W=st.width,Hh=st.height,iw=img.naturalWidth,ih=img.naturalHeight,base=Math.max(W/iw,Hh/ih);E={i,W,H:Hh,iw,ih,base,z:o.z||1,x:0,y:0};
+  $("#edBg").style.backgroundImage=`url(${o.src})`;img.onload=()=>{const st=$("#stage").getBoundingClientRect(),W=st.width,Hh=st.height,iw=img.naturalWidth,ih=img.naturalHeight,base=Math.max(W/iw,Hh/ih);E={i,W,H:Hh,iw,ih,base,z:o.z||1,x:0,y:0};
     if(o.x==null){E.x=(W-iw*base)/2;E.y=(Hh-ih*base)/2}else{E.x=o.x*W;E.y=o.y*W}$("#zoom").value=E.z;clampE();applyE()};img.src=o.src}
-function clampE(){const s=E.base*E.z;E.x=Math.min(0,Math.max(E.W-E.iw*s,E.x));E.y=Math.min(0,Math.max(E.H-E.ih*s,E.y))}
+function clampE(){const s=E.base*E.z,w=E.iw*s,h=E.ih*s;const cl=(v,a,b)=>Math.min(Math.max(v,Math.min(a,b)),Math.max(a,b));E.x=cl(E.x,0,E.W-w);E.y=cl(E.y,0,E.H-h)}
 function applyE(){$("#edImg").style.transform=`translate(${E.x}px,${E.y}px) scale(${E.base*E.z})`}
-function zoomAt(nz,cx,cy){nz=Math.min(4,Math.max(1,nz));const s0=E.base*E.z,s1=E.base*nz;E.x=cx-(cx-E.x)*s1/s0;E.y=cy-(cy-E.y)*s1/s0;E.z=nz;$("#zoom").value=nz;clampE();applyE()}
+function zoomAt(nz,cx,cy){nz=Math.min(4,Math.max(.4,nz));const s0=E.base*E.z,s1=E.base*nz;E.x=cx-(cx-E.x)*s1/s0;E.y=cy-(cy-E.y)*s1/s0;E.z=nz;$("#zoom").value=nz;clampE();applyE()}
 (()=>{const stg=$("#stage"),pts=new Map();let last=null,pinch=null;
   stg.addEventListener("pointerdown",e=>{if(!E)return;stg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1)last={x:e.clientX,y:e.clientY};if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:E.z}}});
   stg.addEventListener("pointermove",e=>{if(!E||!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=stg.getBoundingClientRect();
@@ -341,8 +343,8 @@ function zoomAt(nz,cx,cy){nz=Math.min(4,Math.max(1,nz));const s0=E.base*E.z,s1=E
   const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===1){const v=[...pts.values()][0];last={x:v.x,y:v.y}}else if(!pts.size)last=null};
   stg.addEventListener("pointerup",up);stg.addEventListener("pointercancel",up);
   stg.addEventListener("wheel",e=>{if(!E)return;e.preventDefault();const r=stg.getBoundingClientRect();zoomAt(E.z*(e.deltaY<0?1.08:1/1.08),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-  $("#zoom").oninput=()=>{if(E)zoomAt(+$("#zoom").value,E.W/2,E.H/2)}})();
-function renderCrop(){const OW=900,OH=1125,k=OW/E.W,c=document.createElement("canvas");c.width=OW;c.height=OH;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,OW,OH);const s=E.base*E.z*k;x.drawImage($("#edImg"),E.x*k,E.y*k,E.iw*s,E.ih*s);return c.toDataURL("image/jpeg",.85)}
+  $("#zoom").oninput=()=>{if(E)zoomAt(+$("#zoom").value,E.W/2,E.H/2)};$("#zIn").onclick=()=>{if(E)zoomAt(E.z*1.15,E.W/2,E.H/2)};$("#zOut").onclick=()=>{if(E)zoomAt(E.z/1.15,E.W/2,E.H/2)}})();
+function renderCrop(){const OW=900,OH=1125,k=OW/E.W,c=document.createElement("canvas");c.width=OW;c.height=OH;const x=c.getContext("2d");const im=$("#edImg"),s=E.base*E.z*k;x.fillStyle="#0E4A36";x.fillRect(0,0,OW,OH);if(E.z<1){const cs=Math.max(OW/E.iw,OH/E.ih)*1.1;try{x.filter="blur(28px) brightness(.8)"}catch(e){}x.drawImage(im,(OW-E.iw*cs)/2,(OH-E.ih*cs)/2,E.iw*cs,E.ih*cs);try{x.filter="none"}catch(e){}}x.drawImage($("#edImg"),E.x*k,E.y*k,E.iw*s,E.ih*s);return c.toDataURL("image/jpeg",.85)}
 $("#edCancel").onclick=()=>{$("#ed").classList.remove("on");E=null};
 $("#edOk").onclick=()=>{if(!E)return;const i=E.i;photos[i]=renderCrop();orig[i]={src:orig[i].src,x:E.x/E.W,y:E.y/E.W,z:E.z};$("#ed").classList.remove("on");E=null;savePh();drawPhotos();if(V&&V.own){V.phs=photos.slice();paintPhotos()}};
 
