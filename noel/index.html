@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://vuxuantien.github.io/Goc-Hoc-Nho/noel/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Baloo+2:wght@600;800&family=Andika:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Yellowtail&family=Baloo+2:wght@600;800&family=Andika:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:only light;--velvet:#4a0b18;--velvet2:#16040a;--gold1:#F7E7A1;--gold2:#D4AF37;--gold3:#9C7A1C;--cream:#FFF9EC;--ink:#2b1a12;--em:#0f3d2e}
 *{box-sizing:border-box}
@@ -404,44 +404,56 @@ async function cardImageCute(){try{await Promise.all([document.fonts.load("64px 
   x.font="22px Andika, sans-serif";x.fillStyle="rgba(255,255,255,.85)";x.fillText("Thiệp tạo tại vuxuantien.github.io/Goc-Hoc-Nho/noel",W/2,Hh-50);
   if(!V.paid){x.save();x.translate(W/2,Hh/2);x.rotate(-.5);x.font="800 96px 'Baloo 2', sans-serif";x.fillStyle="rgba(255,255,255,.16)";x.fillText("BẢN XEM THỬ",0,-260);x.fillText("Góc Học Nhỏ",0,0);x.fillText("BẢN XEM THỬ",0,260);x.restore()}
   return c}
-async function cardImage(){try{await Promise.all([document.fonts.load("64px 'Great Vibes'"),document.fonts.load("800 40px 'Playfair Display'"),document.fonts.load("italic 600 40px 'Playfair Display'"),document.fonts.load("italic 36px Lora")])}catch(e){}
+async function cardImage(){try{await Promise.all([document.fonts.load("64px Yellowtail"),document.fonts.load("600 40px 'Playfair Display'"),document.fonts.load("italic 36px Lora"),document.fonts.load("64px 'Great Vibes'")])}catch(e){}
   const W=1080,Hh=1920,c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d");
-  /* nền nhung + kim tuyến */
-  const bg=x.createRadialGradient(W/2,420,60,W/2,900,1400);bg.addColorStop(0,"#741830");bg.addColorStop(.45,"#4a0b18");bg.addColorStop(1,"#14030a");x.fillStyle=bg;x.fillRect(0,0,W,Hh);
-  let sd=11;const rnd=()=>((sd=(sd*9301+49297)%233280)/233280);
-  for(let i=0;i<260;i++){const a=.15+rnd()*.7;x.fillStyle=`rgba(255,233,168,${a})`;x.beginPath();x.arc(rnd()*W,rnd()*Hh,.6+rnd()*2.6,0,7);x.fill()}
-  const star=(cx,cy,r,a)=>{x.save();x.translate(cx,cy);x.fillStyle=`rgba(255,240,190,${a})`;x.beginPath();for(let k=0;k<8;k++){const rr=k%2?r*.22:r,an=k*Math.PI/4;x.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}x.closePath();x.fill();x.restore()};
-  for(let i=0;i<18;i++)star(60+rnd()*(W-120),60+rnd()*(Hh-120),6+rnd()*14,.35+rnd()*.5);
-  /* khung vàng đôi + góc */
-  const G=(x0,x1)=>{const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,"#9C7A1C");g.addColorStop(.3,"#F7E7A1");g.addColorStop(.55,"#D4AF37");g.addColorStop(.8,"#FFF3C4");g.addColorStop(1,"#B8902A");return g};
-  x.strokeStyle=G(0,W);x.lineWidth=4;x.strokeRect(36,36,W-72,Hh-72);x.globalAlpha=.55;x.lineWidth=2;x.strokeRect(54,54,W-108,Hh-108);x.globalAlpha=1;
-  const corner=(cx,cy,sx,sy)=>{x.save();x.translate(cx,cy);x.scale(sx,sy);x.strokeStyle="#E9C764";x.lineWidth=3;x.beginPath();x.moveTo(0,90);x.quadraticCurveTo(0,0,90,0);x.moveTo(18,90);x.quadraticCurveTo(18,18,90,18);x.stroke();x.fillStyle="#F7E7A1";x.beginPath();x.arc(18,18,7,0,7);x.fill();x.restore()};
-  corner(66,66,1,1);corner(W-66,66,-1,1);corner(66,Hh-66,1,-1);corner(W-66,Hh-66,-1,-1);
-  const divider=(y,w)=>{x.save();x.strokeStyle=G(W/2-w,W/2+w);x.lineWidth=2;x.beginPath();x.moveTo(W/2-w,y);x.lineTo(W/2-26,y);x.moveTo(W/2+26,y);x.lineTo(W/2+w,y);x.stroke();star(W/2,y,16,.95);x.restore()};
-  /* chữ lời chúc: tự co cỡ chữ cho vừa vùng trống */
+  let sd=17;const rnd=()=>((sd=(sd*9301+49297)%233280)/233280);
+  /* nền lục bảo */
+  const bg=x.createRadialGradient(W/2,620,80,W/2,900,1500);bg.addColorStop(0,"#1f7a3c");bg.addColorStop(.45,"#0f5a2a");bg.addColorStop(1,"#052a14");x.fillStyle=bg;x.fillRect(0,0,W,Hh);
+  /* quả châu mờ (bokeh) */
+  const bokeh=(cx,cy,r,col,a)=>{const g=x.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.75,`rgba(${col},${a*.55})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+    x.strokeStyle=`rgba(240,215,140,${a*.5})`;x.lineWidth=2;for(let k=0;k<6;k++){const an=k*Math.PI/3;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(an)*r*.45,cy+Math.sin(an)*r*.45);x.stroke()}};
+  bokeh(80,300,170,"40,110,60",.75);bokeh(1000,250,150,"40,110,60",.7);bokeh(930,520,95,"200,160,70",.45);bokeh(150,620,80,"200,160,70",.35);bokeh(300,120,70,"40,110,60",.6);bokeh(790,90,60,"200,160,70",.5);
+  for(let i=0;i<60;i++){const a=.15+rnd()*.5;x.fillStyle=`rgba(255,226,140,${a})`;x.beginPath();x.arc(rnd()*W,rnd()*900,1+rnd()*3,0,7);x.fill()}
+  /* quả cầu thủy tinh chứa ảnh bé */
+  const cx=W/2,cy=600,R=330;
+  const glow=x.createRadialGradient(cx,cy,R*.6,cx,cy,R*1.5);glow.addColorStop(0,"rgba(255,230,150,.35)");glow.addColorStop(1,"rgba(255,230,150,0)");x.fillStyle=glow;x.fillRect(0,0,W,1200);
+  const ph=V.phs[0]?await loadImg(V.phs[0]):null;
+  x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();
+  if(ph){const s2=Math.max(2*R/ph.width,2*R/ph.height);x.drawImage(ph,cx-ph.width*s2/2,cy-ph.height*s2*.45,ph.width*s2,ph.height*s2)}
+  else{const g=x.createRadialGradient(cx,cy-60,40,cx,cy,R);g.addColorStop(0,"#2b8a4a");g.addColorStop(1,"#0b3f1e");x.fillStyle=g;x.fillRect(cx-R,cy-R,2*R,2*R);x.fillStyle="#FFE7A0";x.shadowColor="#FFC400";x.shadowBlur=30;x.font="220px 'Great Vibes', cursive";x.textAlign="center";x.fillText(V.name[0],cx,cy+80);x.shadowBlur=0}
+  const gl=x.createRadialGradient(cx,cy,R*.55,cx,cy,R);gl.addColorStop(0,"rgba(255,255,255,0)");gl.addColorStop(.85,"rgba(255,255,255,.10)");gl.addColorStop(1,"rgba(255,255,255,.38)");x.fillStyle=gl;x.fillRect(cx-R,cy-R,2*R,2*R);
+  const hl=x.createLinearGradient(cx-R,cy-R,cx,cy);hl.addColorStop(0,"rgba(255,255,255,.55)");hl.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=hl;x.beginPath();x.ellipse(cx-R*.42,cy-R*.5,R*.42,R*.2,-.7,0,7);x.fill();
+  x.fillStyle="rgba(255,255,255,.18)";x.beginPath();x.ellipse(cx+R*.15,cy+R*.78,R*.55,R*.1,0,0,7);x.fill();x.restore();
+  x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=3;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+  /* viền vàng lấp lánh */
+  for(let k=0;k<170;k++){const an=rnd()*Math.PI*2,rr2=R-8+rnd()*14,px=cx+Math.cos(an)*rr2,py=cy+Math.sin(an)*rr2,sz=3+rnd()*9;x.save();x.translate(px,py);x.rotate(rnd()*6);
+    const g=x.createLinearGradient(-sz,0,sz,0);g.addColorStop(0,"#9C7A1C");g.addColorStop(.5,"#FFF3C4");g.addColorStop(1,"#D4AF37");x.fillStyle=g;x.beginPath();x.moveTo(0,-sz);x.lineTo(sz*.8,sz*.6);x.lineTo(-sz*.8,sz*.6);x.closePath();x.fill();x.restore()}
+  /* nắp vàng + móc */
+  const capG=x.createLinearGradient(cx-70,0,cx+70,0);capG.addColorStop(0,"#8a6a14");capG.addColorStop(.35,"#FFF3C4");capG.addColorStop(.6,"#D4AF37");capG.addColorStop(1,"#7a5a10");
+  x.strokeStyle=capG;x.lineWidth=9;x.beginPath();x.ellipse(cx,cy-R-78,24,30,0,0,7);x.stroke();
+  x.fillStyle=capG;x.beginPath();x.moveTo(cx-66,cy-R+10);x.lineTo(cx-56,cy-R-52);x.lineTo(cx+56,cy-R-52);x.lineTo(cx+66,cy-R+10);x.closePath();x.fill();
+  x.fillStyle="rgba(255,255,255,.35)";x.fillRect(cx-40,cy-R-46,10,50);
+  /* tia sáng */
+  const spark=(sx,sy,sz)=>{x.save();x.translate(sx,sy);const g=x.createRadialGradient(0,0,0,0,0,sz*1.6);g.addColorStop(0,"rgba(255,250,220,1)");g.addColorStop(.25,"rgba(255,220,120,.6)");g.addColorStop(1,"rgba(255,200,80,0)");x.fillStyle=g;x.beginPath();x.arc(0,0,sz*1.6,0,7);x.fill();
+    x.fillStyle="#FFFBEA";x.beginPath();for(let k=0;k<8;k++){const an=k*Math.PI/4,r2=k%2?sz*.12:sz;x.lineTo(Math.cos(an)*r2,Math.sin(an)*r2)}x.closePath();x.fill();x.restore()};
+  spark(cx-40,cy-R-20,90);spark(cx+R*.86,cy+R*.2,46);spark(cx-R*.7,cy+R*.62,30);
+  /* chữ neon */
+  x.textAlign="center";const ny=1080;x.font="150px Yellowtail, 'Great Vibes', cursive";
+  for(const [b,a] of [[60,.9],[30,1],[10,1]]){x.shadowColor="rgba(255,196,0,"+a+")";x.shadowBlur=b;x.fillStyle="#FFE58A";x.fillText("Merry Christmas",W/2,ny)}x.shadowBlur=0;x.fillStyle="#FFF6CC";x.fillText("Merry Christmas",W/2,ny);
+  x.font="600 40px 'Playfair Display', serif";x.fillStyle="#F7E7B5";x.fillText("HAPPY NEW YEAR 2027",W/2,ny+72);
+  /* kim tuyến vàng phía dưới (vẽ trước chữ, tia sáng chỉ ở mép dưới) */
+  for(let i=0;i<900;i++){const yy=Hh-Math.pow(rnd(),2.6)*480,xx=rnd()*W,a=.15+rnd()*.6;x.fillStyle=`rgba(255,${200+Math.floor(rnd()*50)},${100+Math.floor(rnd()*80)},${a})`;x.beginPath();x.arc(xx,yy,.6+rnd()*2,0,7);x.fill()}
+  for(let i=0;i<8;i++)spark(40+rnd()*(W-80),Hh-60-rnd()*70,10+rnd()*14);
+  /* lời chúc: tự co chữ cho vừa */
   const L=letter(V.name,V.wish,V.pk),body=L.slice(1);
   const lines=(t,maxW)=>{const ws=t.split(" "),out=[];let line="";for(const wd of ws){const tt=line?line+" "+wd:wd;if(x.measureText(tt).width>maxW&&line){out.push(line);line=wd}else line=tt}if(line)out.push(line);return out};
-  let fs=52,lay=null,r=200;
-  const fit=rr=>{const area=Hh-190-(440+2*rr);for(fs=52;fs>=28;fs-=2){x.font=`italic ${fs}px Lora, serif`;const lh=fs*1.5,gap=fs*.7;const paras=body.map(t=>lines(t,W-260));const greet=fs*2.7,sign=fs*2.2;
-    const h=greet+paras.reduce((a,pp)=>a+pp.length*lh,0)+gap*(paras.length-1)+sign+60;lay={paras,lh,gap,greet,sign,h};if(h<=area)break}return fs};
-  for(const rr of [200,180,160,140]){r=rr;if(fit(rr)>=40)break}
-  /* bố cục dọc cân giữa */
-  const ph=V.phs[0]?await loadImg(V.phs[0]):null;const cx=W/2;
-  const totalTop=440+2*r;const free=Math.max(0,(Hh-110)-(totalTop+lay.h+40));let y0=100+free*.5;
-  x.textAlign="center";x.fillStyle=G(200,880);x.font="128px 'Great Vibes', cursive";x.fillText("Merry Christmas",W/2,y0+120);
-  x.font="600 28px 'Playfair Display', serif";x.fillStyle="#F7E7A1";x.fillText("T H Ư   T Ừ   B Ắ C   C Ự C",W/2,y0+200);
-  const cy=y0+200+60+r;
-  x.save();x.shadowColor="rgba(255,216,107,.65)";x.shadowBlur=50;x.fillStyle=G(cx-r,cx+r);x.beginPath();x.arc(cx,cy,r+14,0,7);x.fill();x.restore();
-  x.strokeStyle="rgba(255,243,196,.6)";x.lineWidth=2;x.beginPath();x.arc(cx,cy,r+28,0,7);x.stroke();
-  x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();if(ph){const s=Math.max(2*r/ph.width,2*r/ph.height);x.drawImage(ph,cx-ph.width*s/2,cy-ph.height*s*.42,ph.width*s,ph.height*s)}else{x.fillStyle="#2a0610";x.fillRect(cx-r,cy-r,2*r,2*r);x.fillStyle=G(cx-90,cx+90);x.font="800 180px 'Playfair Display', serif";x.fillText(V.name[0],cx,cy+64)}x.restore();
-  let y=cy+r+40;divider(y,300);y+=40;
-  /* lời chúc */
-  x.fillStyle=G(260,820);x.font=`${Math.round(fs*1.9)}px 'Great Vibes', cursive`;x.fillText(L[0],W/2,y+lay.greet*.62);y+=lay.greet;
-  x.fillStyle="#FBEFD5";x.font=`italic ${fs}px Lora, serif`;
-  lay.paras.forEach((pp,k)=>{pp.forEach(t=>{x.fillText(t,W/2,y+fs);y+=lay.lh});if(k<lay.paras.length-1)y+=lay.gap});
-  y+=fs*.5;x.fillStyle=G(380,700);x.font=`${Math.round(fs*1.7)}px 'Great Vibes', cursive`;x.fillText("Ông già Noel",W/2,y+lay.sign*.7);y+=lay.sign;
-  divider(Math.min(y+18,Hh-150),180);
-  x.font="22px Lora, serif";x.fillStyle="rgba(247,231,161,.75)";x.fillText("Thiệp tạo tại vuxuantien.github.io/Goc-Hoc-Nho/noel",W/2,Hh-86);
+  const top=ny+120,bottom=Hh-150;let fs=46,lay=null;
+  for(;fs>=26;fs-=2){x.font=`italic ${fs}px Lora, serif`;const lh=fs*1.45,gap=fs*.55,greet=fs*2.2,sign=fs*1.9;const paras=body.map(t=>lines(t,W-240));const h=greet+paras.reduce((a,p)=>a+p.length*lh,0)+gap*(paras.length-1)+sign;lay={paras,lh,gap,greet,sign,h};if(h<=bottom-top)break}
+  let y=top+Math.max(0,(bottom-top-lay.h)/2);
+  x.font=`${Math.round(fs*1.8)}px 'Great Vibes', cursive`;x.shadowColor="rgba(255,196,0,.8)";x.shadowBlur=18;x.fillStyle="#FFE58A";x.fillText(L[0],W/2,y+lay.greet*.62);x.shadowBlur=0;y+=lay.greet;
+  x.fillStyle="#F8F1DA";x.shadowColor="rgba(0,30,10,.85)";x.shadowBlur=10;x.font=`italic ${fs}px Lora, serif`;lay.paras.forEach((pp,k)=>{pp.forEach(t=>{x.fillText(t,W/2,y+fs);y+=lay.lh});if(k<lay.paras.length-1)y+=lay.gap});x.shadowBlur=0;
+  x.font=`${Math.round(fs*1.6)}px 'Great Vibes', cursive`;x.shadowColor="rgba(255,196,0,.8)";x.shadowBlur=16;x.fillStyle="#FFE58A";x.fillText("Ông già Noel",W/2,y+lay.sign*.72);x.shadowBlur=0;
+  x.font="22px Lora, serif";x.fillStyle="rgba(247,231,181,.85)";x.fillText("Thiệp tạo tại vuxuantien.github.io/Goc-Hoc-Nho/noel",W/2,Hh-40);
   if(!V.paid){x.save();x.translate(W/2,Hh/2);x.rotate(-.5);x.font="800 96px 'Playfair Display', serif";x.fillStyle="rgba(255,255,255,.12)";x.fillText("BẢN XEM THỬ",0,-260);x.fillText("Góc Học Nhỏ",0,0);x.fillText("BẢN XEM THỬ",0,260);x.restore()}
   return c}
 let imgStyle=ST.get("noel-st","cute");
