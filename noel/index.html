@@ -91,6 +91,7 @@ body.view #make-ui{display:none}body.view #card{display:block}
 .cert h3{margin:0;font:800 24px "Playfair Display",serif}
 .cert .nm{font-size:56px;line-height:1.1;margin:6px 0}
 .cert ul{list-style:none;padding:0;margin:12px auto 0;display:inline-block;text-align:left}.cert li{margin:7px 0;font-size:18px}.cert li::before{content:"✦ ";color:var(--gold2)}
+.certph{width:132px;height:132px;border-radius:50%;padding:4px;margin:14px auto 6px;background:conic-gradient(from 0deg,#9C7A1C,#F7E7A1,#D4AF37,#FFF3C4,#9C7A1C);box-shadow:0 0 22px rgba(255,216,107,.45)}.certph[hidden]{display:none}.certph div{width:100%;height:100%;border-radius:50%;background:#08251b center 30%/cover no-repeat}
 .medal{width:70px;height:70px;margin:-60px auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3C4,#D4AF37 50%,#8a6a14);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .cd{display:flex;justify-content:center;gap:10px;margin-top:10px}.cd div{border:1px solid var(--gold2);border-radius:14px;padding:10px 6px;min-width:70px;background:rgba(0,0,0,.18)}.cd b{display:block;font:800 30px "Playfair Display",serif;color:var(--gold1)}.cd span{font-size:13px;opacity:.8}
 .h3s{font:800 22px "Playfair Display",serif;margin:0 0 6px}
@@ -173,7 +174,7 @@ code{display:block;word-break:break-all;font-size:12px;background:rgba(255,249,2
     <div class="polas" id="polas"></div>
     <div class="paper" id="paper"></div>
     <div class="row"><button class="btn o" id="readBtn">🔊 Ông đọc thư</button></div>
-    <div class="sec" style="margin-top:56px"><div class="cert"><div class="medal">🏅</div><h3 class="gold">Giấy khen Bé Ngoan 2026</h3><div class="small">Ông già Noel ghi tên</div><div class="nm script gold" id="certName"></div><div class="small">vào Sổ Bé Ngoan năm nay vì đã</div><ul id="certList"></ul></div></div>
+    <div class="sec" style="margin-top:56px"><div class="cert"><div class="medal">🏅</div><h3 class="gold">Giấy khen Bé Ngoan 2026</h3><div class="certph" id="certPh" hidden><div></div></div><div class="small">Ông già Noel ghi tên</div><div class="nm script gold" id="certName"></div><div class="small">vào Sổ Bé Ngoan năm nay vì đã</div><ul id="certList"></ul></div></div>
     <div class="sec"><div class="h3s gold">Gửi lời cảm ơn Ông</div><div class="small">Bé chạm vào nút để gửi lời cảm ơn tới Ông nhé!</div><div class="row"><button class="btn" id="thanks">💌 Cảm ơn Ông!</button></div></div>
     <div class="sec" id="cta"><div class="small">Bố mẹ muốn tạo thiệp cho bé nhà mình?</div><div class="row"><a class="btn o" href="./" style="text-decoration:none;display:inline-flex;align-items:center">Tạo thiệp miễn phí</a></div></div>
     <div class="wmbar" id="wmbar"></div>
@@ -285,7 +286,8 @@ let V=null;
 function renderPhotos(){const {name,phs,own}=V;$("#polas").classList.toggle("own",!!own);
   $("#polas").innerHTML=phs.length?phs.map((p,i)=>`<div class="pola${phs.length>1?" sm":""}" data-pe="${i}" style="transform:rotate(${[-4,3,-2][i]}deg)${phs.length>1&&i===1?";margin-top:24px;z-index:2":""}"><img src="${p}" alt="Ảnh của bé"><span>${i===0?esc(name):["","♡","✦"][i]}</span></div>`).join(""):"";
   if(own)document.querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>openEditor(+b.dataset.pe));
-  const cp=$("#cvPhoto");if(phs[0]){cp.style.backgroundImage=`url(${phs[0]})`;cp.innerHTML="";cp.className=""}}
+  const cp=$("#cvPhoto");if(phs[0]){cp.style.backgroundImage=`url(${phs[0]})`;cp.innerHTML="";cp.className=""}
+  const ce=$("#certPh"),cimg=phs[1]||phs[0];ce.hidden=!cimg;if(cimg)ce.firstElementChild.style.backgroundImage=`url(${cimg})`}
 function showCard(d){V=d;document.body.classList.add("view");window.scrollTo(0,0);
   const {name,wish,pk,phs,paid,own}=d;document.title="Thư Ông già Noel gửi "+name;
   $("#cvName").textContent=name;$("#ctName").textContent=name;$("#certName").textContent=name;
