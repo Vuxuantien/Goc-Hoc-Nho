@@ -329,23 +329,45 @@ $("#shareLink").onclick=async()=>{const u=linkFor();
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 function goldGrad(ctx,x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);g.addColorStop(0,"#9C7A1C");g.addColorStop(.3,"#F7E7A1");g.addColorStop(.55,"#D4AF37");g.addColorStop(.8,"#FFF3C4");g.addColorStop(1,"#B8902A");return g}
 function wrapT(ctx,t,x,y,w,lh){const ws=t.split(" ");let line="";for(const wd of ws){const tt=line?line+" "+wd:wd;if(ctx.measureText(tt).width>w&&line){ctx.fillText(line,x,y);y+=lh;line=wd}else line=tt}if(line){ctx.fillText(line,x,y);y+=lh}return y}
-async function cardImage(){try{await Promise.all([document.fonts.load("64px 'Great Vibes'"),document.fonts.load("800 40px 'Playfair Display'"),document.fonts.load("30px Lora")])}catch(e){}
+async function cardImage(){try{await Promise.all([document.fonts.load("64px 'Great Vibes'"),document.fonts.load("800 40px 'Playfair Display'"),document.fonts.load("italic 600 40px 'Playfair Display'"),document.fonts.load("italic 36px Lora")])}catch(e){}
   const W=1080,Hh=1920,c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d");
-  const bg=x.createRadialGradient(W/2,300,50,W/2,800,1300);bg.addColorStop(0,"#6a1426");bg.addColorStop(.5,"#4a0b18");bg.addColorStop(1,"#16040a");x.fillStyle=bg;x.fillRect(0,0,W,Hh);
-  let sd=7;const rnd=()=>((sd=(sd*9301+49297)%233280)/233280);for(let i=0;i<220;i++){x.fillStyle=`rgba(255,233,168,${.2+rnd()*.7})`;x.beginPath();x.arc(rnd()*W,rnd()*Hh,.8+rnd()*3,0,7);x.fill()}
-  x.strokeStyle="rgba(212,175,55,.85)";x.lineWidth=3;x.strokeRect(34,34,W-68,Hh-68);x.strokeStyle="rgba(212,175,55,.45)";x.lineWidth=2;x.strokeRect(50,50,W-100,Hh-100);
-  x.textAlign="center";x.fillStyle=goldGrad(x,200,880);x.font="120px 'Great Vibes', cursive";x.fillText("Merry Christmas",W/2,200);
-  x.font="600 30px 'Playfair Display', serif";x.fillStyle="#F7E7A1";x.fillText("T H Ư   T Ừ   B Ắ C   C Ự C",W/2,260);
-  const ph=V.phs[0]?await loadImg(V.phs[0]):null;const cx=W/2,cy=560,r=230;
-  x.save();x.shadowColor="rgba(255,216,107,.6)";x.shadowBlur=40;x.fillStyle=goldGrad(x,cx-r,cx+r);x.beginPath();x.arc(cx,cy,r+14,0,7);x.fill();x.restore();
-  x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();if(ph){const s=Math.max(2*r/ph.width,2*r/ph.height);x.drawImage(ph,cx-ph.width*s/2,cy-ph.height*s/2,ph.width*s,ph.height*s)}else{x.fillStyle="#2a0610";x.fillRect(cx-r,cy-r,2*r,2*r);x.fillStyle=goldGrad(x,cx-100,cx+100);x.font="800 200px 'Playfair Display', serif";x.fillText(V.name[0],cx,cy+70)}x.restore();
-  x.fillStyle=goldGrad(x,250,830);x.font="130px 'Great Vibes', cursive";x.fillText(V.name,W/2,930);
-  const L=letter(V.name,V.wish,V.pk);const px=110,py=1000,pw=W-220;x.fillStyle="#FFF9EC";x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=30;x.fillRect(px,py,pw,740);x.shadowBlur=0;
-  x.strokeStyle="#D4AF37";x.lineWidth=2;x.strokeRect(px+12,py+12,pw-24,716);
-  x.textAlign="left";x.fillStyle="#2b1a12";x.font="33px Lora, serif";let y=py+80;for(const t of L.slice(1))y=wrapT(x,t,px+50,y,pw-100,48)+14;
-  x.textAlign="right";x.fillStyle="#0f3d2e";x.font="64px 'Great Vibes', cursive";x.fillText("Ông già Noel",px+pw-50,Math.min(y+50,py+710));
-  x.textAlign="center";x.font="24px Lora, serif";x.fillStyle="rgba(247,231,161,.8)";x.fillText("Thiệp tạo tại vuxuantien.github.io/Goc-Hoc-Nho/noel",W/2,Hh-74);
-  if(!V.paid){x.save();x.translate(W/2,Hh/2);x.rotate(-.5);x.font="800 96px 'Playfair Display', serif";x.fillStyle="rgba(255,255,255,.13)";x.fillText("BẢN XEM THỬ",0,-260);x.fillText("Góc Học Nhỏ",0,0);x.fillText("BẢN XEM THỬ",0,260);x.restore()}
+  /* nền nhung + kim tuyến */
+  const bg=x.createRadialGradient(W/2,420,60,W/2,900,1400);bg.addColorStop(0,"#741830");bg.addColorStop(.45,"#4a0b18");bg.addColorStop(1,"#14030a");x.fillStyle=bg;x.fillRect(0,0,W,Hh);
+  let sd=11;const rnd=()=>((sd=(sd*9301+49297)%233280)/233280);
+  for(let i=0;i<260;i++){const a=.15+rnd()*.7;x.fillStyle=`rgba(255,233,168,${a})`;x.beginPath();x.arc(rnd()*W,rnd()*Hh,.6+rnd()*2.6,0,7);x.fill()}
+  const star=(cx,cy,r,a)=>{x.save();x.translate(cx,cy);x.fillStyle=`rgba(255,240,190,${a})`;x.beginPath();for(let k=0;k<8;k++){const rr=k%2?r*.22:r,an=k*Math.PI/4;x.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}x.closePath();x.fill();x.restore()};
+  for(let i=0;i<18;i++)star(60+rnd()*(W-120),60+rnd()*(Hh-120),6+rnd()*14,.35+rnd()*.5);
+  /* khung vàng đôi + góc */
+  const G=(x0,x1)=>{const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,"#9C7A1C");g.addColorStop(.3,"#F7E7A1");g.addColorStop(.55,"#D4AF37");g.addColorStop(.8,"#FFF3C4");g.addColorStop(1,"#B8902A");return g};
+  x.strokeStyle=G(0,W);x.lineWidth=4;x.strokeRect(36,36,W-72,Hh-72);x.globalAlpha=.55;x.lineWidth=2;x.strokeRect(54,54,W-108,Hh-108);x.globalAlpha=1;
+  const corner=(cx,cy,sx,sy)=>{x.save();x.translate(cx,cy);x.scale(sx,sy);x.strokeStyle="#E9C764";x.lineWidth=3;x.beginPath();x.moveTo(0,90);x.quadraticCurveTo(0,0,90,0);x.moveTo(18,90);x.quadraticCurveTo(18,18,90,18);x.stroke();x.fillStyle="#F7E7A1";x.beginPath();x.arc(18,18,7,0,7);x.fill();x.restore()};
+  corner(66,66,1,1);corner(W-66,66,-1,1);corner(66,Hh-66,1,-1);corner(W-66,Hh-66,-1,-1);
+  const divider=(y,w)=>{x.save();x.strokeStyle=G(W/2-w,W/2+w);x.lineWidth=2;x.beginPath();x.moveTo(W/2-w,y);x.lineTo(W/2-26,y);x.moveTo(W/2+26,y);x.lineTo(W/2+w,y);x.stroke();star(W/2,y,16,.95);x.restore()};
+  /* chữ lời chúc: tự co cỡ chữ cho vừa vùng trống */
+  const L=letter(V.name,V.wish,V.pk),body=L.slice(1);
+  const lines=(t,maxW)=>{const ws=t.split(" "),out=[];let line="";for(const wd of ws){const tt=line?line+" "+wd:wd;if(x.measureText(tt).width>maxW&&line){out.push(line);line=wd}else line=tt}if(line)out.push(line);return out};
+  let fs=52,lay=null,r=200;
+  const fit=rr=>{const area=Hh-190-(440+2*rr);for(fs=52;fs>=28;fs-=2){x.font=`italic ${fs}px Lora, serif`;const lh=fs*1.5,gap=fs*.7;const paras=body.map(t=>lines(t,W-260));const greet=fs*2.7,sign=fs*2.2;
+    const h=greet+paras.reduce((a,pp)=>a+pp.length*lh,0)+gap*(paras.length-1)+sign+60;lay={paras,lh,gap,greet,sign,h};if(h<=area)break}return fs};
+  for(const rr of [200,180,160,140]){r=rr;if(fit(rr)>=40)break}
+  /* bố cục dọc cân giữa */
+  const ph=V.phs[0]?await loadImg(V.phs[0]):null;const cx=W/2;
+  const totalTop=440+2*r;const free=Math.max(0,(Hh-110)-(totalTop+lay.h+40));let y0=100+free*.5;
+  x.textAlign="center";x.fillStyle=G(200,880);x.font="128px 'Great Vibes', cursive";x.fillText("Merry Christmas",W/2,y0+120);
+  x.font="600 28px 'Playfair Display', serif";x.fillStyle="#F7E7A1";x.fillText("T H Ư   T Ừ   B Ắ C   C Ự C",W/2,y0+200);
+  const cy=y0+200+60+r;
+  x.save();x.shadowColor="rgba(255,216,107,.65)";x.shadowBlur=50;x.fillStyle=G(cx-r,cx+r);x.beginPath();x.arc(cx,cy,r+14,0,7);x.fill();x.restore();
+  x.strokeStyle="rgba(255,243,196,.6)";x.lineWidth=2;x.beginPath();x.arc(cx,cy,r+28,0,7);x.stroke();
+  x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();if(ph){const s=Math.max(2*r/ph.width,2*r/ph.height);x.drawImage(ph,cx-ph.width*s/2,cy-ph.height*s*.42,ph.width*s,ph.height*s)}else{x.fillStyle="#2a0610";x.fillRect(cx-r,cy-r,2*r,2*r);x.fillStyle=G(cx-90,cx+90);x.font="800 180px 'Playfair Display', serif";x.fillText(V.name[0],cx,cy+64)}x.restore();
+  let y=cy+r+40;divider(y,300);y+=40;
+  /* lời chúc */
+  x.fillStyle=G(260,820);x.font=`${Math.round(fs*1.9)}px 'Great Vibes', cursive`;x.fillText(L[0],W/2,y+lay.greet*.62);y+=lay.greet;
+  x.fillStyle="#FBEFD5";x.font=`italic ${fs}px Lora, serif`;
+  lay.paras.forEach((pp,k)=>{pp.forEach(t=>{x.fillText(t,W/2,y+fs);y+=lay.lh});if(k<lay.paras.length-1)y+=lay.gap});
+  y+=fs*.5;x.fillStyle=G(380,700);x.font=`${Math.round(fs*1.7)}px 'Great Vibes', cursive`;x.fillText("Ông già Noel",W/2,y+lay.sign*.7);y+=lay.sign;
+  divider(Math.min(y+18,Hh-150),180);
+  x.font="22px Lora, serif";x.fillStyle="rgba(247,231,161,.75)";x.fillText("Thiệp tạo tại vuxuantien.github.io/Goc-Hoc-Nho/noel",W/2,Hh-86);
+  if(!V.paid){x.save();x.translate(W/2,Hh/2);x.rotate(-.5);x.font="800 96px 'Playfair Display', serif";x.fillStyle="rgba(255,255,255,.12)";x.fillText("BẢN XEM THỬ",0,-260);x.fillText("Góc Học Nhỏ",0,0);x.fillText("BẢN XEM THỬ",0,260);x.restore()}
   return c}
 $("#saveImg").onclick=async()=>{const c=await cardImage();const url=c.toDataURL("image/jpeg",.9);
   sheet(`<div class="h3s gold">Ảnh thiệp của ${esc(V.name)}</div><img src="${url}" alt="Ảnh thiệp"><p class="small">Giữ ngón tay lên ảnh để lưu, hoặc bấm nút dưới. Ảnh có hình bé, chỉ gửi cho người nhà.</p><div class="row"><button class="btn" id="imgShare">Gửi ảnh qua Zalo</button><button class="btn o" id="imgSave">Lưu ảnh</button></div>`);
