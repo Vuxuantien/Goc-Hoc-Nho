@@ -128,6 +128,7 @@ body.lesson #topbar{display:flex}body.lesson .title{display:none}body.lesson .he
 .k.on-k{border-color:var(--ink)}.k.v-k{color:var(--vanc);border-color:var(--vanc)}.k.v-k[aria-pressed=true]{color:var(--onbtn);background:var(--vanc)}
 .gap16{gap:16px}
 #bird{cursor:pointer}
+.exbox.showdots .dot{color:var(--vanc);font-size:1.5em;line-height:.8}.mrow .back{align-self:center;min-height:48px}
 .exsub{font:800 19px var(--sgk);margin:14px 0 -4px}
 .mexp{font:800 clamp(40px,12vw,60px)/1.2 var(--sgk);text-align:center;margin:18px 0 14px;letter-spacing:.02em}.mexp.sm{font-size:28px;font-weight:700;line-height:1.35}
 .mbox{display:inline-block;min-width:1.4em;padding:0 .15em;border:3px dashed var(--edge);border-radius:12px;color:var(--mute);text-align:center}.mbox.ok{border-style:solid;border-color:var(--green);color:var(--green)}.mbox.sm{font:800 30px/1 var(--sgk);min-width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
@@ -618,7 +619,7 @@ const EXAMS=[
  {k:"mc",q:"Gà mẹ bới đất để làm gì?",o:["Để tìm chỗ ngủ","Để tìm sâu cho con ăn","Để chơi trốn tìm"],a:1},
  {k:"mc",q:"Khi diều hâu bay tới, gà mẹ làm gì?",o:["Chạy đi trốn","Bay lên cây","Kêu to, dang cánh che cho đàn con"],a:2},
  {k:"van",v:"iêu"},
- {k:"noi",l:["Gà mẹ","Chú gà con"],r:["bới đất tìm sâu.","mải chơi, chạy ra xa."]},
+ {k:"noi",l:["Gà mẹ","Chú gà con","Diều hâu"],r:["bới đất tìm sâu.","mải chơi, chạy ra xa.","bay tới."]},
  {k:"viet",s:"Gà mẹ rất",g:"thương đàn con."}]},
 {t:"Bé và ông",text:["Chiều nào ông cũng ra ngõ đón bé.","Hai ông cháu đi bộ về nhà.","Trên đường, ông chỉ cho bé xem hàng cây xanh và đàn chim sẻ.","Về đến nhà, bé rót nước mời ông."],qs:[
  {k:"mc",q:"Bài đọc trên có mấy câu?",o:["4 câu","5 câu","6 câu"],a:0},
@@ -626,7 +627,7 @@ const EXAMS=[
  {k:"mc",q:"Trên đường, ông chỉ cho bé xem gì?",o:["Hàng cây xanh và đàn chim sẻ","Dòng sông và con thuyền","Con mèo và con chó"],a:0},
  {k:"mc",q:"Về đến nhà, bé làm gì?",o:["Xem ti vi","Rót nước mời ông","Đi ngủ"],a:1},
  {k:"van",v:"ương"},
- {k:"noi",l:["Hai ông cháu","Ông"],r:["đi bộ về nhà.","chỉ cho bé xem hàng cây xanh."]},
+ {k:"noi",l:["Hai ông cháu","Bé","Chiều nào, ông"],r:["đi bộ về nhà.","rót nước mời ông.","ra ngõ đón bé."]},
  {k:"viet",s:"Bé rất yêu",g:"ông."}]},
 {t:"Mèo con đi học",text:["Sáng nay, mèo con dậy sớm.","Mèo rửa mặt, chải lông rồi đeo cặp đến lớp.","Ở lớp, cô giáo dạy cả lớp hát.","Mèo con hát to và rõ.","Cô khen mèo con chăm chỉ.","Mèo con vui lắm."],qs:[
  {k:"mc",q:"Bài đọc trên có mấy câu?",o:["4 câu","5 câu","6 câu"],a:2},
@@ -634,15 +635,15 @@ const EXAMS=[
  {k:"mc",q:"Ở lớp, cô giáo dạy cả lớp làm gì?",o:["Vẽ tranh","Hát","Đá bóng"],a:1},
  {k:"mc",q:"Cô khen mèo con thế nào?",o:["Lười biếng","Nghịch ngợm","Chăm chỉ"],a:2},
  {k:"van",v:"ăp"},
- {k:"noi",l:["Cô giáo","Mèo con"],r:["dạy cả lớp hát.","hát to và rõ."]},
+ {k:"noi",l:["Cô giáo","Sáng nay, mèo con","Cô khen mèo con"],r:["dạy cả lớp hát.","dậy sớm.","chăm chỉ."]},
  {k:"viet",s:"Sáng nay, mèo con",g:"dậy sớm."}]},
 {t:"Cây bàng sân trường",text:["Sân trường em có một cây bàng to.","Mùa hè, lá bàng xanh mát.","Giờ ra chơi, chúng em ngồi dưới gốc bàng đọc truyện.","Mùa đông, lá bàng chuyển sang màu đỏ.","Em rất thích cây bàng."],qs:[
  {k:"mc",q:"Bài đọc trên có mấy câu?",o:["4 câu","5 câu","6 câu"],a:1},
  {k:"mc",q:"Cây bàng ở đâu?",o:["Ở sân trường","Ở vườn nhà","Ở bờ sông"],a:0},
  {k:"mc",q:"Mùa hè, lá bàng thế nào?",o:["Màu đỏ","Xanh mát","Rụng hết"],a:1},
  {k:"mc",q:"Giờ ra chơi, chúng em làm gì dưới gốc bàng?",o:["Đá bóng","Ngủ trưa","Đọc truyện"],a:2},
- {k:"van",v:"uyên"},
- {k:"noi",l:["Mùa hè","Mùa đông"],r:["lá bàng xanh mát.","lá bàng chuyển sang màu đỏ."]},
+ {k:"van",v:"ôc"},
+ {k:"noi",l:["Mùa hè","Mùa đông","Giờ ra chơi"],r:["lá bàng xanh mát.","lá bàng chuyển sang màu đỏ.","chúng em ngồi đọc truyện."]},
  {k:"viet",s:"Em rất thích",g:"cây bàng."}]}];
 
 /* Đề Toán cuối học kì 1 lớp 1: tự soạn theo dạng bài phổ biến (số đến 10, cộng trừ trong 10, so sánh, dãy số, hình). */
@@ -696,7 +697,8 @@ let ex=store.get("ghn-ex",{on:false,d:null});if(ex.d!=null&&!EXAMS[ex.d])ex={on:
 let exDone=store.get("ghn-exd",[]);
 const exSave=()=>store.set("ghn-ex",ex);
 const EX=()=>EXAMS[ex.d];
-const exWords=(s,sel)=>s.split(" ").map(w=>{const c=w.replace(/[.,:!?]/g,"");return sel?`<button class="xw" data-w="${esc(c)}">${esc(w)}</button>`:`<span class="w" data-say="${esc(c)}">${esc(w)}</span>`}).join(" ");
+const dotW=w=>esc(w).replace(/\.$/,'<b class="dot">.</b>');
+const exWords=(s,sel)=>s.split(" ").map(w=>{const c=w.replace(/[.,:!?]/g,"");return sel?`<button class="xw" data-w="${esc(c)}">${esc(w)}</button>`:`<span class="w">${dotW(w)}</span>`}).join(" ");
 const exPassage=(sel,big)=>!EX().text?"":`<div class="exbox${big?" big2":""}"><div class="ext" data-say="${esc(EX().t)}">${esc(EX().t)}</div><p>${EX().text.map(s=>exWords(s,sel)).join(" ")}</p></div>`;
 const exQText=q=>q.k==="mc"?q.q:q.k==="van"?`Tìm trong bài tiếng có vần ${q.v}.`:q.k==="noi"?"Nối cho đúng.":q.k==="num"?"Tính":q.k==="dau"?"Điền dấu >, <, =":q.k==="sx"?(q.dir==="tang"?"Sắp xếp từ bé đến lớn":"Sắp xếp từ lớn đến bé"):q.k==="ds"?"Đúng ghi Đ, sai ghi S":"Viết tiếp câu vào vở.";
 const exStart=i=>({on:true,d:i,part:EXAMS[i].text?"read":"q",qi:0,first:[],xf:null});
@@ -704,7 +706,18 @@ function exBar(){const hasR=!!EX().text,n=EX().qs.length+(hasR?1:0),i=ex.part===
 function exReset(){ex.sel=null;ex.pairs=[];ex.ro=null;ex.wr=0;ex.it=0;ex.pk=[]}
 function exNext(){ex.qi++;exReset();if(ex.qi>=EX().qs.length){ex.part="end";if(!exDone.includes(ex.d)){exDone.push(ex.d);store.set("ghn-exd",exDone)}}exSave();render();window.scrollTo(0,0)}
 function exRight(){ex.first[ex.qi]=!ex.wr;exSave();msg("Đúng rồi!",true);sayThen("Đúng rồi!",exNext)}
-function exWrong(){ex.wr=(ex.wr||0)+1;exSave();msg("Thử lại nhé!",false)}
+function exWrong(){ex.wr=(ex.wr||0)+1;exSave();msg("Thử lại nhé!",false);exHint()}
+function exHint(){const P=$("#page"),q=EX().qs[ex.qi],it=ex.it||0;if(!q)return;
+  if(q.k==="mc"&&/mấy câu/.test(q.q)){const bx=P.querySelector(".exbox");if(bx)bx.classList.add("showdots")}
+  if((ex.wr||0)<2)return;let el=null;
+  if(q.k==="mc")el=P.querySelector(`[data-o2="${q.a}"]`);
+  else if(q.k==="van")el=[...P.querySelectorAll("[data-w]")].find(b=>strip(b.dataset.w).endsWith(q.v));
+  else if(q.k==="num")el=P.querySelector(`[data-nk="${evalE(q.items[it])}"]`);
+  else if(q.k==="dau")el=P.querySelector(`[data-dk="${cmpS(...q.items[it])}"]`);
+  else if(q.k==="ds")el=P.querySelector(`[data-ds="${q.items[it][1]?1:0}"]`);
+  else if(q.k==="sx"){const ord=q.nums.slice().sort((x,y)=>q.dir==="tang"?x-y:y-x);el=P.querySelector(`[data-sk="${ord[ex.pk.length]}"]`)}
+  else if(q.k==="noi"&&ex.sel!=null)el=P.querySelector(`[data-nr="${ex.sel}"]`);
+  if(el){el.classList.remove("pulse");void el.offsetWidth;el.classList.add("pulse")}}
 function renderExam(P){
   backFn=act(()=>{if(ex.d==null){ex.on=false}else if(ex.part!=="q"){ex.d=null}else if(ex.qi>0){ex.qi--;exReset()}else if(EX().text){ex.part="read"}else{ex.d=null}exSave();render()});
   if(ex.d==null){
@@ -726,7 +739,7 @@ function renderExam(P){
   if(ex.part==="q"){const q=E.qs[ex.qi];let body="",bub="";
     const it=ex.it||0;
     if(q.k==="mc"){bub=q.pic?"Nhìn hình rồi chọn phép tính đúng nhé!":q.tri?"Đếm kĩ rồi chọn nhé!":"Đọc câu hỏi, rồi chạm đáp án đúng nhé!";
-      body=`${exPassage(false)}<div class="exq" data-say="${esc(sayM(q.q))}">Câu ${ex.qi+1}. ${esc(q.q)}</div>${q.pic?picHTML(q.pic):""}${q.tri?triSVG(q.tri):""}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o2="${i}" data-say="${esc(sayM(o))}"><b>${"ABC"[i]}.</b> ${esc(o)}</button>`).join("")}</div>`}
+      body=`${exPassage(false)}<div class="exq" data-say="${esc(sayM(q.q))}">Câu ${ex.qi+1}. ${esc(q.q).replace(/([0-9…]) ([+=-]) (?=[0-9…])/g,"$1\u00a0$2\u00a0")}</div>${q.pic?picHTML(q.pic):""}${q.tri?triSVG(q.tri):""}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o2="${i}" data-say="${esc(sayM(o))}"><b>${"ABC"[i]}.</b> ${esc(o)}</button>`).join("")}</div>`}
     else if(q.k==="num"){bub="Tính rồi chạm số đúng nhé!";const e=q.items[it];
       body=`<div class="exq">Câu ${ex.qi+1}. Tính <span class="mstep">${it+1}/${q.items.length}</span></div><div class="mexp" data-say="${esc(sayM(e+" bằng mấy"))}">${esc(e)} = <span class="mbox">?</span></div>
       <div class="numpad">${Array.from({length:11},(_,n)=>`<button class="k nk" data-nk="${n}">${n}</button>`).join("")}</div>`}
@@ -735,15 +748,15 @@ function renderExam(P){
       <div class="row gap16">${["<",">","="].map(d=>`<button class="k dk" data-dk="${d}" data-say="${esc(sayM(d))}">${esc(d)}</button>`).join("")}</div>`}
     else if(q.k==="sx"){const tang=q.dir==="tang";bub=tang?"Chạm các số từ bé đến lớn nhé!":"Chạm các số từ lớn đến bé nhé!";
       body=`<div class="exq">Câu ${ex.qi+1}. Sắp xếp các số ${q.nums.join(", ")} theo thứ tự ${tang?"từ bé đến lớn":"từ lớn đến bé"}</div>
-      <div class="mrow">${q.nums.map((_,i)=>`<span class="mbox sm">${ex.pk[i]!=null?ex.pk[i]:""}</span>`).join("")}</div>
+      <div class="mrow">${q.nums.map((_,i)=>`<span class="mbox sm">${ex.pk[i]!=null?ex.pk[i]:""}</span>`).join("")}${ex.pk.length?`<button class="back" id="skundo" aria-label="Xếp lại">↺</button>`:""}</div>
       <div class="row gap16">${q.nums.map(n=>`<button class="k sk" data-sk="${n}"${ex.pk.includes(n)?" disabled":""}>${n}</button>`).join("")}</div>`}
     else if(q.k==="ds"){bub="Đúng thì chạm Đúng, sai thì chạm Sai nhé!";const [t]=q.items[it];
       body=`<div class="exq">Câu ${ex.qi+1}. Đúng ghi Đ, sai ghi S <span class="mstep">${it+1}/${q.items.length}</span></div><div class="mexp sm" data-say="${esc(sayM(t))}">${esc(t)}</div>
-      <div class="row gap16"><button class="btn g" data-ds="1">Đ · Đúng</button><button class="btn o" data-ds="0">S · Sai</button></div>`}
+      <div class="row gap16"><button class="btn o" data-ds="1">Đ · Đúng</button><button class="btn o" data-ds="0">S · Sai</button></div>`}
     else if(q.k==="van"){bub=`Tìm trong bài tiếng có vần ${q.v}. Chạm vào tiếng đó nhé!`;
       body=`<div class="exq">Câu ${ex.qi+1}. Tìm trong bài tiếng có vần <span class="vanc big3" data-say="${esc(q.v)}" data-sp="1">${esc(q.v)}</span></div>${exPassage(true)}`}
     else if(q.k==="noi"){bub="Chạm ô bên trái, rồi chạm ô bên phải hợp với nó nhé!";
-      if(!ex.ro)ex.ro=shuffle(q.r.map((_,i)=>i));
+      if(!ex.ro){let o;do{o=shuffle(q.r.map((_,i)=>i))}while(o.every((v,i)=>v===i));ex.ro=o}
       body=`${exPassage(false)}<div class="exq">Câu ${ex.qi+1}. Nối cho đúng.</div><div class="noi"><div>${q.l.map((l,i)=>{const m=ex.pairs.includes(i);return `<button class="opt nl${m?" m"+i:""}" data-nl="${i}" aria-pressed="${ex.sel===i}"${m?" disabled":""}>${esc(l)}</button>`}).join("")}</div><div>${ex.ro.map(j=>{const m=ex.pairs.includes(j);return `<button class="opt nr${m?" m"+j:""}" data-nr="${j}"${m?" disabled":""}>${esc(q.r[j])}</button>`}).join("")}</div></div>`}
     else{bub="Viết tiếp câu vào vở nhé!";
       body=`${exPassage(false)}<div class="exq">Câu ${ex.qi+1}. Viết tiếp câu vào vở:</div><div class="story viet-line" style="font-size:28px" data-say="${esc(q.s)}">${esc(q.s)} ……</div>
@@ -755,6 +768,7 @@ function renderExam(P){
     P.querySelectorAll("[data-nk]").forEach(b=>b.onclick=act(()=>{if(+b.dataset.nk===evalE(q.items[it]))itemOK(b.dataset.nk);else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");exWrong()}}));
     P.querySelectorAll("[data-dk]").forEach(b=>b.onclick=act(()=>{if(b.dataset.dk===cmpS(...q.items[it]))itemOK(b.dataset.dk);else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");exWrong()}}));
     P.querySelectorAll("[data-ds]").forEach(b=>b.onclick=act(()=>{if((b.dataset.ds==="1")===q.items[it][1])itemOK(null);else exWrong()}));
+    const su=$("#skundo");if(su)su.onclick=act(()=>{ex.pk=[];exSave();render()});
     P.querySelectorAll("[data-sk]").forEach(b=>b.onclick=act(()=>{const n=+b.dataset.sk,ord=q.nums.slice().sort((x,y)=>q.dir==="tang"?x-y:y-x);
       if(n===ord[ex.pk.length]){ex.pk.push(n);exSave();render();if(ex.pk.length===ord.length)exRight();else say(String(n))}else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");exWrong()}}));
     P.querySelectorAll("[data-o2]").forEach(b=>b.onclick=act(()=>{if(+b.dataset.o2===q.a){b.classList.add("good");P.querySelectorAll("[data-o2]").forEach(z=>z.disabled=true);exRight()}else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");exWrong()}}));
