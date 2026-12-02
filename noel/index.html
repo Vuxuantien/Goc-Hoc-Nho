@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Thư Ông già Noel gửi bé</title>
+<meta name="description" content="Nhập tên bé, chọn điều đáng khen, nhận lá thư Ông già Noel gọi đúng tên bé, có giọng đọc. Làm ngay trên điện thoại.">
+<meta property="og:title" content="Thư Ông già Noel gọi đúng tên bé 🎅">
+<meta property="og:description" content="Nhập tên bé, chọn điều bé đã cố gắng năm nay, Ông già Noel viết thư và đọc cho bé nghe. Miễn phí, làm ngay trên điện thoại.">
+<meta property="og:image" content="https://vuxuantien.github.io/Goc-Hoc-Nho/noel/preview.png">
+<meta property="og:url" content="https://vuxuantien.github.io/Goc-Hoc-Nho/noel/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--bg:#FFF8EE;--ink:#2a2118;--mute:#5a4c3c;--red:#B8321F;--green:#1F6B3A;--edge:#9C8B73;--paper:#fff;--gold:#E8B23A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Andika","Be Vietnam Pro",system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 40px}
+h1{font:800 clamp(28px,7vw,38px)/1.1 "Baloo 2",sans-serif;margin:6px 0 4px;color:var(--red)}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--paper);border:2px solid #eadfcd;border-radius:18px;padding:14px 16px;margin:12px 0}
+label.t{display:block;font-weight:700;margin-bottom:6px}
+input[type=text]{width:100%;font:700 24px "Andika",sans-serif;padding:10px 12px;border:3px solid var(--edge);border-radius:14px;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:3px solid #1F5FBF;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 16px "Andika",sans-serif;padding:9px 12px;border:2px solid var(--edge);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.btn{font:800 19px/1 "Baloo 2",sans-serif;min-height:52px;padding:12px 20px;border-radius:14px;border:0;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 4px 0 #7d2215}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7d2215}
+.btn.g{background:var(--green);box-shadow:0 4px 0 #134425}.btn.o{background:#fff;color:var(--ink);border:3px solid var(--edge);box-shadow:none}
+.btn:disabled{opacity:.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+#out{display:none}
+#out img{width:100%;border-radius:14px;display:block;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.msg{text-align:center;font-weight:700;min-height:1.4em;margin-top:8px}.msg.ok{color:var(--green)}.msg.bad{color:#9a5a00}
+.unlock input{font-size:20px;text-transform:uppercase;letter-spacing:2px}
+.small{font-size:14px;color:var(--mute)}
+details summary{cursor:pointer;font-weight:700;color:var(--mute)}
+.price{font:800 22px "Baloo 2",sans-serif;color:var(--red)}
+a{color:#1F5FBF}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎅 Thư Ông già Noel gửi bé</h1>
+  <p class="sub">Nhập tên bé, chọn điều bé đã cố gắng năm nay. Ông già Noel viết thư gọi đúng tên bé và đọc cho bé nghe.</p>
+
+  <div class="card">
+    <label class="t" for="nm">Tên gọi ở nhà của bé</label>
+    <input id="nm" type="text" maxlength="15" autocomplete="off" autocapitalize="words" placeholder="Ví dụ: Bin, Na, Tôm">
+    <p class="hint">Chỉ nhập tên ở nhà. Tên chỉ nằm trên máy này, thư được tạo ngay trên máy, không gửi đi đâu.</p>
+  </div>
+
+  <div class="card">
+    <label class="t">Năm nay bé đã cố gắng điều gì? <span class="small">(chọn tối đa 3)</span></label>
+    <div class="chips" id="praise"></div>
+  </div>
+
+  <div class="card">
+    <label class="t" for="wish">Điều ước của bé <span class="small">(không bắt buộc)</span></label>
+    <input id="wish" type="text" maxlength="30" autocomplete="off" placeholder="Ví dụ: một chiếc xe đạp">
+  </div>
+
+  <div class="row"><button class="btn" id="make">Tạo thư cho bé ✨</button></div>
+  <div class="msg" id="m"></div>
+
+  <div id="out">
+    <div class="card" style="padding:10px">
+      <img id="img" alt="Thư của Ông già Noel">
+    </div>
+    <div class="row">
+      <button class="btn g" id="read">🔊 Ông đọc thư cho bé</button>
+    </div>
+    <div class="row">
+      <button class="btn o" id="save">Lưu ảnh</button>
+      <button class="btn o" id="share">Gửi qua Zalo</button>
+    </div>
+    <p class="hint" style="text-align:center">Không lưu được? Giữ ngón tay lên ảnh rồi chọn "Lưu ảnh".</p>
+
+    <div class="card unlock" id="paid">
+      <div class="price">Bản đẹp không hình mờ: 29.000đ</div>
+      <p class="small" id="saleNote">Ảnh nét, khổ in A5, không có chữ "bản xem thử". Nhắn cho người đã gửi link này để nhận mã, rồi nhập mã bên dưới.</p>
+      <input id="code" type="text" maxlength="12" autocomplete="off" placeholder="Nhập mã">
+      <div class="row"><button class="btn" id="unlock">Mở bản đẹp</button></div>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <b>Mời phụ huynh khác tạo thư cho con</b>
+      <div class="row"><button class="btn o" id="invite">Gửi link cho bạn bè</button></div>
+    </div>
+  </div>
+
+  <details class="card"><summary>Dành cho bố mẹ</summary>
+    <p class="small">Trang do Góc Học Nhỏ làm. Tên bé, lời khen và điều ước chỉ nằm trên máy này. Ảnh thư được vẽ ngay trên máy, trang không gửi và không lưu thông tin của bé. Giọng đọc dùng giọng tiếng Việt có sẵn trong điện thoại; nếu máy đọc qua mạng, Ông sẽ gọi bé là "con" thay cho tên. Không quảng cáo. Hình Ông già Noel do Góc Học Nhỏ tự vẽ.</p>
+    <p class="small">Gợi ý: đọc thư cho bé vào tối Noel, hoặc in ra đặt cạnh quà. Góc Học Nhỏ còn có bài luyện đọc và đề ôn thi cuối kì 1 lớp 1: <a href="../">mở tại đây</a>.</p>
+  </details>
+</div>
+
+<script>window.__H=["eb4fc73dd0b0374b1eddeaa1c5e2ff749377d4f3ca56e9cfd61728d568d5ce04", "284fe7928f66216f994f808df673479604626b7b7c749a0527f8b08133e262d4", "ecf7ec615f711f37ab2218563e629637c02fb4af8f3110071482f81ec81054bc", "41dc3a20b924274350fc5e9139d78b2663755187c58fee05a8d129f0615fa5be", "4814abbde7248de3f77ca0a719faa42a0b8a65d371d2c064a3809314f2f1a5b8", "f0ae72410fe7a07f05c617b03dc530468a79d7ec755f5e13c0b08aad35f4434a", "25886ec08d214c27098a3a4bb37cf0feca58343e237833e44b795239dfc798cc", "c77f400b6852e28e84c4718f0f05b8393a86dd85374cbe81fc5c28e0cc0a8ec2", "b0a6c4bbd38ccd3e7d529664a53b750d105afc4c67059bd7cd28f706fb32017d", "c8b06ca7b9f016fd1069bfd0438a966365ec5da39d125d9f8a0cb31bc8d8e2fa", "d475b8fac5ba2a0825a1588cc23858082bd0dada9427c98c2ea972bc5b439fc9", "b618fa7feef8fa885493a96d93ff77aae3e72c3a9288ab2f2674224f5a06d4c0", "e07a26d19f8c5271e689b98cbc35e09715ced944322a68e0608e796823c6539b", "ac28d8a28146c6a02919f4b07b5859f67288a599126ad52710404e92b5b6ca1c", "6879267707d5efad19c0f6731c0784dd37b36e72c8e535f0d9b0777d1b1e37e0", "8a3c4c8bc71e5596e7990c99c0d943343fbd49c097c9e314819554d6d063cf70", "97af363aa66ccf4a3d102ac4d2f7f2bb413c29d5c0e78b855c151fd85f73400a", "58f4a6c33c48c0e82470e10de6c9df40655f825baed5963e8af239adb9815c15", "6b9bc5b5932d19a86d470f7fa24c295d63991dd885c3f18ef59dc67966d4b037", "66199e12f8ea206b0dfc7251a29c1c551f9b7e403188b3293404c8fb35f2c0a0", "c9b853b241a1e83c399d211d90a3417ecedd91ed6c55d3ed9c180794289175f6", "2c8ba3a7dd0189c60453ea0fb1f064d60670b58f7cae43e6a7cd7aa07a72f66f", "764aaa26d774459af8941f7ac90bda83ecb58e28abce152b8f6e91d7c119ed1e", "4feeb99b1088126ca1ec7042a66cb53651d311e036bddb790d2b399c83e5334a", "5d4477d01eb3546b25dde94b4b57605c4743931b57eb6ded519cb3f87340af98", "66df662119072c69997db9d764e2953fd4fd2eb186680c696370028f177771a4", "272a0ee9e6b13ff83d661c5e6b370c6278503c39071fa187e80f0cdf42227e56", "c8e273f07c6c9ed92d094da9bbd773621df7b2f1dd372f7d6dedbd0ef324f89f", "a0672c469bed926169696f5406500187ff18766d07bf72160a994472c475aaa9", "ede0871b9aa5476e8239168fcbc62c3fea006d10bb01a14be7e7206aee891268", "ef9c825e5d0ea5236d4080920fa1373e9afd5a9416b6cb31e065a22c52b59bb9", "35a57435de2896a833dd559069ec60d92013bfd930edc06a37aa118493b3130f", "31a9eeeaeabe5f91b6c2344f97bcadbedafffd24cc92c8bde50d2fefd0ab1efd", "af6c776e0698ec6e85da8f3bc945beb8bbfe54a54dfc8c54a988bfbfd2735120", "f8ba09239fe154fccc15094bc8d5708122eda753a2ae618d078a78b40883694d", "306dc933923570f38714e5a36d157036f54c36fa5959646b5b43390ad6cff7c9", "175ab3e4e0fb75109136a7292ad95d831ff5b34012fdd8e961c4ba7f7ccea929", "9bad112b9b138146873d8f9a3dabb5e186f2787df13e1a2e7259c6dec69cca65", "4325ba9aca29058ce425c241d854381d2cbc32224df2b5b302048a4ea3361e04", "5d6d0c27a29c08c8e7713d10bcdc9ce744513a427be640d1b9131b4ae307db2e", "5fea295d85c80e105863626c4cfc23cab8b434a62163176c296a127cf587853e", "7566a64f716b2e6c82b383a3d8bf3a2c0fcce289d2ab5d4a4d27a59a96520862", "4f9167bb2a4f33133a960c3d33e2c1c7e70088342de6d788cc0211bf711643de", "a98b4e2a211863080b4f55df753daead469442ea98b9ef16f9eb54ea9bee8ecd", "f6364597e8098e185e74f8d3c2c80b2d81b0b1f987935dc1cdc299cb31dc29fa", "60f17103d8eec4b7b8ef883f81d98e4a55921c3b31f7149b4cc3e0db2a97d072", "f4cff8eeb47651f17b79fc846dfdca7ea0ba3407bd415eecaa2142dea1ee1b58", "d87ee404e7eb6e07b1cae2c4d0f5721bfb19907c5d1abb4bb8a460a63f6b91cb", "d92b7957a53d65884b2217966ed502fc32fd68af343cfa97c97db442307a77f9", "059c9d3d80f2b0214e9009caf620924fa5b3e4af8f06da2f6451fb422f2ab6aa", "74be283497a6762b216ad00fe0c7bf92ab35579ec58f897ea20bef6bb2cec74c", "6aa6e81ff67287fd74ed4c5f7a0ecb4e6ed0e15331c20bbb6273e38d63f26f59", "cfa16112d0d6ee4b16385f73b6c8e130b6739d23e0007c36c7a4fa8f59416c63", "92dcf81aacd089a73d68e48155be104fa51bf53582b59f5fb56099384a5c6cd6", "185b6c5e28ea8585da977f8df18d03a1a9ed2e044a55dcda88cf0f576203d31f", "91dc4029df35c412d54db15758f0a5a1a216b09c24c07427f9114c3005263952", "180880ef5df65f5da8648b1c29c415c7c505b7fa4925abd8c3cb4442e0820116", "215f520fe1ebd6130d9b71168b87fec8342e6091d833e4bc020d828136480438", "01e03499a31038fec4f61697f327e72de6d6806ad0e08516d6e81cea0e22db05", "2e339486f73f7ce9d7f7bc5a7807c463f72ade27f358ac9bcc4213703ececd25", "aee23804ad8acbe30db93dcdf9912b8610bb89ab51f2fd14cfc552df57ff13f2", "3d55e424005358d1c10307877c5ca7787ea3c132475ac865b505f3d6cd8419e4", "04faffb78e81b2691827b27ad481a234f8e8574641c6cd876ad3d33aebbd295c", "09a2fb7480a10d4d772b99b9c68e6709b9e34f25924b9bce7eae5600d6261715", "4ca865f2a5f3aaa400fda9e242e9c1f3c085d616544229870b4868a9bba78786", "5be9e7d2bda49b8de5741096a285cdab77465174b081915641901f3616dbe27c", "50c596eed2996f7d819efc697f606d3ea1756fd5d5db1ab0a48403ad0c770f8f", "1b85399ce41da3e2b3f0ebdcc5a73a3e76714a497f9c058602324f7a2b24b084", "e8e9ce1c071dca3812483864125fcbd8a5588a04d533de34fcb801e53014e110", "fe0714755bdefc31b7ed31560d3302d7138004d5884f01c7b2cdc973bd918a24", "06e3990e0efdcbca77ad743d143da22ef88f084049d7bf383731d0022176f177", "ebf04ea14205b6816c9819d71b705b3b5696d749ab490095ca52348c8d5e5f61", "7360de42ea3587603b75b97356944d083858655d23895008b86957b210827d95", "a7f7dcec5a873085c7e5d657353a7226db24860ff3b7a2401acb97915429b232", "6f47131e6483cbd705bda2b391b8e8c2f01e082826c70c87c0580c41f6dee7b2", "dd0c523bfc618f6c4f8cb7d8754be76a3d1226b68a712c5978a5959a1198f22b", "c428d63f4bd1487c859ed72f7497126e5869d3099265fb0e48415354657b2b40", "720b9c3f7062cca73264c1e0ebe2f54b4f8e847b2f0275b4fe2dab28e69bd857", "a26f13fca22177bce1fbac5c32c5d0109d19cb3ba01714f0f8a031a92f74eeb1", "fa4690b1867b9480059f6347adb33a6963d916fe80e38dbc30b0d448e1eb3d81"];</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const PRAISE=["chăm chỉ học bài","đọc to rõ hơn mỗi ngày","viết chữ ngày càng đẹp","biết giúp bố mẹ việc nhà","lễ phép với ông bà","tự giác dậy sớm đi học","biết chia sẻ đồ chơi với bạn","ăn ngoan ngủ đúng giờ","dũng cảm khi đi tiêm","biết nhận lỗi và sửa lỗi"];
+/* mã mở khóa: chỉ lưu dấu băm SHA-256 */
+const H=new Set(window.__H||[]);
+let picked=[],unlocked=false;
+try{unlocked=localStorage.getItem("noel-ok")==="1"}catch(e){}
+const clean=v=>String(v||"").replace(/[<>"'`&{}\\/]/g,"").replace(/\s+/g," ").trim();
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+$("#praise").innerHTML=PRAISE.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${p}</button>`).join("");
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(picked.includes(i))picked=picked.filter(x=>x!==i);else{if(picked.length>=3){msg("Chọn tối đa 3 điều thôi nhé.",false);return}picked.push(i)}b.setAttribute("aria-pressed",picked.includes(i));msg("")});
+function msg(t,ok){const m=$("#m");m.textContent=t;m.className="msg "+(ok?"ok":"bad")}
+try{const d=new Date();if(d<new Date("2026-12-08T00:00:00+07:00"))$("#saleNote").textContent="Bản đẹp không hình mờ mở bán từ 08/12. Hiện bố mẹ dùng bản xem thử miễn phí."}catch(e){}
+
+function letter(name,wish){
+  const ps=picked.map(i=>PRAISE[i]);
+  const list=ps.length===0?"là một em bé ngoan":ps.length===1?ps[0]:ps.length===2?`${ps[0]} và ${ps[1]}`:`${ps[0]}, ${ps[1]} và ${ps[2]}`;
+  const lines=[`${name} thân yêu,`,
+    `Ông già Noel đây! Năm nay, các chú tuần lộc kể với ông rằng ${name} ${list}. Ông vui lắm!`,
+    wish?`Ông đã ghi điều ước "${wish}" của ${name} vào cuốn sổ lớn. Nhưng món quà ông mong nhất là ${name} luôn khỏe mạnh và vui vẻ.`:`Ông mong ${name} luôn khỏe mạnh, vui vẻ và tiếp tục cố gắng nhé.`,
+    `Chúc ${name} và cả nhà một mùa Giáng sinh thật ấm áp!`];
+  return lines}
+
+/* ---------- vẽ thư ---------- */
+function rng(seed){let x=seed||7;return()=>((x=(x*1103515245+12345)%2147483648)/2147483648)}
+function wrap(ctx,text,x,y,maxW,lh){const words=text.split(" ");let line="";for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=w}else line=t}if(line){ctx.fillText(line,x,y);y+=lh}return y}
+function santa(ctx,cx,cy,s){ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);
+  ctx.fillStyle="#C8362B";ctx.beginPath();ctx.moveTo(-58,-40);ctx.quadraticCurveTo(0,-150,70,-95);ctx.quadraticCurveTo(40,-70,58,-40);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(74,-96,15,0,7);ctx.fill();
+  ctx.beginPath();ctx.ellipse(0,-40,66,17,0,0,7);ctx.fill();
+  ctx.fillStyle="#F5C9A0";ctx.beginPath();ctx.arc(0,0,48,0,7);ctx.fill();
+  ctx.fillStyle="#fff";for(const [x,y,r] of [[-44,22,24],[-24,44,26],[0,54,28],[24,44,26],[44,22,24],[-12,26,20],[12,26,20]]){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+  ctx.beginPath();ctx.ellipse(-14,14,16,9,0,0,7);ctx.ellipse(14,14,16,9,0,0,7);ctx.fill();
+  ctx.fillStyle="#E9A08A";ctx.beginPath();ctx.arc(0,4,9,0,7);ctx.fill();
+  ctx.fillStyle="#2a2118";ctx.beginPath();ctx.arc(-17,-10,5,0,7);ctx.arc(17,-10,5,0,7);ctx.fill();
+  ctx.fillStyle="rgba(232,120,110,.45)";ctx.beginPath();ctx.arc(-30,4,8,0,7);ctx.arc(30,4,8,0,7);ctx.fill();
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(-17,-24,12,5,0,0,7);ctx.ellipse(17,-24,12,5,0,0,7);ctx.fill();
+  ctx.restore()}
+function tree(ctx,x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle="#1F6B3A";for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(0,-90+i*30);ctx.lineTo(-40+i*-8,-30+i*30);ctx.lineTo(40+i*8,-30+i*30);ctx.closePath();ctx.fill()}ctx.fillStyle="#7A4E26";ctx.fillRect(-8,30,16,18);ctx.fillStyle="#E8B23A";ctx.beginPath();for(let k=0;k<5;k++){const a=k*1.2566-1.5708,b=a+.6283;ctx.lineTo(Math.cos(a)*14,-96+Math.sin(a)*14);ctx.lineTo(Math.cos(b)*6,-96+Math.sin(b)*6)}ctx.closePath();ctx.fill();ctx.restore()}
+function gift(ctx,x,y,w,h,c1,c2){ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);ctx.fillStyle=c2;ctx.fillRect(x+w/2-7,y,14,h);ctx.fillRect(x,y+h*.35,w,12);ctx.beginPath();ctx.ellipse(x+w/2-16,y-8,18,10,-.5,0,7);ctx.ellipse(x+w/2+16,y-8,18,10,.5,0,7);ctx.fill()}
+function gifts(ctx,cx,y,s){ctx.save();ctx.translate(cx,y);ctx.scale(s,s);gift(ctx,-170,40,110,90,"#C8362B","#E8B23A");gift(ctx,-45,0,100,130,"#1F6B3A","#fff");gift(ctx,70,55,90,75,"#E8B23A","#C8362B");ctx.restore()}
+function draw(name,wish,hi){
+  const W=hi?1748:1080,Hh=hi?2480:1530,k=W/1080;const c=document.createElement("canvas");c.width=W;c.height=Hh;const ctx=c.getContext("2d");ctx.scale(k,k);const H2=Hh/k;
+  const g=ctx.createLinearGradient(0,0,0,H2);g.addColorStop(0,"#0E3B5C");g.addColorStop(1,"#1E6B8C");ctx.fillStyle=g;ctx.fillRect(0,0,1080,H2);
+  const r=rng([...name].reduce((a,ch)=>a+ch.charCodeAt(0),0));ctx.fillStyle="rgba(255,255,255,.85)";for(let i=0;i<140;i++){ctx.beginPath();ctx.arc(r()*1080,r()*H2,1.5+r()*4,0,7);ctx.fill()}
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(0,H2-90);ctx.quadraticCurveTo(300,H2-150,560,H2-100);ctx.quadraticCurveTo(820,H2-50,1080,H2-120);ctx.lineTo(1080,H2);ctx.lineTo(0,H2);ctx.fill();
+  tree(ctx,110,H2-110,1.3);tree(ctx,975,H2-120,1.1);
+  /* giấy thư */
+  const px=80,py=300,pw=920,ph=H2-300-200;ctx.fillStyle="#FFF8EA";ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=24;ctx.beginPath();ctx.roundRect?ctx.roundRect(px,py,pw,ph,36):ctx.rect(px,py,pw,ph);ctx.fill();ctx.shadowBlur=0;
+  ctx.strokeStyle="#C8362B";ctx.lineWidth=8;ctx.setLineDash([26,14]);ctx.beginPath();ctx.roundRect?ctx.roundRect(px+18,py+18,pw-36,ph-36,26):ctx.rect(px+18,py+18,pw-36,ph-36);ctx.stroke();ctx.setLineDash([]);
+  santa(ctx,540,238,1.05);
+  ctx.fillStyle="#fff";ctx.font="800 58px 'Baloo 2', sans-serif";ctx.textAlign="center";ctx.fillText("Thư của Ông già Noel",540,68);
+  ctx.textAlign="left";ctx.fillStyle="#2a2118";
+  const L=letter(name,wish);let y=py+120;
+  ctx.font="700 52px 'Andika', sans-serif";ctx.fillStyle="#B8321F";y=wrap(ctx,L[0],px+70,y,pw-140,66)+14;
+  ctx.font="400 40px 'Andika', sans-serif";ctx.fillStyle="#2a2118";
+  for(const t of L.slice(1)){y=wrap(ctx,t,px+70,y,pw-140,58)+22}
+  ctx.font="700 44px 'Andika', sans-serif";ctx.fillStyle="#1F6B3A";ctx.textAlign="right";ctx.fillText("Ông già Noel",px+pw-70,y+40);
+  {const gy=y+100,gs=Math.max(.5,Math.min(1.2,(py+ph-60-gy)/140));gifts(ctx,px+pw/2,gy+Math.max(0,(py+ph-60-gy-140*gs)/2),gs)}
+  ctx.textAlign="center";ctx.font="400 26px 'Andika', sans-serif";ctx.fillStyle="rgba(255,255,255,.9)";ctx.fillText("Tạo thư tại vuxuantien.github.io/Goc-Hoc-Nho/noel",540,H2-26);
+  if(!unlocked){ctx.save();ctx.translate(540,py+ph/2);ctx.rotate(-0.42);ctx.font="800 92px 'Baloo 2', sans-serif";ctx.fillStyle="rgba(184,50,31,.16)";ctx.fillText("BẢN XEM THỬ",0,-120);ctx.fillText("Góc Học Nhỏ",0,30);ctx.fillText("BẢN XEM THỬ",0,180);ctx.restore()}
+  return c}
+let cur=null,curName="",curWish="";
+async function make(){const name=cap(clean($("#nm").value).slice(0,15));const wish=clean($("#wish").value).slice(0,30);
+  if(!name){msg("Bố mẹ nhập tên gọi ở nhà của bé trước nhé.",false);$("#nm").focus();return}
+  try{await Promise.all([document.fonts.load("700 52px Andika"),document.fonts.load("800 58px 'Baloo 2'")])}catch(e){}
+  curName=name;curWish=wish;cur=draw(name,wish,unlocked);$("#img").src=cur.toDataURL("image/jpeg",.9);$("#out").style.display="block";msg(unlocked?"Đã tạo bản đẹp!":"Đã tạo thư! Kéo xuống để xem.",true);
+  setTimeout(()=>$("#out").scrollIntoView({behavior:"smooth",block:"start"}),100)}
+$("#make").onclick=make;
+
+/* ---------- giọng đọc ---------- */
+let vv=null;const lv=()=>{try{const vs=speechSynthesis.getVoices();vv=vs.find(v=>/^vi([-_]|$)/i.test(v.lang))||null}catch(e){}};
+if("speechSynthesis" in window){lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}}
+$("#read").onclick=()=>{if(!cur)return;if(!vv){msg("Máy này chưa có giọng tiếng Việt. Bố mẹ đọc thư cho bé nhé!",false);return}
+  const safe=vv.localService===true;let t=letter(curName,curWish).join(" ")+" Ông già Noel.";if(!safe)t=t.split(curName).join("con");
+  try{speechSynthesis.cancel()}catch(e){}
+  setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.voice=vv;u.lang=vv.lang||"vi-VN";u.rate=.92;u.pitch=.75;speechSynthesis.speak(u)},150)};
+
+/* ---------- lưu, chia sẻ ---------- */
+const blob=()=>new Promise(r=>cur.toBlob(r,"image/jpeg",.92));
+$("#save").onclick=async()=>{if(!cur)return;const a=document.createElement("a");a.download=`thu-ong-gia-noel-${curName}.jpg`;a.href=URL.createObjectURL(await blob());document.body.appendChild(a);a.click();a.remove()};
+$("#share").onclick=async()=>{if(!cur)return;try{const f=new File([await blob()],"thu-ong-gia-noel.jpg",{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:"Thư Ông già Noel gửi bé 🎅"});return}}catch(e){if(e&&e.name==="AbortError")return}msg("Máy này chưa gửi thẳng được. Bố mẹ lưu ảnh rồi gửi qua Zalo nhé.",false)};
+$("#invite").onclick=async()=>{const url=location.href.split("#")[0];const text="Mình vừa tạo thư Ông già Noel gọi đúng tên con, có giọng đọc, làm trên điện thoại 1 phút. Nhà mình thử nhé: "+url;try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(text);msg("Đã sao chép lời mời. Dán vào Zalo để gửi nhé.",true)}catch(e){msg(text,true)}};
+
+/* ---------- mở khóa ---------- */
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+$("#unlock").onclick=async()=>{const c=$("#code").value.trim().toUpperCase().replace(/\s/g,"");if(!c){msg("Nhập mã trước nhé.",false);return}
+  let h="";try{h=await sha("noel-ghn:"+c)}catch(e){}
+  if(H.has(h)){unlocked=true;try{localStorage.setItem("noel-ok","1")}catch(e){}msg("Đã mở bản đẹp! Đang tạo lại thư…",true);make()}else msg("Mã chưa đúng. Kiểm tra lại giúp mình nhé.",false)};
+if(unlocked){$("#paid").innerHTML='<div class="price">✓ Đã mở bản đẹp</div><p class="small">Thư tạo trên máy này sẽ không có hình mờ.</p>'}
+})();
+</script>
+</body>
+</html>

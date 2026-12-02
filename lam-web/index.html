@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Làm web trong 48 giờ</title>
+<meta name="description" content="Trang giới thiệu, menu, trang bán hàng cho quán, tiệm, homestay, lớp năng khiếu. Xong trong 48 giờ, từ 3 triệu, đẹp trên điện thoại.">
+<meta property="og:title" content="Làm web cho tiệm của bạn, xong trong 48 giờ">
+<meta property="og:description" content="Trang giới thiệu, menu, trang bán hàng có nút Zalo và bản đồ. Từ 3 triệu, thanh toán 50/50, 2 lần sửa, bàn giao mã nguồn.">
+<meta property="og:type" content="website">
+<style>
+:root{color-scheme:only light;--bg:#F7F5F0;--ink:#1d2433;--mute:#566074;--acc:#1F5FBF;--acc2:#0E3B7A;--line:#e1ddd3;--paper:#fff;--ok:#1F6B3A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,#0E3B7A,#1F5FBF);color:#fff;padding:44px 0 40px}
+header h1{font-size:clamp(30px,6.5vw,48px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+header p{font-size:19px;margin:0 0 20px;max-width:620px;opacity:.95}
+.cta{display:inline-block;background:#fff;color:var(--acc2);font-weight:800;padding:14px 22px;border-radius:12px;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{background:rgba(255,255,255,.15);border-radius:99px;padding:6px 12px;font-size:15px}
+h2{font-size:26px;margin:40px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 4px;font-size:19px}.price{font-size:26px;font-weight:800;color:var(--acc2);margin:4px 0 10px}
+.card ul{margin:0;padding-left:20px}.card li{margin:4px 0}
+.card.hot{border:2px solid var(--acc)}
+.tag{display:inline-block;background:#e6efff;color:var(--acc2);font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.steps{counter-reset:s;display:grid;gap:10px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 60px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.no li{margin:6px 0}
+.demo a{color:var(--acc);font-weight:700}
+footer{margin:44px 0 30px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:16px;text-align:center}
+.small{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Web cho tiệm của bạn,<br>xong trong 48 giờ.</h1>
+  <p>Trang giới thiệu, menu, trang bán hàng có nút Zalo, nút gọi và bản đồ. Đẹp trên điện thoại, khách tìm thấy và nhắn bạn ngay.</p>
+  <a class="cta" href="#lien-he">Nhận báo giá</a>
+  <div class="chips"><span>Từ 3.000.000đ</span><span>Thanh toán 50/50</span><span>2 lần sửa</span><span>Bàn giao mã nguồn</span><span>Không phí duy trì</span></div>
+</div></header>
+
+<main class="wrap">
+  <h2>Ba gói</h2>
+  <div class="grid">
+    <div class="card"><h3>A · Trang giới thiệu</h3><div class="price">3.000.000đ</div>
+      <ul><li>1 trang: giới thiệu, dịch vụ, hình ảnh, giờ mở cửa, liên hệ</li><li>Hợp với tiệm, homestay, lớp năng khiếu</li></ul></div>
+    <div class="card hot"><span class="tag">Phổ biến</span><h3>B · Trang bán hàng / menu</h3><div class="price">4.500.000đ</div>
+      <ul><li>Menu hoặc danh mục tối đa 20 sản phẩm: ảnh, tên, giá</li><li>Nút Zalo, nút gọi điện, bản đồ</li><li>Hợp với quán ăn, cà phê, shop online</li></ul></div>
+    <div class="card"><h3>C · Công cụ nhỏ theo yêu cầu</h3><div class="price">từ 5.000.000đ</div>
+      <ul><li>Đặt lịch, form đăng ký, máy tính báo giá</li><li>Dữ liệu gửi thẳng về Zalo, email hoặc Google Sheet của bạn</li></ul></div>
+  </div>
+  <p class="small">Tất cả các gói: giao trong 48 giờ kể từ khi đủ nội dung · 2 lần sửa · đặt miễn phí trên GitHub Pages hoặc gắn tên miền riêng bạn tự mua · bàn giao toàn bộ mã nguồn khi thanh toán đủ. Bảo trì tùy chọn 200.000đ/tháng hoặc 100.000đ/lần sửa.</p>
+
+  <h2>Làm thế nào</h2>
+  <ol class="steps">
+    <li><b>Nhắn yêu cầu.</b> Chọn gói, gửi logo, ảnh, giá, số Zalo qua tin nhắn.</li>
+    <li><b>Ký hợp đồng ngắn và thanh toán trước 50%.</b> Ghi rõ phạm vi, số lần sửa, ngày giao.</li>
+    <li><b>Xem bản nháp trong 24 giờ.</b> Góp ý gộp một lần, tối đa 2 lần sửa.</li>
+    <li><b>Nghiệm thu trong 48 giờ.</b> Thanh toán 50% còn lại, nhận web và mã nguồn.</li>
+  </ol>
+  <p class="small">Nếu không giao được bản nháp đúng hẹn mà không báo trước lý do, bạn được chọn hoàn lại khoản đã trả hoặc tiếp tục chờ.</p>
+
+  <h2>Web mẫu đã làm</h2>
+  <div class="grid demo">
+    <div class="card"><h3>Góc Học Nhỏ</h3><p class="small">Trang luyện đọc và ôn thi lớp 1: giọng đọc, kéo thả, chạy mượt trên điện thoại.</p><a href="../">Xem web mẫu →</a></div>
+    <div class="card"><h3>Thư Ông già Noel</h3><p class="small">Công cụ tạo thư gọi tên bé, vẽ ảnh ngay trên máy, có giọng đọc.</p><a href="../noel/">Xem web mẫu →</a></div>
+  </div>
+
+  <h2>Nói trước cho rõ</h2>
+  <ul class="no">
+    <li>Không làm cổng thanh toán hay giỏ hàng trừ tiền tự động. Khách vẫn chốt đơn qua Zalo hoặc điện thoại.</li>
+    <li>Không lưu dữ liệu khách hàng của bạn trên máy chủ của tôi.</li>
+    <li>Không cam kết lên top Google hay tăng doanh số. Web giúp khách tìm thấy và liên hệ bạn dễ hơn.</li>
+    <li>Không dùng ảnh, logo, nhạc không có quyền sử dụng. Không làm web cho ngành cần giấy phép mà chưa có.</li>
+  </ul>
+
+  <footer id="lien-he">
+    <h2 style="margin-top:0">Nhận báo giá</h2>
+    <p>Nhắn lại cho người đã gửi trang này cho bạn qua Zalo, kèm tên tiệm và gói bạn quan tâm. Báo giá có hiệu lực đến 31/12/2026.</p>
+  </footer>
+</main>
+</body>
+</html>
